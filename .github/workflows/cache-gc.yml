@@ -12,4 +12,4 @@ jobs:
     permissions:
       actions: write
       contents: read
-    uses: x-ryoppippi/setup-nix/.github/workflows/gc.yaml@f3480576f3ae7660b286c4ea88245925d91fb672 # v0.0.2
+    uses: x-ryoppippi/setup-nix/.github/workflows/gc.yaml@530b9f415152e0e6e14c74602db237ae8fd01503 # v0.0.10
