@@ -685,6 +685,17 @@ export class E2EE {
 				to,
 				_from,
 			);
+		} else if (
+			specVersion === 1 &&
+			this.client.getToType(to) !== LINETypes.enums.MIDType.USER &&
+			(typeof data === "string" || data instanceof Buffer)
+		) {
+			return this.encryptE2EETextMessageV1(
+				senderKeyId,
+				receiverKeyId,
+				Buffer.from(keyData),
+				data,
+			);
 		} else if (typeof data === "string" || data instanceof Buffer) {
 			return this.encryptE2EETextMessage(
 				senderKeyId,
@@ -738,6 +749,41 @@ export class E2EE {
 		);
 
 		return [salt, encData, sign, bSenderKeyId, bReceiverKeyId];
+	}
+
+	/**
+	 * Letter Sealing spec-1 text chunks for a group: AES-256-CBC with the key and
+	 * IV derived from the shared secret and an 8-byte salt (what
+	 * `decryptE2EEMessageV1` reads). The 16-byte signature chunk matches what the
+	 * PC LINE client sends (captured with Frida): AES-256-ECB, under the same AES
+	 * key, of the two halves of SHA-256(ciphertext) XORed together.
+	 *
+	 * Verified for group text only.
+	 */
+	public encryptE2EETextMessageV1(
+		senderKeyId: number,
+		receiverKeyId: number,
+		keyData: Buffer,
+		text: string | Buffer,
+	): Buffer[] {
+		const salt = crypto.randomBytes(8);
+		const key = this.getSHA256Sum(keyData, salt, Buffer.from("Key"));
+		const iv = this.xor(this.getSHA256Sum(keyData, salt, Buffer.from("IV")));
+		const cipher = crypto.createCipheriv("aes-256-cbc", key, iv);
+		const encData = Buffer.concat([
+			cipher.update(Buffer.from(JSON.stringify({ text: text.toString() }))),
+			cipher.final(),
+		]);
+		const ecb = crypto.createCipheriv("aes-256-ecb", key, null);
+		ecb.setAutoPadding(false);
+		const sign = Buffer.concat([ecb.update(this.xor(this.getSHA256Sum(encData))), ecb.final()]);
+		return [
+			salt,
+			encData,
+			sign,
+			Buffer.from(this.getIntBytes(senderKeyId)),
+			Buffer.from(this.getIntBytes(receiverKeyId)),
+		];
 	}
 
 	public encryptE2EEMessageByData(
