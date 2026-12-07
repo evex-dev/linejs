@@ -690,12 +690,7 @@ export class E2EE {
 			this.client.getToType(to) !== LINETypes.enums.MIDType.USER &&
 			(typeof data === "string" || data instanceof Buffer)
 		) {
-			return this.encryptE2EETextMessageV1(
-				senderKeyId,
-				receiverKeyId,
-				Buffer.from(keyData),
-				data,
-			);
+			return this.encryptE2EETextMessageV1(senderKeyId, receiverKeyId, Buffer.from(keyData), data);
 		} else if (typeof data === "string" || data instanceof Buffer) {
 			return this.encryptE2EETextMessage(
 				senderKeyId,
