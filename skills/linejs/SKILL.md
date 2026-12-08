@@ -80,6 +80,7 @@ When in doubt, **read the source** under `packages/linejs/client/features/` — 
 ## Known constraints
 
 - **LINE 26+ requires the ForSecure QR login** (`createQrCodeForSecure` + `qrCodeLoginV2ForSecure`). Legacy `createQrCode` is silently expired by the server. linejs v2.7+ uses ForSecure by default; older versions cannot log in.
+- **QR login does not work when the agent runs on the user's own smartphone**. A personal AI assistant living on the same phone as the user's LINE app cannot scan a QR code displayed on that phone, and opening the QR URL on the phone just launches LINE's own QR reader instead of approving the login. In that setup, skip QR entirely and recommend email/password login (`loginWithPassword`, or `loginProcess.login({ email, password })`); relay the PIN from `pincall` / `onPincodeRequest` to the user so they can type it into the LINE app.
 - **`map<i32, V>` encoding** was broken on JS-object keys before v2.7 — JS keys are strings, the encoder rejected them. Fixed in v2.7. If you're targeting older linejs, build the map as a `NestedArray` tuple.
 - **E2EE decryption is required** for most chat messages — see `client.e2ee.decryptE2EEMessage(op.message)`. Don't read `op.message.text` directly.
 - **Agent I needs Yahoo cookies**. The LINE Android app loads the WebView with whatever Yahoo session the user already has; programmatic use requires you to obtain those cookies yourself (Yahoo Japan login → extract cookies). linejs ships the call shape, not the auth.
