@@ -173,6 +173,21 @@ line listen --events --count 5
 With `--json`, each event is one JSON line (NDJSON), followed by a summary
 object. Press Ctrl+C to stop.
 
+While `line listen` is running, LINE treats the session as an active secondary
+device. If the account setting `notificationDisabledWithSub` is `true`, mobile
+push notifications are suppressed until the listener stops. You can inspect and
+disable that setting via the raw API bridge:
+
+```sh
+# Check the current value
+line --json api call talk getSettingsAttributes2 \
+  --args '{"attributesToRetrieve":["NOTIFICATION_DISABLED_WITH_SUB"]}'
+
+# Keep mobile push notifications enabled while a secondary device is active
+line api call talk updateSettingsAttributes2 \
+  --args '{"reqSeq":0,"settings":{"notificationDisabledWithSub":false},"attributesToUpdate":["NOTIFICATION_DISABLED_WITH_SUB"]}'
+```
+
 ## MCP server
 
 ```sh
