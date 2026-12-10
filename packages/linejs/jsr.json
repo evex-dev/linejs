@@ -1,6 +1,6 @@
 {
 	"name": "@evex/linejs",
-	"version": "3.6.13",
+	"version": "3.6.14",
 	"exports": {
 		".": "./client/mod.ts",
 		"./base": "./base/mod.ts",
@@ -9,7 +9,7 @@
 		"./thrift": "./base/thrift/mod.ts"
 	},
 	"imports": {
-		"@evex-dev/linejs-types": "npm:@evex-dev/linejs-types@^3.6.13",
+		"@evex-dev/linejs-types": "npm:@evex-dev/linejs-types@^3.6.14",
 		"@noble/ciphers": "npm:@noble/ciphers@^2.2.0",
 		"crypto-js": "npm:crypto-js@^4.2.0",
 		"curve25519-js": "npm:curve25519-js@^0.0.4",
@@ -18,7 +18,7 @@
 		"opusscript": "npm:opusscript@^0.1.1",
 		"thrift": "npm:thrift@^0.25.0",
 		"tweetnacl": "npm:tweetnacl@^1.0.3",
-		"undici": "npm:undici@^7.30.2"
+		"undici": "npm:undici@^7.30.5"
 	},
 	"publish": {
 		"exclude": ["**/*.test.ts", "test/**", "vite.config.ts", "tsconfig.json", "shims.d.ts"]
