@@ -83,7 +83,7 @@
 	},
 	"devDependencies": {
 		"typescript": "^5.9.3",
-		"vite-plus": "^1.8.0"
+		"vite-plus": "^1.9.0"
 	},
 	"optionalDependencies": {
 		"@types/node": "^24.19.4"

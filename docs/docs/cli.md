@@ -47,6 +47,20 @@ line api call talk getProfile --args '{}'
 A JSON object is passed as one argument and a JSON array is spread into multiple
 arguments. This covers low-level APIs that do not have a dedicated command.
 
+## Listening
+
+While `line listen` is running, LINE treats the session as an active
+secondary device. If the account setting `notificationDisabledWithSub` is
+`true`, mobile push notifications are suppressed until the listener stops.
+Inspect and change it via the raw API bridge:
+
+```sh
+line --json api call talk getSettingsAttributes2 \
+  --args '{"attributesToRetrieve":["NOTIFICATION_DISABLED_WITH_SUB"]}'
+line api call talk updateSettingsAttributes2 \
+  --args '{"reqSeq":0,"settings":{"notificationDisabledWithSub":false},"attributesToUpdate":["NOTIFICATION_DISABLED_WITH_SUB"]}'
+```
+
 ## MCP
 
 `line mcp` starts a stdio MCP server with two tools:
