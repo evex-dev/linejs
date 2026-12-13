@@ -99,6 +99,8 @@ def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--show-unresolved", action="store_true",
+                    help="print discarded name-unresolved types")
     args = ap.parse_args()
 
     d = json.load(open(os.path.join(WORKDIR, "schema.json")))
@@ -331,6 +333,16 @@ def main():
     with open(os.path.join(WORKDIR, "apply_report.json"), "w") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)
     print(json.dumps(dict(stats), indent=1))
+    if args.show_unresolved:
+        print(f"unresolved discarded ({len(discarded)}):")
+        for desc in discarded:
+            if desc in structs:
+                r = structs[desc]
+                print(f"  {desc} {r.get('real_name') or '(unnamed)'}"
+                      f" fields={[f['name'] for f in r['fields']]}")
+            else:
+                consts = [c["name"] for c in enums[desc]["constants"]]
+                print(f"  {desc} enum constants={consts}")
 
     if args.dry_run:
         print("(dry-run: thrift.ts untouched)")

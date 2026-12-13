@@ -20,7 +20,7 @@ Measured on LINE 26.18.2 `base.apk`: 2,877/2,877 structs, 7,051/7,051 fields,
 ```sh
 python3 scripts/apk/jvm/sync_jvm.py --fetch          # latest APK, then sync
 python3 scripts/apk/jvm/sync_jvm.py --apk apks/jp.naver.line.android/<version>/base.apk
-python3 scripts/apk/jvm/sync_jvm.py --apk <base.apk> --dry-run
+python3 scripts/apk/jvm/sync_jvm.py --apk <base.apk> --dry-run [--show-unresolved]
 ```
 
 1. **fetch** (optional) — reuses `scripts/fetch_line_apk.py`.
