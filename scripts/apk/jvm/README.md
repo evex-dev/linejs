@@ -79,9 +79,11 @@ Counts (LINE 26.18.2 `base.apk`): the smali pipeline's `thrift.ts` held
 extracted 2,877 structs / 7,051 fields / 373 enums / 595 RPC methods and
 the apply added 903 structs, 4 enums, 76 fields and 20 enum values.
 
-Runtime (this VM, 1.5 CPU): smali decompile alone is ~90 s per
-`scripts/apk/README.md`, plus extraction passes; this pipeline's full
-dry-run (extract → RPC → resolve → apply report) measured:
+Runtime (this VM, 1.5 CPU, LINE 26.18.2 `base.apk`, dry-run): the smali
+pipeline took **11m48s** end to end (apktool 2.7.0 + OpenJDK 21;
+decompile the bulk of it, ~1.2 GB smali tree; extracted 1,197 structs /
+254 enums by its structural detection). This pipeline's full dry-run
+(extract → RPC → resolve → apply report) measured:
 
 | APK | structs | fields | enums | RPC | dry-run |
 | --- | ---: | ---: | ---: | ---: | ---: |
