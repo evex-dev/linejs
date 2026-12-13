@@ -62,3 +62,33 @@ Intermediate JSON (`schema.json`, `rpc.json`, `names.json`,
 | `extract_rpc.py`  | RPC method catalog from args/result + call sites              |
 | `match_names.py`  | name resolution against existing `thrift.ts`                  |
 | `apply_thrift.py` | prune + discard unresolved + merge into `thrift.ts`           |
+
+## Comparison with scripts/apk/ (smali pipeline)
+
+| | `scripts/apk/` | `scripts/apk/jvm/` (this) |
+| --- | --- | --- |
+| Requirements | apktool, Java 17+, Node 24+ (jadx optional) | Python 3 stdlib only (Node/pnpm only for regen/fmt/test) |
+| Intermediate | smali tree, ~1.3 GB | JSON, ~3 MB |
+| Method | pattern-match `<clinit>` register state + `read()` shapes | execute `<clinit>`/`toString`/scheme read+write in a Dalvik VM |
+| Field types | inferred; `binary` vs `string` not distinguished | exact type trees from mock-`TProtocol` traces, read/write cross-checked per field |
+| Identity | canonical name / RPC string / field-name Jaccard, tier-gated | `toString` real names + member comparison + args/result tracing |
+| Unresolved | reported, held by gates | pruned if unreferenced, discarded if name-unresolved (`--show-unresolved` lists them) |
+
+Counts (LINE 26.18.2 `base.apk`): the smali pipeline's `thrift.ts` held
+2,520 structs / 323 enums before this pipeline ran; partial execution
+extracted 2,877 structs / 7,051 fields / 373 enums / 595 RPC methods and
+the apply added 903 structs, 4 enums, 76 fields and 20 enum values.
+
+Runtime (this VM, 1.5 CPU): smali decompile alone is ~90 s per
+`scripts/apk/README.md`, plus extraction passes; this pipeline's full
+dry-run (extract → RPC → resolve → apply report) measured:
+
+| APK | structs | fields | enums | RPC | dry-run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 14.4.6 | 2,443 | 6,033 | 314 | 555 | 3m46s |
+| 26.18.2 | 2,877 | 7,051 | 373 | 595 | 5m07s |
+| 26.19.2 | 2,881 | 7,051 | 373 | 596 | 5m22s |
+
+All three extracted at 100% struct/field success. Against the
+26.18.2-synced `thrift.ts`, 26.19.2 would add 4 structs, 5 fields and
+2 enum values (dry-run).
