@@ -65,14 +65,14 @@ Intermediate JSON (`schema.json`, `rpc.json`, `names.json`,
 
 ## Comparison with scripts/apk/ (smali pipeline)
 
-| | `scripts/apk/` | `scripts/apk/jvm/` (this) |
-| --- | --- | --- |
-| Requirements | apktool, Java 17+, Node 24+ (jadx optional) | Python 3 stdlib only (Node/pnpm only for regen/fmt/test) |
-| Intermediate | smali tree, ~1.3 GB | JSON, ~3 MB |
-| Method | pattern-match `<clinit>` register state + `read()` shapes | execute `<clinit>`/`toString`/scheme read+write in a Dalvik VM |
-| Field types | inferred; `binary` vs `string` not distinguished | exact type trees from mock-`TProtocol` traces, read/write cross-checked per field |
-| Identity | canonical name / RPC string / field-name Jaccard, tier-gated | `toString` real names + member comparison + args/result tracing |
-| Unresolved | reported, held by gates | pruned if unreferenced, discarded if name-unresolved (`--show-unresolved` lists them) |
+|              | `scripts/apk/`                                               | `scripts/apk/jvm/` (this)                                                             |
+| ------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Requirements | apktool, Java 17+, Node 24+ (jadx optional)                  | Python 3 stdlib only (Node/pnpm only for regen/fmt/test)                              |
+| Intermediate | smali tree, ~1.3 GB                                          | JSON, ~3 MB                                                                           |
+| Method       | pattern-match `<clinit>` register state + `read()` shapes    | execute `<clinit>`/`toString`/scheme read+write in a Dalvik VM                        |
+| Field types  | inferred; `binary` vs `string` not distinguished             | exact type trees from mock-`TProtocol` traces, read/write cross-checked per field     |
+| Identity     | canonical name / RPC string / field-name Jaccard, tier-gated | `toString` real names + member comparison + args/result tracing                       |
+| Unresolved   | reported, held by gates                                      | pruned if unreferenced, discarded if name-unresolved (`--show-unresolved` lists them) |
 
 Counts (LINE 26.18.2 `base.apk`): the smali pipeline's `thrift.ts` held
 2,520 structs / 323 enums before this pipeline ran; partial execution
@@ -85,11 +85,11 @@ decompile the bulk of it, ~1.2 GB smali tree; extracted 1,197 structs /
 254 enums by its structural detection). This pipeline's full dry-run
 (extract → RPC → resolve → apply report) measured:
 
-| APK | structs | fields | enums | RPC | dry-run |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 14.4.6 | 2,443 | 6,033 | 314 | 555 | 3m46s |
-| 26.18.2 | 2,877 | 7,051 | 373 | 595 | 5m07s |
-| 26.19.2 | 2,881 | 7,051 | 373 | 596 | 5m22s |
+| APK     | structs | fields | enums | RPC | dry-run |
+| ------- | ------: | -----: | ----: | --: | ------: |
+| 14.4.6  |   2,443 |  6,033 |   314 | 555 |   3m46s |
+| 26.18.2 |   2,877 |  7,051 |   373 | 595 |   5m07s |
+| 26.19.2 |   2,881 |  7,051 |   373 | 596 |   5m22s |
 
 All three extracted at 100% struct/field success. Against the
 26.18.2-synced `thrift.ts`, 26.19.2 would add 4 structs, 5 fields and
