@@ -69,6 +69,7 @@ export const Thrift: LooseType = {
 		"194": "WINMETRO_BETA",
 		"195": "WINMETRO_ALPHA",
 		"200": "S40",
+		"208": "S40",
 		"209": "S40_RC",
 		"210": "S40_BETA",
 		"211": "S40_ALPHA",
@@ -429,6 +430,11 @@ export const Thrift: LooseType = {
 		"4": "TOO_MANY_REQUESTS",
 		"5": "MALFORMED_REQUEST",
 		"6": "TRACKING_META_QRCODE_FAVORED",
+		"7": "TRACKING_META_UPGRADE_FAVORED",
+		"8": "NOT_FOUND",
+		"9": "FEATURE_RESTRICTED",
+		"10": "SELF_CONTACT",
+		"11": "NOT_PREMIUM",
 	},
 	LN0_X0: {
 		"1": "USER",
@@ -471,6 +477,8 @@ export const Thrift: LooseType = {
 		"101": "WALLET",
 		"201": "ASSET",
 		"301": "SHOPPING",
+		"401": "V4_TOP_AREA",
+		"501": "MINI",
 	},
 	NZ0_EnumC12170h: {
 		"0": "HIDE_BADGE",
@@ -1367,6 +1375,7 @@ export const Thrift: LooseType = {
 		"11": "AUTO_SUGGEST_FOLLOW_UP",
 		"12": "PHISHING_SITE_DETECTION",
 		"13": "SMART_STICKER_SUGGEST",
+		"14": "AUTO_SUGGEST_TRIAL_STICKER_DISPLAY",
 	},
 	Pb1_S7: {
 		"1": "NONE",
@@ -1508,8 +1517,9 @@ export const Thrift: LooseType = {
 		"7": "PERMANENT_LINK_INVALID_REQUEST",
 		"8": "NO_DESTINATION_URL",
 		"9": "SERVICE_ALREADY_TERMINATED",
-		"100": "SERVER_ERROR",
 		"10": "ID_FEDERATION_REQUIRED",
+		"11": "OS_NOT_SUPPORTED",
+		"100": "SERVER_ERROR",
 	},
 	Qj_EnumC13604v: {
 		"1": "GEOLOCATION",
@@ -1858,6 +1868,7 @@ export const Thrift: LooseType = {
 		"3": "INITIAL_BACKUP_STATE_FINISHED",
 		"4": "INITIAL_BACKUP_STATE_ABORTED",
 		"5": "INITIAL_BACKUP_STATE_MEDIA_ONGOING",
+		"6": "INITIAL_BACKUP_STATE_RESET",
 	},
 	T70_EnumC14390b: {
 		"0": "UNKNOWN",
@@ -1911,6 +1922,7 @@ export const Thrift: LooseType = {
 	U70_c: {
 		"0": "INTERNAL_ERROR",
 		"1": "FORBIDDEN",
+		"2": "SESSION_NOT_FOUND",
 		"100": "INVALID_CONTEXT",
 	},
 	Uf_EnumC14873o: {
@@ -2317,6 +2329,9 @@ export const Thrift: LooseType = {
 	fN0_G: {
 		"1": "APPLE",
 		"2": "GOOGLE",
+		"3": "TRIAL",
+		"4": "DOGFOOD",
+		"5": "MUSIC",
 	},
 	fN0_H: {
 		"1": "INACTIVE",
@@ -2340,6 +2355,7 @@ export const Thrift: LooseType = {
 		"9": "LINE_APPLE",
 		"10": "LINE_GOOGLE",
 		"11": "YAHOO_WALLET",
+		"12": "LINE_MUSIC",
 	},
 	fN0_q: {
 		"0": "UNKNOWN",
@@ -2418,6 +2434,7 @@ export const Thrift: LooseType = {
 		"2": "DOES_NOT_RESPOND",
 		"3": "RESPOND_MANUALLY",
 		"4": "RESPOND_AUTOMATICALLY",
+		"5": "RESPOND_WITH_AI_CHATBOT",
 	},
 	jf_EnumC27717f: {
 		"0": "UNKNOWN",
@@ -2438,6 +2455,7 @@ export const Thrift: LooseType = {
 	kf_p: {
 		"0": "RICHMENU",
 		"1": "TALK_ROOM",
+		"2": "SERVICE_MENU_BAR",
 	},
 	kf_r: {
 		"0": "WEB",
@@ -2497,6 +2515,7 @@ export const Thrift: LooseType = {
 		"1": "AUTHENTICATION_FAILED",
 		"3": "INVALID_STATE",
 		"5": "NOT_FOUND",
+		"6": "USER_IS_BANNED",
 		"20": "INTERNAL_ERROR",
 		"33": "MAINTENANCE_ERROR",
 	},
@@ -2512,6 +2531,7 @@ export const Thrift: LooseType = {
 		"3": "ALREADY_JOINED",
 		"4": "NOT_SUPPORTED_LINE_VERSION",
 		"5": "BOT_USER_REGION_IS_NOT_MATCH",
+		"6": "USER_IS_BANNED",
 	},
 	q80_EnumC33651c: {
 		"0": "INTERNAL_ERROR",
@@ -3061,6 +3081,11 @@ export const Thrift: LooseType = {
 			name: "payload",
 			struct: "Qj_C13599p",
 		},
+		{
+			fid: 4,
+			name: "customMessage",
+			struct: "LiffErrorCustomMessage",
+		},
 	],
 	MembershipException: [
 		{
@@ -3407,6 +3432,11 @@ export const Thrift: LooseType = {
 			fid: 3,
 			name: "lossUrl",
 			type: 11,
+		},
+		{
+			fid: 4,
+			name: "clickToRefresh",
+			type: 2,
 		},
 	],
 	AR0_o: [
@@ -4455,6 +4485,11 @@ export const Thrift: LooseType = {
 			name: "content",
 			struct: "ContentRequest",
 		},
+		{
+			fid: 5,
+			name: "subTab",
+			type: 8,
+		},
 	],
 	BannerResponse: [
 		{
@@ -4685,6 +4720,16 @@ export const Thrift: LooseType = {
 			fid: 23,
 			name: "pop",
 			type: 2,
+		},
+		{
+			fid: 24,
+			name: "botDisplayName",
+			type: 11,
+		},
+		{
+			fid: 25,
+			name: "botLegalCountryCode",
+			type: 11,
 		},
 	],
 	BeaconTouchActions: [
@@ -5077,6 +5122,31 @@ export const Thrift: LooseType = {
 			fid: 38,
 			name: "region",
 			type: 11,
+		},
+		{
+			fid: 39,
+			name: "serviceMenuBar",
+			struct: "ServiceMenuBar",
+		},
+		{
+			fid: 40,
+			name: "brandType",
+			type: 8,
+		},
+		{
+			fid: 41,
+			name: "verifiedIconType",
+			type: 8,
+		},
+		{
+			fid: 42,
+			name: "lineWorks",
+			type: 2,
+		},
+		{
+			fid: 43,
+			name: "aiAgent",
+			struct: "AiAgent",
 		},
 	],
 	BuddyDetailWithPersonal: [
@@ -5648,6 +5718,11 @@ export const Thrift: LooseType = {
 			name: "animationEffectContent",
 			struct: "AnimationEffectContent",
 		},
+		{
+			fid: 5,
+			name: "iconDisplayRuleV2",
+			struct: "IconDisplayRuleV2",
+		},
 	],
 	CampaignProperty: [
 		{
@@ -5693,6 +5768,11 @@ export const Thrift: LooseType = {
 			fid: 2,
 			name: "usablePackageIds",
 			set: 11,
+		},
+		{
+			fid: 3,
+			name: "packageInfo",
+			list: "PackageInfoForCreateCheck",
 		},
 	],
 	CancelChatInvitationRequest: [
@@ -6762,6 +6842,11 @@ export const Thrift: LooseType = {
 			name: "sortId",
 			type: 8,
 		},
+		{
+			fid: 5,
+			name: "status",
+			struct: "CollectionItemStatus",
+		},
 	],
 	CombinationStickerMetadata: [
 		{
@@ -7206,6 +7291,21 @@ export const Thrift: LooseType = {
 			name: "priority",
 			struct: "Priority",
 		},
+		{
+			fid: 14,
+			name: "clickToRefresh",
+			type: 2,
+		},
+		{
+			fid: 15,
+			name: "noBidCallbackV2",
+			struct: "NoBidCallbackV2",
+		},
+		{
+			fid: 16,
+			name: "badgeV2",
+			struct: "BadgeV2",
+		},
 	],
 	ContentRequest: [
 		{
@@ -7548,6 +7648,16 @@ export const Thrift: LooseType = {
 			fid: 5,
 			name: "dataRetentionEndTime",
 			type: 10,
+		},
+		{
+			fid: 6,
+			name: "productTier",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "allowedBenefits",
+			set: 11,
 		},
 	],
 	DataUserBot: [
@@ -8653,6 +8763,16 @@ export const Thrift: LooseType = {
 			name: "expiresAtMillis",
 			type: 10,
 		},
+		{
+			fid: 8,
+			name: "isSeasonal",
+			type: 2,
+		},
+		{
+			fid: 9,
+			name: "newUntil",
+			type: 10,
+		},
 	],
 	ForceEndLiveTalkRequest: [
 		{
@@ -8983,6 +9103,11 @@ export const Thrift: LooseType = {
 			name: "balance",
 			struct: "Balance",
 		},
+		{
+			fid: 2,
+			name: "unlinkedPayPayPoints",
+			struct: "Balance",
+		},
 	],
 	GetBalanceSummaryResponseV2: [
 		{
@@ -9139,6 +9264,11 @@ export const Thrift: LooseType = {
 			fid: 1,
 			name: "campaignType",
 			type: 11,
+		},
+		{
+			fid: 2,
+			name: "tabIdentifier",
+			struct: "NZ0_EnumC12169g1",
 		},
 	],
 	GetCampaignResponse: [
@@ -10735,6 +10865,11 @@ export const Thrift: LooseType = {
 			name: "availablePremiumTypes",
 			list: 8,
 		},
+		{
+			fid: 5,
+			name: "isPremiumBackupBenefitIncluded",
+			type: 2,
+		},
 	],
 	GetPremiumDataRetentionResponse: [
 		{
@@ -10838,6 +10973,21 @@ export const Thrift: LooseType = {
 			fid: 19,
 			name: "nextPaymentTime",
 			type: 10,
+		},
+		{
+			fid: 20,
+			name: "productTier",
+			type: 11,
+		},
+		{
+			fid: 21,
+			name: "activeSubscriptionStatuses",
+			list: "AggregateSubscriptionStatus",
+		},
+		{
+			fid: 22,
+			name: "settingsUi",
+			struct: "SettingsUi",
 		},
 	],
 	GetPreviousMessagesV2Request: [
@@ -12077,6 +12227,11 @@ export const Thrift: LooseType = {
 			name: "expectedAutoExchangedCoinBalance",
 			type: 11,
 		},
+		{
+			fid: 6,
+			name: "pointType",
+			type: 8,
+		},
 	],
 	GetUserCollectionsRequest: [
 		{
@@ -12946,6 +13101,11 @@ export const Thrift: LooseType = {
 			fid: 1,
 			name: "availableForCombinationSticker",
 			type: 2,
+		},
+		{
+			fid: 2,
+			name: "combinationStickerProperty",
+			struct: "CombinationStickerProperty",
 		},
 	],
 	IssueBirthdayGiftTokenRequest: [
@@ -13871,6 +14031,11 @@ export const Thrift: LooseType = {
 			name: "advertisingId",
 			struct: "LiffAdvertisingId",
 		},
+		{
+			fid: 3,
+			name: "inAppPurchaseAvailable",
+			type: 2,
+		},
 	],
 	LiffErrorConsentRequired: [
 		{
@@ -14071,6 +14236,36 @@ export const Thrift: LooseType = {
 			name: "useMinimizeButtonAllowed",
 			type: 2,
 		},
+		{
+			fid: 33,
+			name: "singleTabOnly",
+			type: 2,
+		},
+		{
+			fid: 34,
+			name: "useFavoriteAllowed",
+			type: 2,
+		},
+		{
+			fid: 35,
+			name: "discoverMiniAllowed",
+			type: 2,
+		},
+		{
+			fid: 36,
+			name: "favoriteNudgeAllowed",
+			type: 2,
+		},
+		{
+			fid: 37,
+			name: "goToTopDisabled",
+			type: 2,
+		},
+		{
+			fid: 38,
+			name: "nativeUiSafeAreaAllowed",
+			type: 2,
+		},
 	],
 	LiffViewRequest: [
 		{
@@ -14117,6 +14312,11 @@ export const Thrift: LooseType = {
 			fid: 9,
 			name: "requestedUrl",
 			type: 11,
+		},
+		{
+			fid: 10,
+			name: "experimentContext",
+			struct: "LiffExperimentContext",
 		},
 	],
 	LiffViewResponse: [
@@ -14265,6 +14465,56 @@ export const Thrift: LooseType = {
 			fid: 29,
 			name: "providerSessionIdSendingAllowed",
 			type: 2,
+		},
+		{
+			fid: 30,
+			name: "screenRecordingStateNotificationAllowed",
+			type: 2,
+		},
+		{
+			fid: 31,
+			name: "callStateNotificationAllowed",
+			type: 2,
+		},
+		{
+			fid: 32,
+			name: "calendarReadAllowed",
+			type: 2,
+		},
+		{
+			fid: 33,
+			name: "lineCalendarWriteAllowed",
+			type: 2,
+		},
+		{
+			fid: 34,
+			name: "acaPaymentPreferred",
+			type: 2,
+		},
+		{
+			fid: 35,
+			name: "ageVerificationRequired",
+			type: 2,
+		},
+		{
+			fid: 36,
+			name: "uniqueId",
+			type: 11,
+		},
+		{
+			fid: 37,
+			name: "miniHistoryPageAllowed",
+			type: 2,
+		},
+		{
+			fid: 38,
+			name: "utsParams",
+			struct: "UTSParams",
+		},
+		{
+			fid: 39,
+			name: "requiredMinimumAge",
+			type: 8,
 		},
 	],
 	LiffViewWithoutUserContextRequest: [
@@ -15540,6 +15790,16 @@ export const Thrift: LooseType = {
 			name: "iconAltText",
 			type: 11,
 		},
+		{
+			fid: 4,
+			name: "greenThemeIconUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "whiteThemeIconUrl",
+			type: 11,
+		},
 	],
 	NZ0_C12150a0: [],
 	NZ0_C12152b: [],
@@ -16377,12 +16637,32 @@ export const Thrift: LooseType = {
 			map: 11,
 			key: 11,
 		},
+		{
+			fid: 2,
+			name: "simCard",
+			struct: "SimCard",
+		},
 	],
 	OpenSessionResponse: [
 		{
 			fid: 1,
 			name: "authSessionId",
 			type: 11,
+		},
+		{
+			fid: 2,
+			name: "countryCode",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "countryInEEA",
+			type: 2,
+		},
+		{
+			fid: 4,
+			name: "countrySetOfEEA",
+			set: 11,
 		},
 	],
 	OperationResponse: [
@@ -17362,6 +17642,16 @@ export const Thrift: LooseType = {
 			name: "chatroomPopup",
 			struct: "ChatroomPopup",
 		},
+		{
+			fid: 3,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "backgroundColorCode",
+			type: 11,
+		},
 	],
 	PopupProperty: [
 		{
@@ -17663,6 +17953,16 @@ export const Thrift: LooseType = {
 			name: "customDownloadButtonLabel",
 			type: 11,
 		},
+		{
+			fid: 109,
+			name: "generatedByAI",
+			type: 2,
+		},
+		{
+			fid: 110,
+			name: "usageState",
+			type: 8,
+		},
 	],
 	ProductList: [
 		{
@@ -17923,6 +18223,11 @@ export const Thrift: LooseType = {
 			fid: 100,
 			name: "promotionInfo",
 			struct: "PromotionInfo",
+		},
+		{
+			fid: 101,
+			name: "usageState",
+			type: 8,
 		},
 	],
 	ProductSummaryForAutoSuggest: [
@@ -18196,6 +18501,11 @@ export const Thrift: LooseType = {
 			fid: 6,
 			name: "brandType",
 			struct: "Ob1_EnumC12641m",
+		},
+		{
+			fid: 7,
+			name: "region",
+			type: 11,
 		},
 	],
 	PromotionBuddyInfo: [
@@ -18678,6 +18988,11 @@ export const Thrift: LooseType = {
 			name: "permanentLinkInvalidRequest",
 			struct: "LiffErrorPermanentLinkInvalidRequest",
 		},
+		{
+			fid: 5,
+			name: "idFederationRequired",
+			struct: "LiffErrorIDFederationRequired",
+		},
 	],
 	Qj_C13602t: [
 		{
@@ -18938,6 +19253,11 @@ export const Thrift: LooseType = {
 			fid: 1,
 			name: "predefinedReactionType",
 			struct: "MessageReactionType",
+		},
+		{
+			fid: 2,
+			name: "paidReactionType",
+			struct: "PaidReactionType",
 		},
 	],
 	RecommendationDetail: [
@@ -19284,6 +19604,11 @@ export const Thrift: LooseType = {
 			fid: 4,
 			name: "itemId",
 			type: 11,
+		},
+		{
+			fid: 5,
+			name: "items",
+			list: "SimpleCollectionItem",
 		},
 	],
 	RemoveLiveTalkSubscriptionRequest: [
@@ -19929,6 +20254,11 @@ export const Thrift: LooseType = {
 			fid: 7,
 			name: "richFormatPayload",
 			struct: "Uf_t",
+		},
+		{
+			fid: 8,
+			name: "noBidCallbackV2",
+			struct: "NoBidCallbackV2",
 		},
 	],
 	RichImage: [
@@ -23858,6 +24188,11 @@ export const Thrift: LooseType = {
 			name: "availableForCombinationSticker",
 			type: 2,
 		},
+		{
+			fid: 11,
+			name: "combinationStickerProperty",
+			struct: "CombinationStickerProperty",
+		},
 	],
 	StickerIdRange: [
 		{
@@ -24071,6 +24406,11 @@ export const Thrift: LooseType = {
 			name: "availableForCombinationSticker",
 			type: 2,
 		},
+		{
+			fid: 11,
+			name: "combinationStickerProperty",
+			struct: "CombinationStickerProperty",
+		},
 	],
 	SticonProperty: [
 		{
@@ -24194,6 +24534,11 @@ export const Thrift: LooseType = {
 			fid: 8,
 			name: "provider",
 			struct: "w1",
+		},
+		{
+			fid: 9,
+			name: "hideCloseButton",
+			type: 2,
 		},
 	],
 	SubTab: [
@@ -24424,6 +24769,11 @@ export const Thrift: LooseType = {
 			fid: 17,
 			name: "originalValidUntil",
 			type: 10,
+		},
+		{
+			fid: 18,
+			name: "subplan",
+			type: 8,
 		},
 	],
 	SuggestDictionarySetting: [
@@ -24916,6 +25266,11 @@ export const Thrift: LooseType = {
 			name: "themeResourceType",
 			struct: "Ob1_c2",
 		},
+		{
+			fid: 3,
+			name: "liquidGlassSupport",
+			type: 8,
+		},
 	],
 	ThemeSummary: [
 		{
@@ -25279,6 +25634,22 @@ export const Thrift: LooseType = {
 			name: "hashedPassword",
 			type: 11,
 		},
+		{
+			fid: 3,
+			name: "nextBackupHeader",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 4,
+			name: "withNewMasterKey",
+			type: 2,
+		},
+		{
+			fid: 5,
+			name: "payloadDataList",
+			list: "Pb1_X5",
+		},
 	],
 	UpdateProfileAttributesRequest: [
 		{
@@ -25286,6 +25657,11 @@ export const Thrift: LooseType = {
 			name: "profileAttributes",
 			map: "ProfileContent",
 			key: 8,
+		},
+		{
+			fid: 3,
+			name: "profileId",
+			type: 11,
 		},
 	],
 	UpdateReason: [
@@ -25604,6 +25980,11 @@ export const Thrift: LooseType = {
 		{
 			fid: 3,
 			name: "deletedFromBlockList",
+			type: 2,
+		},
+		{
+			fid: 4,
+			name: "premiumBlocked",
 			type: 2,
 		},
 	],
@@ -28687,6 +29068,11 @@ export const Thrift: LooseType = {
 			name: "e",
 			struct: "SecondaryPwlessLoginException",
 		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
 	],
 	blockContact_args: [
 		{
@@ -31497,6 +31883,11 @@ export const Thrift: LooseType = {
 			fid: 1,
 			name: "e",
 			struct: "SecondaryPwlessLoginException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
 		},
 	],
 	getChallengeForPrimaryReg_args: [
@@ -35556,6 +35947,11 @@ export const Thrift: LooseType = {
 			name: "talkroom",
 			struct: "TalkroomEvent",
 		},
+		{
+			fid: 3,
+			name: "servicemenubar",
+			struct: "ServicemenubarEvent",
+		},
 	],
 	kf_w: [
 		{
@@ -38406,6 +38802,11 @@ export const Thrift: LooseType = {
 	],
 	updateProfileAttributes_result: [
 		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateProfileAttributesResponse",
+		},
+		{
 			fid: 1,
 			name: "e",
 			struct: "TalkException",
@@ -39452,6 +39853,9538 @@ export const Thrift: LooseType = {
 	StatusBadge: {
 		"1": "LIVETALK_ONAIR",
 	},
+	AbortInitialBackupForMigRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	AbortInitialBackupForMigResponse: [],
+	AbortInitialBackupRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	AbortInitialBackupResponse: [],
+	AcceptChatInvitationByTicketResponse: [],
+	AcceptChatInvitationResponse: [],
+	AccountAuthFactorQueryException: [
+		{
+			fid: 1,
+			name: "code",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "alertMessage",
+			type: 11,
+		},
+	],
+	AccountPasskeyCommandException: [
+		{
+			fid: 1,
+			name: "code",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "alertMessage",
+			type: 11,
+		},
+	],
+	AccountPhoneNumberCommandException: [
+		{
+			fid: 1,
+			name: "code",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "alertMessage",
+			type: 11,
+		},
+	],
+	AccountReloginException: [
+		{
+			fid: 1,
+			name: "code",
+			struct: "T70_EnumC14406j",
+		},
+		{
+			fid: 2,
+			name: "alertMessage",
+			type: 11,
+		},
+	],
+	AccountSSRestoreException: [
+		{
+			fid: 1,
+			name: "code",
+			struct: "T70_EnumC14406j",
+		},
+		{
+			fid: 2,
+			name: "alertMessage",
+			type: 11,
+		},
+		{
+			fid: 11,
+			name: "webAuthDetails",
+			struct: "WebAuthDetails",
+		},
+	],
+	AdTypeOptOutClickEventResponse: [],
+	AddFavoriteMiniAppsError: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+	],
+	AddFavoriteMiniAppsRequest: [
+		{
+			fid: 1,
+			name: "favorites",
+			list: "FavoriteMiniApp",
+		},
+	],
+	AddFavoriteMiniAppsResponse: [
+		{
+			fid: 1,
+			name: "error",
+			struct: "AddFavoriteMiniAppsError",
+		},
+	],
+	AddFriendByMidResponse: [],
+	AddFriendsByMidsRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "userMids",
+			set: 11,
+		},
+		{
+			fid: 3,
+			name: "tracking",
+			struct: "AddFriendTracking",
+		},
+	],
+	AddFriendsByMidsResponse: [
+		{
+			fid: 1,
+			name: "friendMids",
+			set: 11,
+		},
+		{
+			fid: 2,
+			name: "failedMids",
+			map: 2,
+			key: 11,
+		},
+	],
+	AddItemToCollectionResponse: [],
+	AddLifetimeKeyBackupPayloadDataListRequest: [
+		{
+			fid: 1,
+			name: "payloadDataList",
+			list: "Pb1_X5",
+		},
+	],
+	AddLifetimeKeyBackupPayloadDataListResponse: [
+		{
+			fid: 1,
+			name: "failedPayloads",
+			list: "LifetimeBackupFailedPayload",
+		},
+	],
+	AddMetaAddressBook: [],
+	AddMetaAlbumCPF: [],
+	AddMetaAvatarOASetting: [],
+	AddMetaBeaconBanner: [],
+	AddMetaChat: [
+		{
+			fid: 1,
+			name: "chatMid",
+			type: 11,
+		},
+	],
+	AddMetaChatHeader: [],
+	AddMetaChatList: [],
+	AddMetaChatMenu: [],
+	AddMetaFriendRecommendation: [],
+	AddMetaFriendRequest: [],
+	AddMetaHomeRecommendation: [],
+	AddMetaHomeTabCPF: [],
+	AddMetaLineLab: [],
+	AddMetaLineLiveViewer: [],
+	AddMetaLineThings: [],
+	AddMetaLineToCall: [],
+	AddMetaMediaCapture: [],
+	AddMetaNewsDigestADCPF: [],
+	AddMetaOA: [],
+	AddMetaOACall: [],
+	AddMetaOAChatHeader: [],
+	AddMetaOpenchatCPF: [],
+	AddMetaPremiumAgreement: [],
+	AddMetaSmartChannelCPF: [],
+	AddMetaTimeline: [],
+	AddMetaTimelineCPF: [],
+	AddMetaUnifiedSearch: [],
+	AddMetaUnifiedSearchOATab: [],
+	AddMetaUrlScheme: [
+		{
+			fid: 1,
+			name: "url",
+			type: 11,
+		},
+	],
+	AddMetaUsersWhoAddedYou: [],
+	AddMetaWalletTabCPF: [],
+	AddOaFriendRequest: [],
+	AggregateSubscriptionStatus: [
+		{
+			fid: 1,
+			name: "productId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "productTier",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "subscriptionStatus",
+			struct: "fN0_H",
+		},
+		{
+			fid: 4,
+			name: "subscriptionGroup",
+			type: 11,
+		},
+	],
+	AiAgent: [
+		{
+			fid: 1,
+			name: "approachUrl",
+			type: 11,
+		},
+	],
+	AssetMetaPopup: [
+		{
+			fid: 1,
+			name: "id",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "validFrom",
+			type: 10,
+		},
+		{
+			fid: 3,
+			name: "validTo",
+			type: 10,
+		},
+		{
+			fid: 4,
+			name: "count",
+			struct: "PopupCount",
+		},
+		{
+			fid: 5,
+			name: "content",
+			struct: "AssetMetaPopupContent",
+		},
+		{
+			fid: 6,
+			name: "filter",
+			struct: "PopupFilter",
+		},
+	],
+	AssetMetaPopupContent: [
+		{
+			fid: 1,
+			name: "displayStyle",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "premiumIcon",
+			struct: "PopupPremiumIcon",
+		},
+		{
+			fid: 3,
+			name: "title",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "message",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "image",
+			struct: "PopupImage",
+		},
+		{
+			fid: 6,
+			name: "buttons",
+			struct: "PopupButtons",
+		},
+		{
+			fid: 7,
+			name: "bottomSheetStyle",
+			struct: "BottomSheetStyle",
+		},
+	],
+	AssetServiceInfoV3: [
+		{
+			fid: 1,
+			name: "status",
+			struct: "NZ0_C0",
+		},
+		{
+			fid: 2,
+			name: "myAssetServiceCode",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "signupText",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "landingUrl",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "currencyProperty",
+			struct: "CurrencyProperty",
+		},
+		{
+			fid: 8,
+			name: "balance",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "profit",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "maintenanceText",
+			type: 11,
+		},
+		{
+			fid: 11,
+			name: "pocketMoneyInfo",
+			struct: "PocketMoneyInfoV3",
+		},
+	],
+	AttestationRequiredException: [],
+	AuthenticatePasskeyRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "authenticationPublicKeyCredential",
+			struct: "AuthenticationPublicKeyCredential",
+		},
+	],
+	AuthenticatePasskeyResponse: [
+		{
+			fid: 1,
+			name: "sameUdidFromAccount",
+			type: 2,
+		},
+	],
+	AuthenticateWithPaakResponse: [],
+	AuthenticationExtensionsPRFInputs: [
+		{
+			fid: 1,
+			name: "eval",
+			struct: "AuthenticationExtensionsPRFValues",
+		},
+		{
+			fid: 2,
+			name: "evalByCredential",
+			map: "AuthenticationExtensionsPRFValues",
+			key: 11,
+		},
+	],
+	AuthenticationExtensionsPRFOutputs: [
+		{
+			fid: 1,
+			name: "enabled",
+			type: 2,
+		},
+	],
+	AuthenticationExtensionsPRFValues: [
+		{
+			fid: 1,
+			name: "first",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "second",
+			type: 11,
+		},
+	],
+	AuthenticationPublicKeyCredential: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "type",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "response",
+			struct: "AuthenticatorAssertionResponse",
+		},
+		{
+			fid: 4,
+			name: "authenticatorAttachment",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "clientExtensionResults",
+			struct: "AuthenticationExtensionsClientOutputs",
+		},
+	],
+	BadgeV2: [
+		{
+			fid: 1,
+			name: "regularBadge",
+			struct: "RegularBadge",
+		},
+		{
+			fid: 2,
+			name: "urgentBadge",
+			struct: "UrgentBadge",
+		},
+	],
+	BalanceShortcutEpiInfo: [
+		{
+			fid: 1,
+			name: "balanceShortcuts",
+			list: "BalanceShortcut",
+		},
+	],
+	BannerTarget: [
+		{
+			fid: 1,
+			name: "type",
+			struct: "SquareJoinMethodType",
+		},
+		{
+			fid: 2,
+			name: "value",
+			struct: "SquareJoinMethodValue",
+		},
+	],
+	BlockRelationRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "targetUserMid",
+			type: 11,
+		},
+	],
+	BlockRelationResponse: [],
+	BottomSheetStyle: [
+		{
+			fid: 1,
+			name: "useDefaultColor",
+			type: 2,
+		},
+		{
+			fid: 2,
+			name: "lightThemeColors",
+			struct: "PopupColorSet",
+		},
+		{
+			fid: 3,
+			name: "darkThemeColors",
+			struct: "PopupColorSet",
+		},
+	],
+	BulkUpdateChatStatusRequest: [
+		{
+			fid: 1,
+			name: "chatMids",
+			list: 11,
+		},
+		{
+			fid: 2,
+			name: "trusted",
+			type: 2,
+		},
+	],
+	BulkUpdateChatStatusResponse: [],
+	CampaignStatusInfo: [
+		{
+			fid: 1,
+			name: "imageUrl",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "text",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "iconType",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "progress",
+			type: 11,
+		},
+	],
+	CancelChatInvitationResponse: [],
+	CancelPaakAuthResponse: [],
+	CancelPaakAuthenticationResponse: [],
+	CancelPinCodeResponse: [],
+	CelebrityNotice: [
+		{
+			fid: 1,
+			name: "result",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "category",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "name",
+			type: 11,
+		},
+	],
+	CheckEmailAssignedRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CheckIfPasswordSetVerificationEmailVerifiedRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CheckInitialBackupStateForMigRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CheckInitialBackupStateForMigResponse: [
+		{
+			fid: 1,
+			name: "initialBackupState",
+			struct: "T70_C",
+		},
+	],
+	CheckInitialBackupStateRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	CheckInitialBackupStateResponse: [
+		{
+			fid: 1,
+			name: "initialBackupState",
+			struct: "T70_C",
+		},
+	],
+	CheckPinCodeVerifiedRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CheckPinCodeVerifiedResponse: [],
+	CheckQrCodeVerifiedRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CheckQrCodeVerifiedResponse: [],
+	CollectionItemStatus: [
+		{
+			fid: 1,
+			name: "premium",
+			type: 2,
+		},
+		{
+			fid: 2,
+			name: "validUntil",
+			type: 10,
+		},
+	],
+	CombinationStickerProperty: [
+		{
+			fid: 1,
+			name: "useType",
+			type: 8,
+		},
+	],
+	ConfirmPasswordRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "v1HashedPassword",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "clientHashedPassword",
+			type: 11,
+		},
+	],
+	ConfirmPasswordResponse: [
+		{
+			fid: 1,
+			name: "success",
+			type: 2,
+		},
+	],
+	ConnectEapAccountResponse: [],
+	ContactCounts: [
+		{
+			fid: 1,
+			name: "numUserFriendsWithoutBlocked",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "numBotFriendsWithoutBlocked",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "numUserBlockedFriends",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "numBotBlockedFriends",
+			type: 8,
+		},
+		{
+			fid: 5,
+			name: "numUserBlockedWithoutDeleted",
+			type: 8,
+		},
+		{
+			fid: 6,
+			name: "numBotBlockedWithoutDeleted",
+			type: 8,
+		},
+	],
+	ContactModificationV3: [
+		{
+			fid: 1,
+			name: "type",
+			struct: "Pb1_EnumC13029i6",
+		},
+		{
+			fid: 2,
+			name: "luid",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "phones",
+			list: 11,
+		},
+	],
+	ContactRegistrationV3: [
+		{
+			fid: 1,
+			name: "contact",
+			struct: "GetContactV3Response",
+		},
+		{
+			fid: 2,
+			name: "identifier",
+			struct: "AddMetaByPhone",
+		},
+		{
+			fid: 3,
+			name: "luid",
+			type: 11,
+		},
+	],
+	CreateE2EEKeyBackupRequest: [
+		{
+			fid: 1,
+			name: "blobHeader",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "blobPayload",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "reason",
+			struct: "Pb1_A3",
+		},
+	],
+	CreateE2EEKeyBackupResponse: [],
+	CreateLifetimeKeyBackupRequest: [
+		{
+			fid: 1,
+			name: "blobHeader",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "payloadDataList",
+			list: "Pb1_X5",
+		},
+	],
+	CreateLifetimeKeyBackupResponse: [],
+	CreatePinCodeRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CreatePinCodeResponse: [
+		{
+			fid: 1,
+			name: "pinCode",
+			type: 11,
+		},
+	],
+	CreateQrCodeForSecureResponse: [
+		{
+			fid: 1,
+			name: "callbackUrl",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "longPollingMaxCount",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "longPollingIntervalSec",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "nonce",
+			type: 11,
+		},
+	],
+	CreateQrCodeRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CreateQrSessionRequest: [],
+	CreateQrSessionResponse: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	CreateSessionV2Request: [
+		{
+			fid: 1,
+			name: "mid",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "modelName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "deviceUid",
+			type: 11,
+		},
+	],
+	CreateSessionV2Response: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "userProfile",
+			struct: "UserProfile",
+		},
+		{
+			fid: 3,
+			name: "availableAuthFactors",
+			list: "I80_EnumC26394c",
+		},
+		{
+			fid: 4,
+			name: "phoneVerifSupportedCountries",
+			set: 11,
+		},
+	],
+	CredentialCreationOptions: [
+		{
+			fid: 1,
+			name: "mediation",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "publicKey",
+			struct: "PublicKeyCredentialCreationOptions",
+		},
+	],
+	CredentialPropertiesOutput: [
+		{
+			fid: 1,
+			name: "rk",
+			type: 2,
+		},
+	],
+	CredentialRequestOptions: [
+		{
+			fid: 1,
+			name: "mediation",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "publicKey",
+			struct: "PublicKeyCredentialRequestOptions",
+		},
+	],
+	CustomizedColorTemplateDetail: [
+		{
+			fid: 1,
+			name: "backgroundImage",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "backgroundColor",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "foregroundColor",
+			type: 11,
+		},
+	],
+	DefaultBigBannerDetail: [
+		{
+			fid: 1,
+			name: "icon",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "title",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "subtitle",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "copyright",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "buttonText",
+			type: 11,
+		},
+	],
+	DefaultSmallBannerDetail: [
+		{
+			fid: 1,
+			name: "icon",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "title",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "subtitle",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "copyright",
+			type: 11,
+		},
+	],
+	DeleteE2EEKeyBackupRequest: [],
+	DeleteE2EEKeyBackupResponse: [],
+	DeleteFriendRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "friendMid",
+			type: 11,
+		},
+	],
+	DeleteFriendResponse: [],
+	DeleteFromBlockListRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "targetUserMid",
+			type: 11,
+		},
+	],
+	DeleteFromBlockListResponse: [],
+	DeleteGroupCallUrlResponse: [],
+	DeleteMultiProfileResponse: [],
+	DeleteOtherFromChatResponse: [],
+	DeletePasskeyRequest: [
+		{
+			fid: 1,
+			name: "credentialId",
+			type: 11,
+		},
+	],
+	DeletePasskeyResponse: [],
+	DeletePhoneNumberRequest: [],
+	DeletePhoneNumberResponse: [],
+	DeletePrimaryCredentialRequest: [],
+	DeletePrimaryCredentialResponse: [],
+	DeleteSelfFromChatResponse: [],
+	DeviceAttestationException: [],
+	DisconnectEapAccountResponse: [],
+	E2EEGroupSharedKey: [
+		{
+			fid: 1,
+			name: "keyVersion",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "groupKeyId",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "creator",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "creatorKeyId",
+			type: 8,
+		},
+		{
+			fid: 5,
+			name: "receiver",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "receiverKeyId",
+			type: 8,
+		},
+		{
+			fid: 7,
+			name: "encryptedSharedKey",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 8,
+			name: "allowedTypes",
+			set: "ContentType",
+		},
+		{
+			fid: 9,
+			name: "specVersion",
+			type: 8,
+		},
+	],
+	E2EEPublicKey: [
+		{
+			fid: 1,
+			name: "version",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "keyId",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "keyData",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 5,
+			name: "createdTime",
+			type: 10,
+		},
+	],
+	E2eeMetadata: [
+		{
+			fid: 1,
+			name: "e2eePublicKeyId",
+			type: 10,
+		},
+	],
+	E2eeReencryptRequest: [
+		{
+			fid: 1,
+			name: "messages",
+			map: "Message",
+			key: 10,
+		},
+	],
+	E2eeReencryptResponse: [],
+	EditItemsInCollectionResponse: [],
+	EditMessageRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "message",
+			struct: "Message",
+		},
+	],
+	EditMessageResponse: [
+		{
+			fid: 1,
+			name: "message",
+			struct: "Message",
+		},
+	],
+	EncryptedBinary: [
+		{
+			fid: 1,
+			name: "recoveryKey",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "backupBlobPayload",
+			type: 11,
+			binary: true,
+		},
+	],
+	ExistPinCodeRequest: [],
+	FavoriteMiniApp: [
+		{
+			fid: 1,
+			name: "liffId",
+			type: 11,
+		},
+	],
+	FindContactByPhoneV3Request: [
+		{
+			fid: 1,
+			name: "phone",
+			type: 11,
+		},
+	],
+	FindContactBySearchIdOrTicketV3Request: [],
+	ForceSelection: [
+		{
+			fid: 1,
+			name: "enabled",
+			type: 2,
+		},
+		{
+			fid: 2,
+			name: "frequencyInDays",
+			type: 8,
+		},
+	],
+	FriendAddPathByChat: [],
+	FriendAddPathByChatOrRecommendation: [],
+	FriendAddPathByOthers: [],
+	FriendAddPathByPhone: [],
+	FriendAddPathByQRCode: [],
+	FriendAddPathByRecommendation: [],
+	FriendAddPathByUserId: [],
+	GetAccountProfileRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	GetAccountProfileResponse: [
+		{
+			fid: 1,
+			name: "accountProfile",
+			struct: "UserProfile",
+		},
+	],
+	GetAcctVerifMethodRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	GetAssertionChallengeRequest: [],
+	GetAssetMetaPopupsRequest: [],
+	GetAssetMetaPopupsResponse: [
+		{
+			fid: 1,
+			name: "services",
+			list: "PopupExposureGroupListPerService",
+		},
+		{
+			fid: 2,
+			name: "ttlInSeconds",
+			type: 8,
+		},
+	],
+	GetAttestationChallengeRequest: [],
+	GetAuthenticationMethodsForMigrationRequest: [],
+	GetAuthenticationMethodsForMigrationResponse: [
+		{
+			fid: 1,
+			name: "authenticationMethods",
+			list: 8,
+		},
+	],
+	GetAvailableBackupMethodsRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	GetAvailableBackupMethodsResponse: [
+		{
+			fid: 1,
+			name: "availableBackupMethods",
+			set: 8,
+		},
+	],
+	GetBalanceRequest: [],
+	GetBalanceSummaryRequestV2: [],
+	GetBalanceSummaryV4WithPayV3Request: [],
+	GetBirthdayEffectRequest: [],
+	GetBlockDetailResponse: [
+		{
+			fid: 1,
+			name: "targetUserMid",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "blockDetail",
+			struct: "LN0_V",
+		},
+	],
+	GetBlockDetailTarget: [
+		{
+			fid: 1,
+			name: "targetUserMid",
+			type: 11,
+		},
+	],
+	GetBlockDetailsRequest: [
+		{
+			fid: 1,
+			name: "targetUsers",
+			list: "GetBlockDetailTarget",
+		},
+		{
+			fid: 2,
+			name: "syncReason",
+			struct: "Pb1_V7",
+		},
+	],
+	GetBlockDetailsResponse: [
+		{
+			fid: 1,
+			name: "responses",
+			list: "GetBlockDetailResponse",
+		},
+	],
+	GetBotBlockIdsRequest: [
+		{
+			fid: 1,
+			name: "botPageToken",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "deleteFilter",
+			type: 8,
+		},
+	],
+	GetBotBlockIdsResponse: [
+		{
+			fid: 1,
+			name: "botMids",
+			set: 11,
+		},
+		{
+			fid: 2,
+			name: "nextBotPageToken",
+			type: 11,
+		},
+	],
+	GetBotFriendIdsRequest: [
+		{
+			fid: 1,
+			name: "botPageToken",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "blockStatus",
+			struct: "F61_EnumC10204a0",
+		},
+	],
+	GetBotFriendIdsResponse: [
+		{
+			fid: 1,
+			name: "botFriendMids",
+			set: 11,
+		},
+		{
+			fid: 2,
+			name: "nextBotPageToken",
+			type: 11,
+		},
+	],
+	GetByPaginationRequest: [
+		{
+			fid: 1,
+			name: "startScheduledMessageId",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "pageSize",
+			type: 8,
+		},
+	],
+	GetByPaginationResponse: [
+		{
+			fid: 1,
+			name: "scheduledMessages",
+			list: "ScheduledMessage",
+		},
+		{
+			fid: 2,
+			name: "nextScheduledMessageId",
+			type: 10,
+		},
+		{
+			fid: 3,
+			name: "lastE2EEKeyIds",
+			map: 8,
+			key: 11,
+		},
+	],
+	GetCampaignStatusModuleRequest: [
+		{
+			fid: 1,
+			name: "campaignId",
+			type: 11,
+		},
+	],
+	GetCampaignStatusModuleResponse: [
+		{
+			fid: 1,
+			name: "campaignStatusInfo",
+			struct: "CampaignStatusInfo",
+		},
+	],
+	GetDatamodeRequest: [
+		{
+			fid: 1,
+			name: "location",
+			struct: "Geolocation",
+		},
+		{
+			fid: 2,
+			name: "regionCode",
+			type: 11,
+		},
+	],
+	GetDatamodeResponse: [
+		{
+			fid: 1,
+			name: "limitedNetwork",
+			type: 2,
+		},
+	],
+	GetDisasterCasesRequest: [],
+	GetE2EEKeyBackupCertificatesRequest: [],
+	GetE2EEKeyBackupInfoRequest: [],
+	GetEncryptedIdentityV3Response: [
+		{
+			fid: 1,
+			name: "wrappedNonce",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "kdfParameter1",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "kdfParameter2",
+			type: 11,
+			binary: true,
+		},
+	],
+	GetFavoriteDataRequest: [
+		{
+			fid: 1,
+			name: "targetUrl",
+			type: 11,
+		},
+	],
+	GetFavoriteDataResponse: [
+		{
+			fid: 1,
+			name: "favorite",
+			type: 2,
+		},
+	],
+	GetGroupCallUrlsRequest: [],
+	GetHomeServiceListRequest: [],
+	GetIncrementalBackupMessagesRequest: [
+		{
+			fid: 1,
+			name: "chatMid",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "endMessageId",
+			struct: "MessageBoxV2MessageId",
+		},
+		{
+			fid: 3,
+			name: "messagesCount",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "inclusive",
+			type: 2,
+		},
+	],
+	GetIncrementalBackupMessagesResponse: [
+		{
+			fid: 1,
+			name: "messages",
+			list: "Message",
+		},
+		{
+			fid: 2,
+			name: "initialBackupOid",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "hasMoreEntries",
+			type: 2,
+		},
+		{
+			fid: 4,
+			name: "nextEndMessageId",
+			struct: "MessageBoxV2MessageId",
+		},
+	],
+	GetJustInCaseBackupContextRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	GetJustInCaseBackupContextResponse: [
+		{
+			fid: 1,
+			name: "e2eeKeyBackupPeriod",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "appTypeChangedFromPrevDevice",
+			type: 2,
+		},
+	],
+	GetKeyBackupCertificatesV2Request: [],
+	GetKeyboardBannersRequest: [],
+	GetKeyboardBannersResponse: [
+		{
+			fid: 1,
+			name: "keyboardBanners",
+			list: "KeyboardBannerData",
+		},
+	],
+	GetLFLSuggestionRequest: [
+		{
+			fid: 1,
+			name: "majorVersion",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "productType",
+			struct: "zR0_EnumC40579d",
+		},
+		{
+			fid: 3,
+			name: "suggestionType",
+			struct: "AR0_q",
+		},
+	],
+	GetLifetimeKeyBackupPayloadDataListRequest: [
+		{
+			fid: 1,
+			name: "metadataList",
+			list: "Pb1_W5",
+		},
+	],
+	GetLifetimeKeyBackupPayloadDataListResponse: [
+		{
+			fid: 1,
+			name: "payloadDataList",
+			list: "Pb1_X5",
+		},
+		{
+			fid: 2,
+			name: "failedPayloads",
+			list: "LifetimeBackupFailedPayload",
+		},
+	],
+	GetLinePremiumStatusRequest: [],
+	GetLinePremiumStatusResponse: [
+		{
+			fid: 1,
+			name: "validUntil",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "nextPaymentTime",
+			type: 10,
+		},
+		{
+			fid: 3,
+			name: "updatedTime",
+			type: 10,
+		},
+		{
+			fid: 4,
+			name: "freeTrialUsed",
+			type: 2,
+		},
+		{
+			fid: 5,
+			name: "willExpire",
+			type: 2,
+		},
+		{
+			fid: 6,
+			name: "onFreeTrial",
+			type: 2,
+		},
+		{
+			fid: 7,
+			name: "planType",
+			struct: "fN0_p",
+		},
+		{
+			fid: 8,
+			name: "noSyncUntil",
+			type: 10,
+		},
+		{
+			fid: 9,
+			name: "productId",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "currency",
+			type: 11,
+		},
+		{
+			fid: 11,
+			name: "price",
+			type: 11,
+		},
+		{
+			fid: 12,
+			name: "status",
+			struct: "fN0_H",
+		},
+		{
+			fid: 13,
+			name: "productTier",
+			type: 11,
+		},
+		{
+			fid: 14,
+			name: "activeSubscriptionStatuses",
+			list: "AggregateSubscriptionStatus",
+		},
+		{
+			fid: 15,
+			name: "settingsUi",
+			struct: "SettingsUi",
+		},
+	],
+	GetMaskedEmailRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	GetMessageEditNoticeRequest: [
+		{
+			fid: 1,
+			name: "mid",
+			type: 11,
+		},
+	],
+	GetMessageEditNoticeResponse: [
+		{
+			fid: 1,
+			name: "noticeReason",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "expiredTimeMillis",
+			type: 10,
+		},
+	],
+	GetMessageRequestBoxListRequest: [
+		{
+			fid: 1,
+			name: "chatType",
+			struct: "Pb1_Z2",
+		},
+		{
+			fid: 2,
+			name: "pageToken",
+			type: 11,
+		},
+	],
+	GetMessageRequestBoxListResponse: [
+		{
+			fid: 1,
+			name: "chatMids",
+			map: 10,
+			key: 11,
+		},
+		{
+			fid: 2,
+			name: "nextPageToken",
+			type: 11,
+		},
+	],
+	GetMiniAppCategoryRequest: [],
+	GetMiniAppCategoryResponse: [
+		{
+			fid: 1,
+			name: "categories",
+			list: "MiniAppCategoryData",
+		},
+	],
+	GetMiniAppListRequest: [
+		{
+			fid: 1,
+			name: "source",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "categoryId",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "offset",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "limit",
+			type: 8,
+		},
+	],
+	GetMiniAppListResponse: [
+		{
+			fid: 1,
+			name: "miniApps",
+			list: "MiniAppMeta",
+		},
+		{
+			fid: 2,
+			name: "totalCount",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "nextOffset",
+			type: 8,
+		},
+	],
+	GetModuleLayoutV3Request: [
+		{
+			fid: 1,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+	],
+	GetModuleRequest: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "recommendedModelId",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "deviceAdId",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "agreedWithTargetingAdByMid",
+			type: 2,
+		},
+		{
+			fid: 6,
+			name: "deviceId",
+			type: 11,
+		},
+	],
+	GetModuleWithStatusRequest: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "recommendedModelId",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "deviceAdId",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "agreedWithTargetingAdByMid",
+			type: 2,
+		},
+		{
+			fid: 6,
+			name: "deviceId",
+			type: 11,
+		},
+	],
+	GetMusicSubscriptionStatusRequest: [],
+	GetMyAssetInformationV3Request: [
+		{
+			fid: 1,
+			name: "refresh",
+			type: 2,
+		},
+	],
+	GetMyAssetInformationV3Response: [
+		{
+			fid: 1,
+			name: "timestamp",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "assetServiceInfos",
+			list: "AssetServiceInfoV3",
+		},
+		{
+			fid: 3,
+			name: "serviceDisclaimerInfo",
+			struct: "ServiceDisclaimerInfo",
+		},
+	],
+	GetMyMiniRequest: [],
+	GetMyMiniResponse: [
+		{
+			fid: 1,
+			name: "firstDepthTitle",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "seeMoreText",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "secondDepthTitle",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "familyServiceTitle",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "miniActivityTitle",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "miniActivityLinkUrl",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "point",
+			struct: "MyMiniPoint",
+		},
+		{
+			fid: 8,
+			name: "coupon",
+			struct: "MyMiniCoupon",
+		},
+		{
+			fid: 9,
+			name: "campaign",
+			struct: "MyMiniCampaign",
+		},
+		{
+			fid: 10,
+			name: "miniApps",
+			list: "MyMiniMiniApp",
+		},
+		{
+			fid: 11,
+			name: "familyServices",
+			list: "MyMiniFamilyService",
+		},
+	],
+	GetMyMiniV2AllowDuplicateRequest: [],
+	GetMyMiniV2AllowDuplicateResponse: [
+		{
+			fid: 1,
+			name: "responseStatus",
+			struct: "NZ0_W0",
+		},
+		{
+			fid: 2,
+			name: "secondDepthTitle",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "apps",
+			map: "MyMiniV2AllowDuplicateMiniApp",
+			key: 11,
+		},
+		{
+			fid: 4,
+			name: "contents",
+			list: "MyMiniV2AllowDuplicateContent",
+		},
+	],
+	GetPasskeyAuthenticationOptionsRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	GetPasskeyAuthenticationOptionsResponse: [
+		{
+			fid: 1,
+			name: "credentialRequestOptions",
+			struct: "CredentialRequestOptions",
+		},
+	],
+	GetPasskeyRegistrationOptionsRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	GetPasskeyRegistrationOptionsResponse: [
+		{
+			fid: 1,
+			name: "credentialCreationOptions",
+			struct: "CredentialCreationOptions",
+		},
+	],
+	GetPasskeysRequest: [],
+	GetPasskeysResponse: [
+		{
+			fid: 1,
+			name: "passkeys",
+			list: "PasskeyCredential",
+		},
+	],
+	GetPhoneVerifSupportedCountriesForMigRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	GetPhoneVerifSupportedCountriesForMigResponse: [
+		{
+			fid: 1,
+			name: "phoneVerifSupportedCountries",
+			set: 11,
+		},
+	],
+	GetPremiumBackupContextRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	GetPremiumBackupContextResponse: [
+		{
+			fid: 1,
+			name: "currentPremiumStatus",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "availablePremiumTypes",
+			list: 8,
+		},
+		{
+			fid: 3,
+			name: "premiumBackupActive",
+			type: 2,
+		},
+		{
+			fid: 4,
+			name: "willSubscriptionBeCanceled",
+			type: 2,
+		},
+		{
+			fid: 5,
+			name: "isPremiumBackupBenefitIncluded",
+			type: 2,
+		},
+	],
+	GetPremiumContextForMigRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "accountIdentifier",
+			struct: "AccountIdentifier",
+		},
+	],
+	GetPremiumDataRetentionRequest: [],
+	GetPremiumStatusRequest: [],
+	GetProductSummariesInSubscriptionSlotsRequest: [
+		{
+			fid: 1,
+			name: "productType",
+			struct: "Ob1_O0",
+		},
+		{
+			fid: 2,
+			name: "continuationToken",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "limit",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "subscriptionService",
+			struct: "Ob1_S1",
+		},
+		{
+			fid: 5,
+			name: "sortType",
+			struct: "Ob1_V1",
+		},
+	],
+	GetProductSummariesInSubscriptionSlotsResponse: [
+		{
+			fid: 1,
+			name: "products",
+			list: "ProductSummary",
+		},
+		{
+			fid: 2,
+			name: "continuationToken",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "totalSize",
+			type: 10,
+		},
+		{
+			fid: 4,
+			name: "maxSlotCount",
+			type: 8,
+		},
+	],
+	GetProductTiersForClientResponse: [
+		{
+			fid: 1,
+			name: "noSyncUntil",
+			type: 10,
+		},
+	],
+	GetProductTiersRequest: [
+		{
+			fid: 1,
+			name: "region",
+			type: 11,
+		},
+	],
+	GetProfileRequest: [
+		{
+			fid: 1,
+			name: "profileId",
+			type: 11,
+		},
+	],
+	GetProfileResponse: [
+		{
+			fid: 1,
+			name: "profile",
+			struct: "Profile",
+		},
+	],
+	GetQuickMenuRequest: [],
+	GetQuickMenuV2Request: [],
+	GetQuickMenuV2Response: [
+		{
+			fid: 1,
+			name: "pointInfo",
+			struct: "QuickMenuV2PointInfo",
+		},
+		{
+			fid: 2,
+			name: "couponInfo",
+			struct: "QuickMenuV2CouponInfo",
+		},
+		{
+			fid: 3,
+			name: "myCardInfo",
+			struct: "QuickMenuV2MyCardInfo",
+		},
+	],
+	GetRecommendationRequest: [
+		{
+			fid: 1,
+			name: "continuationToken",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "limit",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "productType",
+			struct: "Ob1_O0",
+		},
+		{
+			fid: 4,
+			name: "recommendationType",
+			struct: "Ob1_EnumC12631i1",
+		},
+		{
+			fid: 5,
+			name: "productId",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "subtypes",
+			set: "Ob1_X1",
+		},
+		{
+			fid: 7,
+			name: "shouldShuffle",
+			type: 2,
+		},
+		{
+			fid: 8,
+			name: "includeStickerIds",
+			type: 2,
+		},
+		{
+			fid: 9,
+			name: "shopFilter",
+			struct: "ShopFilter",
+		},
+	],
+	GetResourceFileResponse: [
+		{
+			fid: 1,
+			name: "tagClusterFileResponse",
+			struct: "GetTagClusterFileResponse",
+		},
+	],
+	GetSSEncryptionKeyRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	GetSSEncryptionKeyResponse: [
+		{
+			fid: 1,
+			name: "encryptionKey",
+			struct: "SSEncryptionKey",
+		},
+	],
+	GetSeasonalEffectsRequest: [],
+	GetServiceShortcutMenuRequest: [],
+	GetServiceShortcutMenuV2Request: [],
+	GetServiceShortcutMenuV2Response: [
+		{
+			fid: 1,
+			name: "shortcutItems",
+			list: "ShortcutItem",
+		},
+		{
+			fid: 2,
+			name: "seeMoreText",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "seeLessText",
+			type: 11,
+		},
+	],
+	GetStudentInformationRequest: [],
+	GetSubscriptionSlotHistoryRequest: [
+		{
+			fid: 1,
+			name: "subscriptionService",
+			struct: "Ob1_S1",
+		},
+		{
+			fid: 2,
+			name: "continuationToken",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "limit",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "productType",
+			struct: "Ob1_O0",
+		},
+	],
+	GetSubscriptionSlotHistoryResponse: [
+		{
+			fid: 1,
+			name: "history",
+			list: "SubscriptionSlotHistory",
+		},
+		{
+			fid: 2,
+			name: "continuationToken",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "totalSize",
+			type: 10,
+		},
+	],
+	GetSuggestDictionarySettingRequest: [],
+	GetSuggestTrialRecommendationRequest: [
+		{
+			fid: 1,
+			name: "productType",
+			struct: "zR0_EnumC40579d",
+		},
+	],
+	GetTagClusterFileRequest: [],
+	GetTargetProfileNoticeRequest: [
+		{
+			fid: 1,
+			name: "targetUserMid",
+			type: 11,
+		},
+	],
+	GetTargetProfileNoticeResponse: [
+		{
+			fid: 2,
+			name: "celebrityNotice",
+			struct: "CelebrityNotice",
+		},
+	],
+	GetTargetingPopupRequest: [],
+	GetUserBlockIdsRequest: [
+		{
+			fid: 1,
+			name: "userPageToken",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "deleteFilter",
+			type: 8,
+		},
+	],
+	GetUserBlockIdsResponse: [
+		{
+			fid: 1,
+			name: "userMids",
+			set: 11,
+		},
+		{
+			fid: 2,
+			name: "nextUserPageToken",
+			type: 11,
+		},
+	],
+	GetUserRecommendIdsRequest: [
+		{
+			fid: 1,
+			name: "userPageToken",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "blockStatus",
+			struct: "F61_EnumC10204a0",
+		},
+	],
+	GetUserRecommendIdsResponse: [
+		{
+			fid: 1,
+			name: "userMids",
+			set: 11,
+		},
+		{
+			fid: 2,
+			name: "nextUserPageToken",
+			type: 11,
+		},
+	],
+	GetUserWhoAddedYouResponse: [
+		{
+			fid: 1,
+			name: "targetUserMid",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "addedTime",
+			type: 10,
+		},
+		{
+			fid: 3,
+			name: "targetProfileDetail",
+			struct: "TargetProfileDetail",
+		},
+	],
+	GetUsersWhoAddedYouRequest: [
+		{
+			fid: 1,
+			name: "pageToken",
+			type: 11,
+		},
+	],
+	GetUsersWhoAddedYouResponse: [
+		{
+			fid: 1,
+			name: "responses",
+			set: "GetUserWhoAddedYouResponse",
+		},
+		{
+			fid: 2,
+			name: "nextPageToken",
+			type: 11,
+		},
+	],
+	IconDisplayRuleV2: [
+		{
+			fid: 1,
+			name: "rule",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "position",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "targetWrsModelId",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "subTabId",
+			type: 11,
+		},
+	],
+	InviteIntoChatResponse: [],
+	KeyboardBanner: [
+		{
+			fid: 1,
+			name: "location",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "type",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "bannerTemplate",
+			struct: "KeyboardBannerTemplate",
+		},
+		{
+			fid: 5,
+			name: "utsId",
+			type: 11,
+		},
+	],
+	KeyboardBannerData: [
+		{
+			fid: 1,
+			name: "bannerId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "subBanners",
+			list: "KeyboardBanner",
+		},
+		{
+			fid: 3,
+			name: "target",
+			struct: "BannerTarget",
+		},
+		{
+			fid: 4,
+			name: "forceSelection",
+			struct: "ForceSelection",
+		},
+		{
+			fid: 5,
+			name: "startTimeInclusive",
+			type: 10,
+		},
+		{
+			fid: 6,
+			name: "endTimeExclusive",
+			type: 10,
+		},
+	],
+	KeyboardBannerTemplate: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "customizedColorTemplateDetail",
+			struct: "CustomizedColorTemplateDetail",
+		},
+	],
+	KickoutFromGroupCallResponse: [],
+	LifetimeBackupFailedPayload: [
+		{
+			fid: 1,
+			name: "metadata",
+			struct: "Pb1_W5",
+		},
+		{
+			fid: 2,
+			name: "errorCode",
+			struct: "Pb1_W3",
+		},
+	],
+	LiffErrorCustomMessage: [
+		{
+			fid: 1,
+			name: "title",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "description",
+			type: 11,
+		},
+	],
+	LiffErrorIDFederationRequired: [
+		{
+			fid: 1,
+			name: "useCaseCode",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "cancelUrl",
+			type: 11,
+		},
+	],
+	LiffExperimentContext: [
+		{
+			fid: 1,
+			name: "values",
+			map: 11,
+			key: 11,
+		},
+	],
+	LiffFavoriteDataException: [
+		{
+			fid: 1,
+			name: "code",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "message",
+			type: 11,
+		},
+	],
+	LiffNoneContext: [],
+	LinePayEpiInfo: [
+		{
+			fid: 1,
+			name: "payMemberStatus",
+			struct: "NZ0_EnumC12195p0",
+		},
+		{
+			fid: 2,
+			name: "payMemberGrade",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "balanceTokenValid",
+			type: 2,
+		},
+		{
+			fid: 4,
+			name: "currencyProperty",
+			struct: "CurrencyProperty",
+		},
+		{
+			fid: 5,
+			name: "balanceAmount",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "applicationUrl",
+			type: 11,
+		},
+	],
+	LoginRequest: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "identityProvider",
+			struct: "IdentityProvider",
+		},
+		{
+			fid: 3,
+			name: "identifier",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "password",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "keepLoggedIn",
+			type: 2,
+		},
+		{
+			fid: 6,
+			name: "accessLocation",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "systemName",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "certificate",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "verifier",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "secret",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 11,
+			name: "e2eeVersion",
+			type: 8,
+		},
+		{
+			fid: 12,
+			name: "modelName",
+			type: 11,
+		},
+	],
+	MessageDefinedRejectedException: [
+		{
+			fid: 1,
+			name: "message",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "hint",
+			type: 11,
+		},
+	],
+	MigratePrimaryUsingPasskeyRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	MigratePrimaryUsingPasskeyResponse: [
+		{
+			fid: 1,
+			name: "mid",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "tokenV3IssueResult",
+			struct: "TokenV3IssueResult",
+		},
+		{
+			fid: 3,
+			name: "tokenV1IssueResult",
+			struct: "TokenV1IssueResult",
+		},
+		{
+			fid: 4,
+			name: "accountCountryCode",
+			struct: "CountryCode",
+		},
+		{
+			fid: 5,
+			name: "formattedPhoneNumbers",
+			struct: "FormattedPhoneNumbers",
+		},
+	],
+	MiniAppCategoryData: [
+		{
+			fid: 1,
+			name: "categoryId",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "categoryName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "categoryModuleTitle",
+			type: 11,
+		},
+	],
+	MiniAppListException: [
+		{
+			fid: 1,
+			name: "code",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "message",
+			type: 11,
+		},
+	],
+	MiniAppMeta: [
+		{
+			fid: 1,
+			name: "appID",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "appName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "appIconUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "appDescription",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "favorite",
+			type: 2,
+		},
+		{
+			fid: 6,
+			name: "appUrl",
+			type: 11,
+		},
+	],
+	Module: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "templateName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "fields",
+			map: 11,
+			key: 11,
+		},
+		{
+			fid: 5,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 6,
+			name: "refreshTimeSec",
+			type: 8,
+		},
+		{
+			fid: 7,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "recommendable",
+			type: 2,
+		},
+		{
+			fid: 9,
+			name: "recommendedModelId",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "flexContent",
+			type: 11,
+		},
+	],
+	ModuleAggregationResponseV2: [
+		{
+			fid: 1,
+			name: "fixedModules",
+			list: "Module",
+		},
+		{
+			fid: 2,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "refreshTimeSec",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "recommendedModules",
+			list: "Module",
+		},
+	],
+	ModuleLayoutV3Module: [
+		{
+			fid: 1,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "wrsModelId",
+			type: 11,
+		},
+	],
+	ModuleLayoutV3Response: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "modulesOrder",
+			list: "ModuleLayoutV3Module",
+		},
+		{
+			fid: 3,
+			name: "refreshTimeSec",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+	],
+	ModuleLayoutV4Response: [
+		{
+			fid: 1,
+			name: "topTab",
+			struct: "TopTab",
+		},
+		{
+			fid: 2,
+			name: "subTabs",
+			list: "SubTab",
+		},
+		{
+			fid: 3,
+			name: "forceSelectedSubTabInfo",
+			struct: "ForceSelectedSubTabInfo",
+		},
+		{
+			fid: 4,
+			name: "refreshTimeSec",
+			type: 8,
+		},
+		{
+			fid: 6,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+	],
+	ModuleWithStatus: [
+		{
+			fid: 1,
+			name: "status",
+			struct: "NZ0_EnumC12218x0",
+		},
+		{
+			fid: 2,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "templateName",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 5,
+			name: "refreshTimeSec",
+			type: 8,
+		},
+		{
+			fid: 6,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "recommendable",
+			type: 2,
+		},
+		{
+			fid: 8,
+			name: "recommendedModelId",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "fields",
+			map: 11,
+			key: 11,
+		},
+	],
+	ModuleWithStatusAggregationResponse: [
+		{
+			fid: 1,
+			name: "etag",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "refreshTimeSec",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "fixedModules",
+			list: "ModuleWithStatus",
+		},
+		{
+			fid: 4,
+			name: "recommendedModules",
+			list: "ModuleWithStatus",
+		},
+	],
+	MyMiniCampaign: [
+		{
+			fid: 1,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "targetName",
+			type: 11,
+		},
+	],
+	MyMiniCoupon: [
+		{
+			fid: 1,
+			name: "responseStatus",
+			struct: "NZ0_W0",
+		},
+		{
+			fid: 2,
+			name: "couponCount",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "label",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "targetName",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "id",
+			type: 11,
+		},
+	],
+	MyMiniFamilyService: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "pictogramIcon",
+			type: 2,
+		},
+		{
+			fid: 4,
+			name: "lightModeIconUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "darkModeIconUrl",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "serviceEntryUrl",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "storeUrl",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "badgeActiveUntilTimestamp",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "excludedFromFirstDepth",
+			type: 2,
+		},
+		{
+			fid: 11,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 12,
+			name: "targetName",
+			type: 11,
+		},
+		{
+			fid: 13,
+			name: "recommendedModelId",
+			type: 11,
+		},
+	],
+	MyMiniMiniApp: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "sourceType",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "appDescription",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "targetName",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "sourceDisplayName",
+			type: 11,
+		},
+		{
+			fid: 11,
+			name: "favorited",
+			type: 2,
+		},
+		{
+			fid: 12,
+			name: "canFavorite",
+			type: 2,
+		},
+		{
+			fid: 13,
+			name: "liffId",
+			type: 11,
+		},
+	],
+	MyMiniPoint: [
+		{
+			fid: 1,
+			name: "responseStatus",
+			struct: "NZ0_W0",
+		},
+		{
+			fid: 2,
+			name: "balance",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "targetName",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "id",
+			type: 11,
+		},
+	],
+	MyMiniV2AllowDuplicateContent: [
+		{
+			fid: 1,
+			name: "sourceType",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "title",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "emptyStateLinkUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "items",
+			list: "MyMiniV2AllowDuplicateItem",
+		},
+		{
+			fid: 5,
+			name: "hasReachedUpperLimit",
+			type: 2,
+		},
+	],
+	MyMiniV2AllowDuplicateItem: [
+		{
+			fid: 1,
+			name: "appId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "linkUrl",
+			type: 11,
+		},
+	],
+	MyMiniV2AllowDuplicateMiniApp: [
+		{
+			fid: 1,
+			name: "liffId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "appDescription",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "sourceDisplayName",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "favorited",
+			type: 2,
+		},
+		{
+			fid: 8,
+			name: "canFavorite",
+			type: 2,
+		},
+		{
+			fid: 9,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "targetName",
+			type: 11,
+		},
+	],
+	NoBidCallbackV2: [
+		{
+			fid: 1,
+			name: "impEventUrls",
+			list: 11,
+		},
+		{
+			fid: 2,
+			name: "vimpEventUrls",
+			list: 11,
+		},
+		{
+			fid: 3,
+			name: "imp100pEventUrls",
+			list: 11,
+		},
+	],
+	NotBlocked: [],
+	NotFound: [],
+	NotFriend: [],
+	NotModified: [],
+	NotRecommended: [],
+	NoticeAntiFraudDifferentRegion: [],
+	NoticeAntiFraudGeneral: [],
+	NoticeEmpty: [],
+	NotifyChatAdEntryResponse: [],
+	NotifyOATalkroomEventsResponse: [],
+	Ob1_S1: {
+		"1": "STICKERS_PREMIUM",
+	},
+	OpenSessionForPasskeyRegistrationRequest: [],
+	OpenSessionForPasskeyRegistrationResponse: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+	],
+	PackageInfoForCreateCheck: [
+		{
+			fid: 1,
+			name: "packageId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "combinationStickerProperty",
+			struct: "CombinationStickerProperty",
+		},
+	],
+	PaidReactionType: [
+		{
+			fid: 1,
+			name: "productId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "emojiId",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "resourceType",
+			type: 8,
+		},
+		{
+			fid: 4,
+			name: "version",
+			type: 10,
+		},
+	],
+	PasskeyAccountMigrationException: [
+		{
+			fid: 1,
+			name: "code",
+			struct: "T70_EnumC14406j",
+		},
+		{
+			fid: 2,
+			name: "alertMessage",
+			type: 11,
+		},
+	],
+	PasskeyCredential: [
+		{
+			fid: 1,
+			name: "credentialId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "passkeyName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "registeredAt",
+			type: 10,
+		},
+		{
+			fid: 4,
+			name: "authenticatedAt",
+			type: 10,
+		},
+	],
+	PasswordConfirmationFeatureException: [
+		{
+			fid: 1,
+			name: "errorCode",
+			struct: "U70_c",
+		},
+		{
+			fid: 2,
+			name: "errorMessage",
+			type: 11,
+		},
+	],
+	Pb1_K7: {
+		"0": "INITIAL_BACKUP_ENCRYPTION_KEY",
+	},
+	PeerExtra: [],
+	PocketMoneyInfoV3: [
+		{
+			fid: 1,
+			name: "displayType",
+			struct: "NZ0_I0",
+		},
+		{
+			fid: 2,
+			name: "productType",
+			struct: "NZ0_K0",
+		},
+		{
+			fid: 3,
+			name: "refinanceText",
+			type: 11,
+		},
+	],
+	PopupButton: [
+		{
+			fid: 1,
+			name: "label",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "url",
+			type: 11,
+		},
+	],
+	PopupButtons: [
+		{
+			fid: 1,
+			name: "first",
+			struct: "PopupButton",
+		},
+		{
+			fid: 2,
+			name: "second",
+			struct: "PopupButton",
+		},
+		{
+			fid: 3,
+			name: "third",
+			struct: "PopupButton",
+		},
+	],
+	PopupColorSet: [
+		{
+			fid: 1,
+			name: "backgroundColor",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "titleTextColor",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "messageTextColor",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "buttonBackgroundColor",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "buttonTextColor",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "closeButtonColor",
+			type: 11,
+		},
+	],
+	PopupCount: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "times",
+			type: 10,
+		},
+	],
+	PopupExposureGroupListPerService: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "exposureGroups",
+			list: "PopupListPerExposureGroup",
+		},
+	],
+	PopupFilter: [
+		{
+			fid: 1,
+			name: "userTypes",
+			list: 8,
+		},
+		{
+			fid: 2,
+			name: "appVersion",
+			struct: "PopupFilterAppVersion",
+		},
+	],
+	PopupFilterAppVersion: [
+		{
+			fid: 1,
+			name: "filterType",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "iosMinVersion",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "androidMinVersion",
+			type: 11,
+		},
+	],
+	PopupImage: [
+		{
+			fid: 1,
+			name: "position",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "lightThemeImageUrl",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "darkThemeImageUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "alt",
+			type: 11,
+		},
+	],
+	PopupListPerExposureGroup: [
+		{
+			fid: 1,
+			name: "name",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "popups",
+			list: "AssetMetaPopup",
+		},
+	],
+	PopupPremiumIcon: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "iconThemeForLightMode",
+			struct: "Qj_EnumC13588e",
+		},
+		{
+			fid: 3,
+			name: "iconThemeForDarkMode",
+			struct: "Qj_EnumC13588e",
+		},
+	],
+	PremiumBlockRelationRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "targetUserMid",
+			type: 11,
+		},
+	],
+	PremiumBlockRelationResponse: [],
+	PrimaryAccountInitFeatureQueryException: [
+		{
+			fid: 1,
+			name: "code",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "alertMessage",
+			type: 11,
+		},
+	],
+	PrivacyString: [
+		{
+			fid: 1,
+			name: "value",
+			type: 11,
+		},
+	],
+	ProductTier: [
+		{
+			fid: 1,
+			name: "allowedBenefits",
+			set: 11,
+		},
+		{
+			fid: 2,
+			name: "productIds",
+			set: 11,
+		},
+	],
+	PutE2eeKeyResponse: [],
+	QrCodeLoginV2ForSecureRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "systemName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "modelName",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "autoLoginIsRequired",
+			type: 2,
+		},
+		{
+			fid: 5,
+			name: "nonce",
+			type: 11,
+		},
+	],
+	QrCodeLoginV2Response: [
+		{
+			fid: 1,
+			name: "certificate",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "accessTokenV2",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "tokenV3IssueResult",
+			struct: "TokenV3IssueResult",
+		},
+		{
+			fid: 4,
+			name: "mid",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "lastBindTimestamp",
+			type: 10,
+		},
+		{
+			fid: 10,
+			name: "metaData",
+			map: 11,
+			key: 11,
+		},
+	],
+	QuickMenuV2CouponInfo: [
+		{
+			fid: 1,
+			name: "responseStatus",
+			struct: "NZ0_W0",
+		},
+		{
+			fid: 2,
+			name: "couponCount",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "title",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "titleLinkUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "darkModeIconUrl",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "iconLinkUrl",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "targetName",
+			type: 11,
+		},
+	],
+	QuickMenuV2MyCardAddIcon: [
+		{
+			fid: 1,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "darkModeIconUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "targetName",
+			type: 11,
+		},
+	],
+	QuickMenuV2MyCardInfo: [
+		{
+			fid: 1,
+			name: "responseStatus",
+			struct: "NZ0_W0",
+		},
+		{
+			fid: 2,
+			name: "title",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "titleLinkUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "myCardItems",
+			list: "QuickMenuV2MyCardItem",
+		},
+		{
+			fid: 6,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "targetName",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "tooltip",
+			struct: "TooltipInfo",
+		},
+	],
+	QuickMenuV2MyCardItem: [
+		{
+			fid: 1,
+			name: "cardType",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "targetName",
+			type: 11,
+		},
+	],
+	QuickMenuV2MyCardNumberIcon: [
+		{
+			fid: 1,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "iconText",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "targetName",
+			type: 11,
+		},
+	],
+	QuickMenuV2PointInfo: [
+		{
+			fid: 1,
+			name: "responseStatus",
+			struct: "NZ0_W0",
+		},
+		{
+			fid: 2,
+			name: "balance",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "iconUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "iconAltText",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "earnButtonText",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "earnButtonLinkUrl",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "useButtonText",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "useButtonLinkUrl",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "iconTargetId",
+			type: 11,
+		},
+		{
+			fid: 11,
+			name: "iconTargetName",
+			type: 11,
+		},
+		{
+			fid: 12,
+			name: "balanceTargetId",
+			type: 11,
+		},
+		{
+			fid: 13,
+			name: "balanceTargetName",
+			type: 11,
+		},
+		{
+			fid: 14,
+			name: "tooltip",
+			struct: "TooltipInfo",
+		},
+	],
+	RecommendationReasonReverseFriendByPhone: [],
+	RecommendationReasonReverseFriendByQRCode: [],
+	RecommendationReasonReverseFriendByUserId: [],
+	RecordHistoryRequest: [
+		{
+			fid: 1,
+			name: "liffId",
+			type: 11,
+		},
+	],
+	RegisterE2EEPublicKeyV2Request: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "publicKey",
+			struct: "E2EEPublicKey",
+		},
+		{
+			fid: 3,
+			name: "blobPayload",
+			type: 11,
+			binary: true,
+		},
+	],
+	RegisterPasskeyRequest: [
+		{
+			fid: 1,
+			name: "sessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "passkeyName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "registrationPublicKeyCredential",
+			struct: "RegistrationPublicKeyCredential",
+		},
+	],
+	RegisterPasskeyResponse: [],
+	RegisterPrimaryCredentialResponse: [],
+	RegisterRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "scheduledMessage",
+			struct: "ScheduledMessageRequest",
+		},
+	],
+	RegisterResponse: [
+		{
+			fid: 1,
+			name: "scheduledMessageId",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "registeredTime",
+			type: 10,
+		},
+	],
+	RegisterSSEncryptionKeyRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "encryptionKey",
+			struct: "SSEncryptionKey",
+		},
+	],
+	RegisterSSEncryptionKeyResponse: [],
+	RegistrationPublicKeyCredential: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "type",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "response",
+			struct: "AuthenticatorAttestationResponse",
+		},
+		{
+			fid: 4,
+			name: "authenticatorAttachment",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "clientExtensionResults",
+			struct: "AuthenticationExtensionsClientOutputs",
+		},
+	],
+	RejectChatInvitationResponse: [],
+	ReloginPrimaryRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	ReloginPrimaryResponse: [
+		{
+			fid: 1,
+			name: "mid",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "tokenV3IssueResult",
+			struct: "TokenV3IssueResult",
+		},
+		{
+			fid: 3,
+			name: "tokenV1IssueResult",
+			struct: "TokenV1IssueResult",
+		},
+		{
+			fid: 4,
+			name: "accountCountryCode",
+			struct: "CountryCode",
+		},
+		{
+			fid: 5,
+			name: "formattedPhoneNumbers",
+			struct: "FormattedPhoneNumbers",
+		},
+	],
+	RemoveFavoriteMiniAppsRequest: [
+		{
+			fid: 1,
+			name: "favorites",
+			list: "FavoriteMiniApp",
+		},
+	],
+	RemoveItemFromCollectionResponse: [],
+	RepairTriggerContactCountElement: [
+		{
+			fid: 1,
+			name: "userFriendMatched",
+			type: 2,
+		},
+		{
+			fid: 2,
+			name: "botFriendMatched",
+			type: 2,
+		},
+		{
+			fid: 3,
+			name: "userBlockMatched",
+			type: 2,
+		},
+		{
+			fid: 4,
+			name: "botBlockMatched",
+			type: 2,
+		},
+		{
+			fid: 5,
+			name: "nextCallIntervalMinutes",
+			type: 8,
+		},
+	],
+	ReportAbuseExResponse: [
+		{
+			fid: 1,
+			name: "expiredMessageIds",
+			list: 11,
+		},
+		{
+			fid: 2,
+			name: "invalidMessageIds",
+			list: 11,
+		},
+		{
+			fid: 3,
+			name: "reportId",
+			type: 11,
+		},
+	],
+	ReportRefreshedAccessTokenResponse: [],
+	RequestDeletePaidSquareRequest: [
+		{
+			fid: 1,
+			name: "squareMid",
+			type: 11,
+		},
+	],
+	RequestToSendPasswordSetVerificationEmailRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "email",
+			type: 11,
+		},
+	],
+	ReserveSubscriptionChangeRequest: [
+		{
+			fid: 1,
+			name: "billingItemId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "storeCode",
+			struct: "fN0_G",
+		},
+		{
+			fid: 3,
+			name: "entryPoint",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "addOaFriend",
+			type: 2,
+		},
+	],
+	ReserveSubscriptionChangeResponse: [
+		{
+			fid: 1,
+			name: "result",
+			struct: "fN0_F",
+		},
+		{
+			fid: 2,
+			name: "orderId",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "confirmUrl",
+			type: 11,
+		},
+	],
+	ReserveSubscriptionMigrationRequest: [
+		{
+			fid: 1,
+			name: "fromBillingItemId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "toBillingItemId",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "storeCode",
+			struct: "fN0_G",
+		},
+		{
+			fid: 4,
+			name: "entryPoint",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "addOaFriend",
+			type: 2,
+		},
+		{
+			fid: 6,
+			name: "fromOrderId",
+			type: 11,
+		},
+	],
+	ReserveSubscriptionMigrationResponse: [
+		{
+			fid: 1,
+			name: "result",
+			struct: "fN0_F",
+		},
+		{
+			fid: 2,
+			name: "orderId",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "confirmUrl",
+			type: 11,
+		},
+	],
+	RestoreE2EEKeyBackupRequest: [
+		{
+			fid: 1,
+			name: "restoreClaim",
+			type: 11,
+			binary: true,
+		},
+	],
+	RestoreE2EEKeyBackupResponse: [
+		{
+			fid: 1,
+			name: "recoveryKey",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "blobPayload",
+			type: 11,
+			binary: true,
+		},
+	],
+	RestoreLifetimeKeyBackupHeaderRequest: [
+		{
+			fid: 1,
+			name: "restoreClaim",
+			type: 11,
+			binary: true,
+		},
+	],
+	RestoreLifetimeKeyBackupHeaderResponse: [
+		{
+			fid: 1,
+			name: "recoveryKey",
+			type: 11,
+			binary: true,
+		},
+	],
+	RestorePrimaryRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+	],
+	RestorePrimaryResponse: [
+		{
+			fid: 1,
+			name: "mid",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "tokenV3IssueResult",
+			struct: "TokenV3IssueResult",
+		},
+		{
+			fid: 3,
+			name: "tokenV1IssueResult",
+			struct: "TokenV1IssueResult",
+		},
+		{
+			fid: 4,
+			name: "accountCountryCode",
+			struct: "CountryCode",
+		},
+		{
+			fid: 5,
+			name: "formattedPhoneNumbers",
+			struct: "FormattedPhoneNumbers",
+		},
+	],
+	RetrieveRequestTokenWithDocomoV2Request: [],
+	SSEncryptionKey: [
+		{
+			fid: 1,
+			name: "keyMaterial",
+			type: 11,
+		},
+	],
+	SaveStudentInformationResponse: [],
+	Schedule: [
+		{
+			fid: 1,
+			name: "initialScheduledTime",
+			type: 10,
+		},
+	],
+	ScheduledMessage: [
+		{
+			fid: 1,
+			name: "scheduledMessageId",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "message",
+			struct: "Message",
+		},
+		{
+			fid: 3,
+			name: "schedule",
+			struct: "Schedule",
+		},
+		{
+			fid: 4,
+			name: "version",
+			type: 10,
+		},
+		{
+			fid: 5,
+			name: "registeredTime",
+			type: 10,
+		},
+	],
+	ScheduledMessageRequest: [
+		{
+			fid: 1,
+			name: "message",
+			struct: "Message",
+		},
+		{
+			fid: 2,
+			name: "schedule",
+			struct: "Schedule",
+		},
+	],
+	SecureBackupPasswordVerificationException: [
+		{
+			fid: 1,
+			name: "errorCode",
+			struct: "U70_c",
+		},
+		{
+			fid: 2,
+			name: "errorMessage",
+			type: 11,
+		},
+	],
+	SecureChannelData: [
+		{
+			fid: 1,
+			name: "newDevicePublicKey",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "encryptedQrIdentifier",
+			type: 11,
+		},
+	],
+	SendEncryptedE2EEKeyResponse: [],
+	SendNowRequest: [
+		{
+			fid: 1,
+			name: "scheduledMessageId",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "message",
+			struct: "Message",
+		},
+	],
+	SendNowResponse: [],
+	ServiceMenuBar: [
+		{
+			fid: 1,
+			name: "items",
+			list: "ServiceMenuBarItem",
+		},
+	],
+	ServiceMenuBarItem: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "url",
+			type: 11,
+		},
+	],
+	ServicemenubarEvent: [
+		{
+			fid: 1,
+			name: "type",
+			struct: "kf_u",
+		},
+		{
+			fid: 2,
+			name: "clickAction",
+			type: 8,
+		},
+		{
+			fid: 3,
+			name: "clickableActions",
+			list: 8,
+		},
+	],
+	SetPasswordResponse: [],
+	SettingsUi: [
+		{
+			fid: 1,
+			name: "statusLabel",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "description",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "redirectUrl",
+			type: 11,
+		},
+	],
+	ShortcutItem: [
+		{
+			fid: 1,
+			name: "id",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "label",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "linkUrl",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "storeUrl",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "iconImage",
+			struct: "ShortcutItemIconImage",
+		},
+		{
+			fid: 6,
+			name: "badge",
+			struct: "ShortcutItemBadge",
+		},
+		{
+			fid: 7,
+			name: "utsClickTarget",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "targetId",
+			type: 11,
+		},
+		{
+			fid: 9,
+			name: "targetName",
+			type: 11,
+		},
+		{
+			fid: 10,
+			name: "targetType",
+			type: 11,
+		},
+		{
+			fid: 11,
+			name: "wrsModelId",
+			type: 11,
+		},
+	],
+	ShortcutItemBadge: [
+		{
+			fid: 1,
+			name: "untilTimeMillis",
+			type: 10,
+		},
+	],
+	ShortcutItemIconImage: [
+		{
+			fid: 1,
+			name: "darkModeUrl",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "lightModeUrl",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "altText",
+			type: 11,
+		},
+	],
+	ShouldShowWelcomeStickerBannerRequest: [],
+	SilentlyUnsendMessageRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "messageId",
+			type: 11,
+		},
+	],
+	SilentlyUnsendMessageResponse: [
+		{
+			fid: 1,
+			name: "silentUnsend",
+			type: 2,
+		},
+	],
+	SimpleCollectionItem: [
+		{
+			fid: 1,
+			name: "itemId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "productId",
+			type: 11,
+		},
+	],
+	StartRestorationRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "modelName",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "deviceUid",
+			type: 11,
+		},
+	],
+	StartRestorationResponse: [
+		{
+			fid: 1,
+			name: "displayName",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "availableAuthFactors",
+			list: "I80_EnumC26394c",
+		},
+	],
+	StoreFavoriteDataRequest: [
+		{
+			fid: 1,
+			name: "targetUrl",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "favorite",
+			type: 2,
+		},
+	],
+	SyncContactsV3Request: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "localContacts",
+			list: "ContactModificationV3",
+		},
+	],
+	SyncContactsV3Response: [
+		{
+			fid: 1,
+			name: "contactRegistrations",
+			list: "ContactRegistrationV3",
+		},
+	],
+	UTSParams: [
+		{
+			fid: 1,
+			name: "productTypeString",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "providerTypeString",
+			type: 11,
+		},
+	],
+	UnblockRelationRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "targetUserMid",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "reference",
+			type: 11,
+		},
+	],
+	UnblockRelationResponse: [],
+	UnregisterRequest: [
+		{
+			fid: 1,
+			name: "scheduledMessageIds",
+			set: 10,
+		},
+	],
+	UnregisterResponse: [
+		{
+			fid: 1,
+			name: "succeededScheduledMessageIds",
+			set: 10,
+		},
+		{
+			fid: 2,
+			name: "failedScheduledMessageIds",
+			map: 8,
+			key: 10,
+		},
+	],
+	UpdateAndGetBalanceSummaryEpiRequest: [
+		{
+			fid: 1,
+			name: "balanceToken",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "updateBalanceDisplayOnEpiServer",
+			type: 8,
+		},
+	],
+	UpdateAndGetBalanceSummaryEpiResponse: [
+		{
+			fid: 1,
+			name: "payInfo",
+			struct: "LinePayEpiInfo",
+		},
+		{
+			fid: 2,
+			name: "payPromotion",
+			struct: "LinePayPromotion",
+		},
+		{
+			fid: 3,
+			name: "balanceShortcutInfo",
+			struct: "BalanceShortcutEpiInfo",
+		},
+		{
+			fid: 4,
+			name: "pointInfo",
+			struct: "LinePointInfo",
+		},
+	],
+	UpdateChatResponse: [],
+	UpdateFavoriteMiniAppsOrderError: [
+		{
+			fid: 1,
+			name: "type",
+			type: 8,
+		},
+	],
+	UpdateFavoriteMiniAppsOrderRequest: [
+		{
+			fid: 1,
+			name: "orderedLiffIds",
+			list: 11,
+		},
+	],
+	UpdateFavoriteMiniAppsOrderResponse: [
+		{
+			fid: 1,
+			name: "error",
+			struct: "UpdateFavoriteMiniAppsOrderError",
+		},
+	],
+	UpdateFriendFavoriteRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "friendMid",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "favorite",
+			type: 2,
+		},
+	],
+	UpdateFriendFavoriteResponse: [],
+	UpdateFriendHiddenRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "friendMid",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "hidden",
+			type: 2,
+		},
+	],
+	UpdateFriendHiddenResponse: [],
+	UpdateGroupCallUrlResponse: [],
+	UpdateLifetimeKeyBackupHeaderRequest: [
+		{
+			fid: 1,
+			name: "blobHeader",
+			type: 11,
+			binary: true,
+		},
+	],
+	UpdateLifetimeKeyBackupHeaderResponse: [],
+	UpdateNotificationSettingRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "userMid",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "mute",
+			type: 2,
+		},
+	],
+	UpdateNotificationSettingResponse: [],
+	UpdatePasskeyNameRequest: [
+		{
+			fid: 1,
+			name: "credentialId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "passkeyName",
+			type: 11,
+		},
+	],
+	UpdatePasskeyNameResponse: [],
+	UpdatePasswordResponse: [],
+	UpdateProfileAttributesResponse: [],
+	UpdateRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "scheduledMessageId",
+			type: 10,
+		},
+		{
+			fid: 3,
+			name: "scheduledMessage",
+			struct: "ScheduledMessageRequest",
+		},
+	],
+	UpdateResponse: [
+		{
+			fid: 1,
+			name: "scheduledMessageId",
+			type: 10,
+		},
+	],
+	UpdateUserFriendOverridenNameRequest: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "friendMid",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "overridenName",
+			type: 11,
+		},
+	],
+	UpdateUserFriendOverridenNameResponse: [],
+	ValidateLifetimeKeyBackupRequest: [
+		{
+			fid: 1,
+			name: "masterKeyTimestamp",
+			type: 10,
+		},
+		{
+			fid: 2,
+			name: "blobHeaderHash",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "metadataList",
+			list: "Pb1_W5",
+		},
+	],
+	ValidateLifetimeKeyBackupResponse: [
+		{
+			fid: 1,
+			name: "missingMetadataList",
+			list: "Pb1_W5",
+		},
+	],
+	ValidateProfileResponse: [],
+	VerifyAccountUsingPwdRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "v1HashedPassword",
+			struct: "PrivacyString",
+		},
+		{
+			fid: 3,
+			name: "clientHashedPassword",
+			struct: "PrivacyString",
+		},
+	],
+	VerifyAccountUsingPwdResponse: [
+		{
+			fid: 1,
+			name: "nextAccountVerifMethod",
+			type: 8,
+		},
+	],
+	VerifyAssertionResponse: [],
+	VerifyAttestationResponse: [],
+	VerifyCertificateRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "certificate",
+			type: 11,
+		},
+	],
+	VerifyCertificateResponse: [],
+	VerifyEapAccountForRegistrationResponse: [],
+	VerifyEmailRequest: [
+		{
+			fid: 1,
+			name: "authSessionId",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "email",
+			struct: "PrivacyString",
+		},
+	],
+	VerifyEmailResponse: [
+		{
+			fid: 1,
+			name: "nextAccountVerifMethod",
+			type: 8,
+		},
+	],
+	VerifyPasswordRequest: [
+		{
+			fid: 1,
+			name: "v1HashedPassword",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "clientHashedPassword",
+			type: 11,
+		},
+	],
+	VerifyPasswordResponse: [
+		{
+			fid: 1,
+			name: "success",
+			type: 2,
+		},
+	],
+	VerifyQrCodeResponse: [],
+	abortInitialBackupForMig_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AbortInitialBackupForMigRequest",
+		},
+	],
+	abortInitialBackupForMig_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AbortInitialBackupForMigResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AuthException",
+		},
+	],
+	abortInitialBackup_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AbortInitialBackupRequest",
+		},
+	],
+	abortInitialBackup_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AbortInitialBackupResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	acceptSpeakers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AcceptSpeakersRequest",
+		},
+	],
+	acceptSpeakers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AcceptSpeakersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	acceptToChangeRole_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AcceptToChangeRoleRequest",
+		},
+	],
+	acceptToChangeRole_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AcceptToChangeRoleResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	acceptToListen_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AcceptToListenRequest",
+		},
+	],
+	acceptToListen_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AcceptToListenResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	acceptToSpeak_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AcceptToSpeakRequest",
+		},
+	],
+	acceptToSpeak_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AcceptToSpeakResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	acquireLiveTalk_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AcquireLiveTalkRequest",
+		},
+	],
+	acquireLiveTalk_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AcquireLiveTalkResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	addFavoriteMiniApps_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AddFavoriteMiniAppsRequest",
+		},
+	],
+	addFavoriteMiniApps_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AddFavoriteMiniAppsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	addFriendsByMids_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AddFriendsByMidsRequest",
+		},
+	],
+	addFriendsByMids_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AddFriendsByMidsResponse",
+		},
+		{
+			fid: 1,
+			name: "be",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "ce",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	addLifetimeKeyBackupPayloadDataList_args: [
+		{
+			fid: 2,
+			name: "request",
+			struct: "AddLifetimeKeyBackupPayloadDataListRequest",
+		},
+	],
+	addLifetimeKeyBackupPayloadDataList_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AddLifetimeKeyBackupPayloadDataListResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "E2EEKeyBackupException",
+		},
+	],
+	agreeToTerms_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AgreeToTermsRequest",
+		},
+	],
+	agreeToTerms_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AgreeToTermsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	approveSquareMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ApproveSquareMembersRequest",
+		},
+	],
+	approveSquareMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ApproveSquareMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	authenticatePasskey_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "AuthenticatePasskeyRequest",
+		},
+	],
+	authenticatePasskey_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "AuthenticatePasskeyResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	blockRelation_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "BlockRelationRequest",
+		},
+	],
+	blockRelation_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "BlockRelationResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	c80_EnumC18292e: {
+		"0": "REGEX",
+	},
+	cancelToSpeak_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CancelToSpeakRequest",
+		},
+	],
+	cancelToSpeak_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CancelToSpeakResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	checkInitialBackupStateForMig_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CheckInitialBackupStateForMigRequest",
+		},
+	],
+	checkInitialBackupStateForMig_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CheckInitialBackupStateForMigResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AuthException",
+		},
+	],
+	checkInitialBackupState_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CheckInitialBackupStateRequest",
+		},
+	],
+	checkInitialBackupState_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CheckInitialBackupStateResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	checkJoinCode_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CheckJoinCodeRequest",
+		},
+	],
+	checkJoinCode_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CheckJoinCodeResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	checkPinCodeVerified_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CheckPinCodeVerifiedRequest",
+		},
+	],
+	checkPinCodeVerified_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CheckPinCodeVerifiedResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SecondaryQrCodeException",
+		},
+	],
+	checkQrCodeVerified_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CheckQrCodeVerifiedRequest",
+		},
+	],
+	checkQrCodeVerified_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CheckQrCodeVerifiedResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SecondaryQrCodeException",
+		},
+	],
+	clearRingbackTone_args: [],
+	confirmE2EELogin_args: [
+		{
+			fid: 1,
+			name: "verifier",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "deviceSecret",
+			type: 11,
+			binary: true,
+		},
+	],
+	confirmE2EELogin_result: [
+		{
+			fid: 0,
+			name: "success",
+			type: 11,
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	confirmPassword_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ConfirmPasswordRequest",
+		},
+	],
+	confirmPassword_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ConfirmPasswordResponse",
+		},
+		{
+			fid: 1,
+			name: "pcfe",
+			struct: "PasswordConfirmationFeatureException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	createPinCode_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CreatePinCodeRequest",
+		},
+	],
+	createPinCode_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CreatePinCodeResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SecondaryQrCodeException",
+		},
+	],
+	createQrCodeForSecure_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CreateQrCodeRequest",
+		},
+	],
+	createQrCodeForSecure_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CreateQrCodeForSecureResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SecondaryQrCodeException",
+		},
+	],
+	createSessionV2_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CreateSessionV2Request",
+		},
+	],
+	createSessionV2_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CreateSessionV2Response",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountReloginException",
+		},
+	],
+	createSquareChatAnnouncement_args: [
+		{
+			fid: 1,
+			name: "createSquareChatAnnouncementRequest",
+			struct: "CreateSquareChatAnnouncementRequest",
+		},
+	],
+	createSquareChatAnnouncement_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CreateSquareChatAnnouncementResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	createSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CreateSquareChatRequest",
+		},
+	],
+	createSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CreateSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	createSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "CreateSquareRequest",
+		},
+	],
+	createSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "CreateSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	deleteFriend_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DeleteFriendRequest",
+		},
+	],
+	deleteFriend_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DeleteFriendResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	deleteFromBlockList_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DeleteFromBlockListRequest",
+		},
+	],
+	deleteFromBlockList_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DeleteFromBlockListResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	deletePasskey_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DeletePasskeyRequest",
+		},
+	],
+	deletePasskey_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DeletePasskeyResponse",
+		},
+		{
+			fid: 1,
+			name: "apce",
+			struct: "AccountPasskeyCommandException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	deletePhoneNumber_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DeletePhoneNumberRequest",
+		},
+	],
+	deletePhoneNumber_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DeletePhoneNumberResponse",
+		},
+		{
+			fid: 1,
+			name: "apce",
+			struct: "AccountPhoneNumberCommandException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	deleteSquareChatAnnouncement_args: [
+		{
+			fid: 1,
+			name: "deleteSquareChatAnnouncementRequest",
+			struct: "DeleteSquareChatAnnouncementRequest",
+		},
+	],
+	deleteSquareChatAnnouncement_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DeleteSquareChatAnnouncementResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	deleteSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DeleteSquareChatRequest",
+		},
+	],
+	deleteSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DeleteSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	deleteSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DeleteSquareRequest",
+		},
+	],
+	deleteSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DeleteSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	destroyMessage_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DestroyMessageRequest",
+		},
+	],
+	destroyMessage_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DestroyMessageResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	destroyMessages_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "DestroyMessagesRequest",
+		},
+	],
+	destroyMessages_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "DestroyMessagesResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	disableNearby_args: [],
+	doRegister_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RegisterRequest",
+		},
+	],
+	doRegister_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RegisterResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	e2eeReencrypt_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "E2eeReencryptRequest",
+		},
+	],
+	e2eeReencrypt_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "E2eeReencryptResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	editMessage_args: [
+		{
+			fid: 1,
+			name: "req",
+			struct: "EditMessageRequest",
+		},
+	],
+	editMessage_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "EditMessageResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	fetchLiveTalkEvents_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FetchLiveTalkEventsRequest",
+		},
+	],
+	fetchLiveTalkEvents_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "FetchLiveTalkEventsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	fetchMyEvents_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FetchMyEventsRequest",
+		},
+	],
+	fetchMyEvents_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "FetchMyEventsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	fetchSquareChatEvents_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FetchSquareChatEventsRequest",
+		},
+	],
+	fetchSquareChatEvents_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "FetchSquareChatEventsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	findContactByPhoneV3_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FindContactByPhoneV3Request",
+		},
+	],
+	findContactByPhoneV3_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetContactV3Response",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+		{
+			fid: 4,
+			name: "mdre",
+			struct: "MessageDefinedRejectedException",
+		},
+	],
+	findContactBySearchIdOrTicketV3_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FindContactBySearchIdOrTicketV3Request",
+		},
+	],
+	findContactBySearchIdOrTicketV3_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetContactV3Response",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+		{
+			fid: 4,
+			name: "mdre",
+			struct: "MessageDefinedRejectedException",
+		},
+	],
+	findLiveTalkByInvitationTicket_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FindLiveTalkByInvitationTicketRequest",
+		},
+	],
+	findLiveTalkByInvitationTicket_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "FindLiveTalkByInvitationTicketResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	findSquareByEmid_args: [
+		{
+			fid: 1,
+			name: "findSquareByEmidRequest",
+			struct: "FindSquareByEmidRequest",
+		},
+	],
+	findSquareByEmid_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "FindSquareByEmidResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	findSquareByInvitationTicketV2_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FindSquareByInvitationTicketV2Request",
+		},
+	],
+	findSquareByInvitationTicketV2_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "FindSquareByInvitationTicketV2Response",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	findSquareByInvitationTicket_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "FindSquareByInvitationTicketRequest",
+		},
+	],
+	findSquareByInvitationTicket_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "FindSquareByInvitationTicketResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	forceEndLiveTalk_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ForceEndLiveTalkRequest",
+		},
+	],
+	forceEndLiveTalk_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ForceEndLiveTalkResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getAccountProfile_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetAccountProfileRequest",
+		},
+	],
+	getAccountProfile_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetAccountProfileResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	getAssetMetaPopups_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetAssetMetaPopupsRequest",
+		},
+	],
+	getAssetMetaPopups_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetAssetMetaPopupsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	getAuthenticationMethodsForMigration_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetAuthenticationMethodsForMigrationRequest",
+		},
+	],
+	getAuthenticationMethodsForMigration_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetAuthenticationMethodsForMigrationResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PrimaryAccountInitFeatureQueryException",
+		},
+	],
+	getAvailableBackupMethods_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetAvailableBackupMethodsRequest",
+		},
+	],
+	getAvailableBackupMethods_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetAvailableBackupMethodsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	getBlockDetails_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetBlockDetailsRequest",
+		},
+	],
+	getBlockDetails_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetBlockDetailsResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+		{
+			fid: 4,
+			name: "ere",
+			struct: "ExcessiveRequestItemException",
+		},
+	],
+	getBotBlockIds_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetBotBlockIdsRequest",
+		},
+	],
+	getBotBlockIds_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetBotBlockIdsResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	getBotFriendIds_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetBotFriendIdsRequest",
+		},
+	],
+	getBotFriendIds_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetBotFriendIdsResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	getByPagination_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetByPaginationRequest",
+		},
+	],
+	getByPagination_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetByPaginationResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	getCampaignStatusModule_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetCampaignStatusModuleRequest",
+		},
+	],
+	getCampaignStatusModule_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetCampaignStatusModuleResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	getCategories_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareCategoriesRequest",
+		},
+	],
+	getCategories_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareCategoriesResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getChannelSettings_args: [],
+	getDatamode_args: [
+		{
+			fid: 2,
+			name: "getDatamodeRequest",
+			struct: "GetDatamodeRequest",
+		},
+	],
+	getDatamode_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetDatamodeResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	getEncryptedIdentityV3_args: [],
+	getFavoriteData_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetFavoriteDataRequest",
+		},
+	],
+	getFavoriteData_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetFavoriteDataResponse",
+		},
+		{
+			fid: 1,
+			name: "favoriteDataException",
+			struct: "LiffFavoriteDataException",
+		},
+		{
+			fid: 2,
+			name: "liffException",
+			struct: "LiffException",
+		},
+		{
+			fid: 3,
+			name: "talkException",
+			struct: "TalkException",
+		},
+	],
+	getGoogleAdOptions_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetGoogleAdOptionsRequest",
+		},
+	],
+	getGoogleAdOptions_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetGoogleAdOptionsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getIncrementalBackupMessages_args: [
+		{
+			fid: 2,
+			name: "request",
+			struct: "GetIncrementalBackupMessagesRequest",
+		},
+	],
+	getIncrementalBackupMessages_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetIncrementalBackupMessagesResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	getInvitationTicketUrl_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetInvitationTicketUrlRequest",
+		},
+	],
+	getInvitationTicketUrl_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetInvitationTicketUrlResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getJoinableSquareChats_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetJoinableSquareChatsRequest",
+		},
+	],
+	getJoinableSquareChats_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetJoinableSquareChatsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getJoinedMemberships_args: [],
+	getJoinedSquareChats_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetJoinedSquareChatsRequest",
+		},
+	],
+	getJoinedSquareChats_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetJoinedSquareChatsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getJoinedSquares_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetJoinedSquaresRequest",
+		},
+	],
+	getJoinedSquares_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetJoinedSquaresResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getJustInCaseBackupContext_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetJustInCaseBackupContextRequest",
+		},
+	],
+	getJustInCaseBackupContext_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetJustInCaseBackupContextResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	getKeyboardBanners_args: [
+		{
+			fid: 2,
+			name: "request",
+			struct: "GetKeyboardBannersRequest",
+		},
+	],
+	getKeyboardBanners_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetKeyboardBannersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "ShopException",
+		},
+	],
+	getLifetimeKeyBackupPayloadDataList_args: [
+		{
+			fid: 2,
+			name: "request",
+			struct: "GetLifetimeKeyBackupPayloadDataListRequest",
+		},
+	],
+	getLifetimeKeyBackupPayloadDataList_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetLifetimeKeyBackupPayloadDataListResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "E2EEKeyBackupException",
+		},
+	],
+	getLinePremiumStatus_args: [
+		{
+			fid: 1,
+			name: "req",
+			struct: "GetLinePremiumStatusRequest",
+		},
+	],
+	getLinePremiumStatus_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetLinePremiumStatusResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PremiumException",
+		},
+	],
+	getLiveTalkInfoForNonMember_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetLiveTalkInfoForNonMemberRequest",
+		},
+	],
+	getLiveTalkInfoForNonMember_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetLiveTalkInfoForNonMemberResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getLiveTalkInvitationUrl_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetLiveTalkInvitationUrlRequest",
+		},
+	],
+	getLiveTalkInvitationUrl_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetLiveTalkInvitationUrlResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getLiveTalkSpeakersForNonMember_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetLiveTalkSpeakersForNonMemberRequest",
+		},
+	],
+	getLiveTalkSpeakersForNonMember_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetLiveTalkSpeakersForNonMemberResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getMessageEditNotice_args: [
+		{
+			fid: 1,
+			name: "req",
+			struct: "GetMessageEditNoticeRequest",
+		},
+	],
+	getMessageEditNotice_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMessageEditNoticeResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	getMessageReactions_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetMessageReactionsRequest",
+		},
+	],
+	getMessageReactions_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMessageReactionsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getMessageRequestBoxList_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetMessageRequestBoxListRequest",
+		},
+	],
+	getMessageRequestBoxList_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMessageRequestBoxListResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	getMiniAppCategories_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetMiniAppCategoryRequest",
+		},
+	],
+	getMiniAppCategories_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMiniAppCategoryResponse",
+		},
+		{
+			fid: 1,
+			name: "miniAppListException",
+			struct: "MiniAppListException",
+		},
+		{
+			fid: 2,
+			name: "liffException",
+			struct: "LiffException",
+		},
+		{
+			fid: 3,
+			name: "talkException",
+			struct: "TalkException",
+		},
+	],
+	getMiniAppList_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetMiniAppListRequest",
+		},
+	],
+	getMiniAppList_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMiniAppListResponse",
+		},
+		{
+			fid: 1,
+			name: "miniAppListException",
+			struct: "MiniAppListException",
+		},
+		{
+			fid: 2,
+			name: "liffException",
+			struct: "LiffException",
+		},
+		{
+			fid: 3,
+			name: "talkException",
+			struct: "TalkException",
+		},
+	],
+	getModuleLayoutV3_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetModuleLayoutV3Request",
+		},
+	],
+	getModuleLayoutV3_result: [
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	getMyAssetInformationV3_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetMyAssetInformationV3Request",
+		},
+	],
+	getMyAssetInformationV3_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMyAssetInformationV3Response",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	getMyMiniV2AllowDuplicate_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetMyMiniV2AllowDuplicateRequest",
+		},
+	],
+	getMyMiniV2AllowDuplicate_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMyMiniV2AllowDuplicateResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	getMyMini_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetMyMiniRequest",
+		},
+	],
+	getMyMini_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetMyMiniResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	getNoteStatus_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetNoteStatusRequest",
+		},
+	],
+	getNoteStatus_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetNoteStatusResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getPasskeyAuthenticationOptions_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPasskeyAuthenticationOptionsRequest",
+		},
+	],
+	getPasskeyAuthenticationOptions_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPasskeyAuthenticationOptionsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	getPasskeyRegistrationOptions_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPasskeyRegistrationOptionsRequest",
+		},
+	],
+	getPasskeyRegistrationOptions_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPasskeyRegistrationOptionsResponse",
+		},
+		{
+			fid: 1,
+			name: "apce",
+			struct: "AccountPasskeyCommandException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	getPasskeys_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPasskeysRequest",
+		},
+	],
+	getPasskeys_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPasskeysResponse",
+		},
+		{
+			fid: 1,
+			name: "aafqe",
+			struct: "AccountAuthFactorQueryException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	getPasswordHashingParameters_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPasswordHashingParametersRequest",
+		},
+	],
+	getPasswordHashingParameters_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPasswordHashingParametersResponse",
+		},
+		{
+			fid: 1,
+			name: "pcfe",
+			struct: "PasswordConfirmationFeatureException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	getPendingAgreements_args: [],
+	getPhoneVerifSupportedCountriesForMig_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPhoneVerifSupportedCountriesForMigRequest",
+		},
+	],
+	getPhoneVerifSupportedCountriesForMig_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPhoneVerifSupportedCountriesForMigResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AuthException",
+		},
+	],
+	getPopularKeywords_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPopularKeywordsRequest",
+		},
+	],
+	getPopularKeywords_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPopularKeywordsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getPremiumBackupContext_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPremiumBackupContextRequest",
+		},
+	],
+	getPremiumBackupContext_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPremiumBackupContextResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	getPremiumContextForMig_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetPremiumContextForMigRequest",
+		},
+	],
+	getPremiumContextForMig_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetPremiumContextForMigResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AuthException",
+		},
+	],
+	getProductTiersForClient_args: [
+		{
+			fid: 1,
+			name: "req",
+			struct: "GetProductTiersRequest",
+		},
+	],
+	getProductTiersForClient_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetProductTiersForClientResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PremiumException",
+		},
+	],
+	getProfiles_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetProfilesRequest",
+		},
+	],
+	getProfiles_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetProfilesResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	getQuickMenuV2_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetQuickMenuV2Request",
+		},
+	],
+	getQuickMenuV2_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetQuickMenuV2Response",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	getRSAKeyInfo_args: [
+		{
+			fid: 2,
+			name: "provider",
+			struct: "IdentityProvider",
+		},
+	],
+	getRingbackTone_args: [],
+	getRingtone_args: [],
+	getSSEncryptionKey_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSSEncryptionKeyRequest",
+		},
+	],
+	getSSEncryptionKey_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSSEncryptionKeyResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountSSRestoreException",
+		},
+	],
+	getServerTime_args: [],
+	getServiceShortcutMenuV2_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetServiceShortcutMenuV2Request",
+		},
+	],
+	getServiceShortcutMenuV2_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetServiceShortcutMenuV2Response",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	getSquareAuthorities_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareAuthoritiesRequest",
+		},
+	],
+	getSquareAuthorities_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareAuthoritiesResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareAuthority_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareAuthorityRequest",
+		},
+	],
+	getSquareAuthority_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareAuthorityResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareChatAnnouncements_args: [
+		{
+			fid: 1,
+			name: "getSquareChatAnnouncementsRequest",
+			struct: "GetSquareChatAnnouncementsRequest",
+		},
+	],
+	getSquareChatAnnouncements_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareChatAnnouncementsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareChatEmid_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareChatEmidRequest",
+		},
+	],
+	getSquareChatEmid_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareChatEmidResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareChatFeatureSet_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareChatFeatureSetRequest",
+		},
+	],
+	getSquareChatFeatureSet_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareChatFeatureSetResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareChatMember_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareChatMemberRequest",
+		},
+	],
+	getSquareChatMember_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareChatMemberResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareChatMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareChatMembersRequest",
+		},
+	],
+	getSquareChatMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareChatMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareChatStatus_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareChatStatusRequest",
+		},
+	],
+	getSquareChatStatus_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareChatStatusResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareChatRequest",
+		},
+	],
+	getSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareEmid_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareEmidRequest",
+		},
+	],
+	getSquareEmid_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareEmidResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareFeatureSet_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareFeatureSetRequest",
+		},
+	],
+	getSquareFeatureSet_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareFeatureSetResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareInfoByChatMid_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareInfoByChatMidRequest",
+		},
+	],
+	getSquareInfoByChatMid_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareInfoByChatMidResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareMemberRelation_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareMemberRelationRequest",
+		},
+	],
+	getSquareMemberRelation_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareMemberRelationResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareMemberRelations_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareMemberRelationsRequest",
+		},
+	],
+	getSquareMemberRelations_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareMemberRelationsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareMember_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareMemberRequest",
+		},
+	],
+	getSquareMember_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareMemberResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareMembersBySquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareMembersBySquareRequest",
+		},
+	],
+	getSquareMembersBySquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareMembersBySquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareMembersRequest",
+		},
+	],
+	getSquareMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareStatus_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareStatusRequest",
+		},
+	],
+	getSquareStatus_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareStatusResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareThreadMid_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareThreadMidRequest",
+		},
+	],
+	getSquareThreadMid_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareThreadMidResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquareThread_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareThreadRequest",
+		},
+	],
+	getSquareThread_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareThreadResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetSquareRequest",
+		},
+	],
+	getSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getTargetProfileNotice_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetTargetProfileNoticeRequest",
+		},
+	],
+	getTargetProfileNotice_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetTargetProfileNoticeResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	getUserBlockIds_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetUserBlockIdsRequest",
+		},
+	],
+	getUserBlockIds_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetUserBlockIdsResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	getUserRecommendIds_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetUserRecommendIdsRequest",
+		},
+	],
+	getUserRecommendIds_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetUserRecommendIdsResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	getUserSettings_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "GetUserSettingsRequest",
+		},
+	],
+	getUserSettings_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetUserSettingsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	getUsersWhoAddedYou_args: [
+		{
+			fid: 1,
+			name: "getUsersWhoAddedYouRequest",
+			struct: "GetUsersWhoAddedYouRequest",
+		},
+	],
+	getUsersWhoAddedYou_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "GetUsersWhoAddedYouResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	h80_Y70_a: [
+		{
+			fid: 1,
+			name: "deviceModel",
+			type: 11,
+		},
+		{
+			fid: 2,
+			name: "deviceId",
+			type: 11,
+		},
+	],
+	hideSquareMemberContents_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "HideSquareMemberContentsRequest",
+		},
+	],
+	hideSquareMemberContents_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "HideSquareMemberContentsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	inviteIntoSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "InviteIntoSquareChatRequest",
+		},
+	],
+	inviteIntoSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "InviteIntoSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	inviteToChangeRole_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "InviteToChangeRoleRequest",
+		},
+	],
+	inviteToChangeRole_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "InviteToChangeRoleResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	inviteToListen_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "InviteToListenRequest",
+		},
+	],
+	inviteToListen_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "InviteToListenResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	inviteToLiveTalk_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "InviteToLiveTalkRequest",
+		},
+	],
+	inviteToLiveTalk_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "InviteToLiveTalkResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	inviteToSpeak_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "InviteToSpeakRequest",
+		},
+	],
+	inviteToSpeak_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "InviteToSpeakResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	inviteToSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "InviteToSquareRequest",
+		},
+	],
+	inviteToSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "InviteToSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	joinLiveTalk_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "JoinLiveTalkRequest",
+		},
+	],
+	joinLiveTalk_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "JoinLiveTalkResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	joinSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "JoinSquareChatRequest",
+		},
+	],
+	joinSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "JoinSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	joinSquareThread_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "JoinSquareThreadRequest",
+		},
+	],
+	joinSquareThread_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "JoinSquareThreadResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	joinSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "JoinSquareRequest",
+		},
+	],
+	joinSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "JoinSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	kf_z: {
+		"0": "ENTER",
+	},
+	kickOutLiveTalkParticipants_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "KickOutLiveTalkParticipantsRequest",
+		},
+	],
+	kickOutLiveTalkParticipants_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "KickOutLiveTalkParticipantsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	leaveSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "LeaveSquareChatRequest",
+		},
+	],
+	leaveSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "LeaveSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	leaveSquareThread_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "LeaveSquareThreadRequest",
+		},
+	],
+	leaveSquareThread_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "LeaveSquareThreadResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	leaveSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "LeaveSquareRequest",
+		},
+	],
+	leaveSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "LeaveSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	loginV2_args: [
+		{
+			fid: 2,
+			name: "loginRequest",
+			struct: "LoginRequest",
+		},
+	],
+	loginV2_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "LoginResult",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	logoutV2_args: [],
+	manualRepair_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ManualRepairRequest",
+		},
+	],
+	manualRepair_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ManualRepairResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	markAsRead_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "MarkAsReadRequest",
+		},
+	],
+	markAsRead_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "MarkAsReadResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	markChatsAsRead_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "MarkChatsAsReadRequest",
+		},
+	],
+	markChatsAsRead_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "MarkChatsAsReadResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	markThreadsAsRead_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "MarkThreadsAsReadRequest",
+		},
+	],
+	markThreadsAsRead_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "MarkThreadsAsReadResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	migratePrimaryUsingPasskey_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "MigratePrimaryUsingPasskeyRequest",
+		},
+	],
+	migratePrimaryUsingPasskey_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "MigratePrimaryUsingPasskeyResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PasskeyAccountMigrationException",
+		},
+	],
+	notifyBannerShowing_args: [
+		{
+			fid: 1,
+			name: "hwid",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "secureMessage",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "applicationType",
+			struct: "ApplicationType",
+		},
+		{
+			fid: 4,
+			name: "applicationVersion",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "userSessionId",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "actionId",
+			type: 10,
+		},
+		{
+			fid: 7,
+			name: "screen",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "bannerStartedAt",
+			type: 10,
+		},
+		{
+			fid: 9,
+			name: "bannerShownFor",
+			type: 10,
+		},
+	],
+	notifyBannerTapped_args: [
+		{
+			fid: 1,
+			name: "hwid",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "secureMessage",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "applicationType",
+			struct: "ApplicationType",
+		},
+		{
+			fid: 4,
+			name: "applicationVersion",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "userSessionId",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "actionId",
+			type: 10,
+		},
+		{
+			fid: 7,
+			name: "screen",
+			type: 11,
+		},
+		{
+			fid: 8,
+			name: "bannerTappedAt",
+			type: 10,
+		},
+		{
+			fid: 9,
+			name: "beaconTermAgreed",
+			type: 2,
+		},
+	],
+	notifyBeaconDetected_args: [
+		{
+			fid: 1,
+			name: "hwid",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "secureMessage",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "notificationType",
+			struct: "qm_EnumC34112e",
+		},
+		{
+			fid: 4,
+			name: "rssi",
+			struct: "Rssi",
+		},
+	],
+	openSessionForPasskeyRegistration_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "OpenSessionForPasskeyRegistrationRequest",
+		},
+	],
+	openSessionForPasskeyRegistration_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "OpenSessionForPasskeyRegistrationResponse",
+		},
+		{
+			fid: 1,
+			name: "apce",
+			struct: "AccountPasskeyCommandException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	premiumBlockRelation_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "PremiumBlockRelationRequest",
+		},
+	],
+	premiumBlockRelation_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "PremiumBlockRelationResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	qrCodeLoginV2ForSecure_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "QrCodeLoginV2ForSecureRequest",
+		},
+	],
+	qrCodeLoginV2ForSecure_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "QrCodeLoginV2Response",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SecondaryQrCodeException",
+		},
+	],
+	queryBeaconActions_args: [
+		{
+			fid: 1,
+			name: "hwid",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 2,
+			name: "secureMessage",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "applicationType",
+			struct: "ApplicationType",
+		},
+		{
+			fid: 4,
+			name: "applicationVersion",
+			type: 11,
+		},
+		{
+			fid: 5,
+			name: "lang",
+			type: 11,
+		},
+		{
+			fid: 6,
+			name: "region",
+			type: 11,
+		},
+		{
+			fid: 7,
+			name: "modelName",
+			type: 11,
+		},
+	],
+	reactToMessage_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReactToMessageRequest",
+		},
+	],
+	reactToMessage_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReactToMessageResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	recordHistory_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RecordHistoryRequest",
+		},
+	],
+	recordHistory_result: [
+		{
+			fid: 1,
+			name: "liffException",
+			struct: "LiffException",
+		},
+		{
+			fid: 2,
+			name: "talkException",
+			struct: "TalkException",
+		},
+	],
+	refreshSubscriptions_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RefreshSubscriptionsRequest",
+		},
+	],
+	refreshSubscriptions_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RefreshSubscriptionsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	registerPasskey_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RegisterPasskeyRequest",
+		},
+	],
+	registerPasskey_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RegisterPasskeyResponse",
+		},
+		{
+			fid: 1,
+			name: "apce",
+			struct: "AccountPasskeyCommandException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	registerSSEncryptionKey_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RegisterSSEncryptionKeyRequest",
+		},
+	],
+	registerSSEncryptionKey_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RegisterSSEncryptionKeyResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountSSRestoreException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	rejectSpeakers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RejectSpeakersRequest",
+		},
+	],
+	rejectSpeakers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RejectSpeakersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	rejectSquareMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RejectSquareMembersRequest",
+		},
+	],
+	rejectSquareMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RejectSquareMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	rejectToSpeak_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RejectToSpeakRequest",
+		},
+	],
+	rejectToSpeak_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RejectToSpeakResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reloginPrimaryUsingEapAccount_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReloginPrimaryRequest",
+		},
+	],
+	reloginPrimaryUsingEapAccount_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReloginPrimaryResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountReloginException",
+		},
+	],
+	reloginPrimaryUsingPhone_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReloginPrimaryRequest",
+		},
+	],
+	reloginPrimaryUsingPhone_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReloginPrimaryResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountReloginException",
+		},
+	],
+	removeFavoriteMiniApps_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RemoveFavoriteMiniAppsRequest",
+		},
+	],
+	removeFavoriteMiniApps_result: [
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	removeLiveTalkSubscription_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RemoveLiveTalkSubscriptionRequest",
+		},
+	],
+	removeLiveTalkSubscription_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RemoveLiveTalkSubscriptionResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	removeSubscriptions_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RemoveSubscriptionsRequest",
+		},
+	],
+	removeSubscriptions_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RemoveSubscriptionsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reportLiveTalkSpeaker_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReportLiveTalkSpeakerRequest",
+		},
+	],
+	reportLiveTalkSpeaker_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReportLiveTalkSpeakerResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reportLiveTalk_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReportLiveTalkRequest",
+		},
+	],
+	reportLiveTalk_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReportLiveTalkResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reportMessageSummary_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReportMessageSummaryRequest",
+		},
+	],
+	reportMessageSummary_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReportMessageSummaryResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reportSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReportSquareChatRequest",
+		},
+	],
+	reportSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReportSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reportSquareMember_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReportSquareMemberRequest",
+		},
+	],
+	reportSquareMember_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReportSquareMemberResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reportSquareMessage_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReportSquareMessageRequest",
+		},
+	],
+	reportSquareMessage_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReportSquareMessageResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reportSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReportSquareRequest",
+		},
+	],
+	reportSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReportSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	requestDeletePaidSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RequestDeletePaidSquareRequest",
+		},
+	],
+	requestDeletePaidSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RequestDeletePaidSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	requestToListen_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RequestToListenRequest",
+		},
+	],
+	requestToListen_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RequestToListenResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	requestToSpeak_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RequestToSpeakRequest",
+		},
+	],
+	requestToSpeak_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RequestToSpeakResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	reserveSubscriptionChange_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReserveSubscriptionChangeRequest",
+		},
+	],
+	reserveSubscriptionChange_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReserveSubscriptionChangeResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PremiumException",
+		},
+	],
+	reserveSubscriptionMigration_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ReserveSubscriptionMigrationRequest",
+		},
+	],
+	reserveSubscriptionMigration_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ReserveSubscriptionMigrationResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "PremiumException",
+		},
+	],
+	respondE2EEKeyExchange_args: [
+		{
+			fid: 1,
+			name: "reqSeq",
+			type: 8,
+		},
+		{
+			fid: 2,
+			name: "encryptedKeyChain",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 3,
+			name: "hashKeyChain",
+			type: 11,
+			binary: true,
+		},
+	],
+	restoreLifetimeKeyBackupHeader_args: [
+		{
+			fid: 2,
+			name: "request",
+			struct: "RestoreLifetimeKeyBackupHeaderRequest",
+		},
+	],
+	restoreLifetimeKeyBackupHeader_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RestoreLifetimeKeyBackupHeaderResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "E2EEKeyBackupException",
+		},
+	],
+	restorePrimaryViaSmartSwitchUsingEapAccount_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RestorePrimaryRequest",
+		},
+	],
+	restorePrimaryViaSmartSwitchUsingEapAccount_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RestorePrimaryResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountSSRestoreException",
+		},
+	],
+	restorePrimaryViaSmartSwitchUsingPhone_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "RestorePrimaryRequest",
+		},
+	],
+	restorePrimaryViaSmartSwitchUsingPhone_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "RestorePrimaryResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountSSRestoreException",
+		},
+	],
+	searchSquareChatMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SearchSquareChatMembersRequest",
+		},
+	],
+	searchSquareChatMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SearchSquareChatMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	searchSquareChatMentionables_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SearchSquareChatMentionablesRequest",
+		},
+	],
+	searchSquareChatMentionables_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SearchSquareChatMentionablesResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	searchSquareMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SearchSquareMembersRequest",
+		},
+	],
+	searchSquareMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SearchSquareMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	searchSquares_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SearchSquaresRequest",
+		},
+	],
+	searchSquares_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SearchSquaresResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	sendNow_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SendNowRequest",
+		},
+	],
+	sendNow_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SendNowResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	sendSquareThreadMessage_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SendSquareThreadMessageRequest",
+		},
+	],
+	sendSquareThreadMessage_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SendSquareThreadMessageResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	silentlyUnsendMessage_args: [
+		{
+			fid: 1,
+			name: "silentlyUnsendMessageRequest",
+			struct: "SilentlyUnsendMessageRequest",
+		},
+	],
+	silentlyUnsendMessage_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SilentlyUnsendMessageResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	startRestoration_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "StartRestorationRequest",
+		},
+	],
+	startRestoration_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "StartRestorationResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountSSRestoreException",
+		},
+	],
+	storeFavoriteData_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "StoreFavoriteDataRequest",
+		},
+	],
+	storeFavoriteData_result: [
+		{
+			fid: 1,
+			name: "favoriteDataException",
+			struct: "LiffFavoriteDataException",
+		},
+		{
+			fid: 2,
+			name: "liffException",
+			struct: "LiffException",
+		},
+		{
+			fid: 3,
+			name: "talkException",
+			struct: "TalkException",
+		},
+	],
+	syncContactsV3_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SyncContactsV3Request",
+		},
+	],
+	syncContactsV3_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SyncContactsV3Response",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+		{
+			fid: 4,
+			name: "ere",
+			struct: "ExcessiveRequestItemException",
+		},
+	],
+	syncSquareMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "SyncSquareMembersRequest",
+		},
+	],
+	syncSquareMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "SyncSquareMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	unblockRelation_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UnblockRelationRequest",
+		},
+	],
+	unblockRelation_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UnblockRelationResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	unhideSquareMemberContents_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UnhideSquareMemberContentsRequest",
+		},
+	],
+	unhideSquareMemberContents_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UnhideSquareMemberContentsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	unregisterUserAndDevice_args: [],
+	unregister_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UnregisterRequest",
+		},
+	],
+	unregister_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UnregisterResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	updateAndGetBalanceSummaryEpi_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateAndGetBalanceSummaryEpiRequest",
+		},
+	],
+	updateAndGetBalanceSummaryEpi_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateAndGetBalanceSummaryEpiResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	updateChatStatusBulk_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "BulkUpdateChatStatusRequest",
+		},
+	],
+	updateChatStatusBulk_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "BulkUpdateChatStatusResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	updateFavoriteMiniAppsOrder_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateFavoriteMiniAppsOrderRequest",
+		},
+	],
+	updateFavoriteMiniAppsOrder_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateFavoriteMiniAppsOrderResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "WalletException",
+		},
+	],
+	updateFriendFavorite_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateFriendFavoriteRequest",
+		},
+	],
+	updateFriendFavorite_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateFriendFavoriteResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	updateFriendHidden_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateFriendHiddenRequest",
+		},
+	],
+	updateFriendHidden_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateFriendHiddenResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	updateLifetimeKeyBackupHeader_args: [
+		{
+			fid: 2,
+			name: "request",
+			struct: "UpdateLifetimeKeyBackupHeaderRequest",
+		},
+	],
+	updateLifetimeKeyBackupHeader_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateLifetimeKeyBackupHeaderResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "E2EEKeyBackupException",
+		},
+	],
+	updateLiveTalkAttrs_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateLiveTalkAttrsRequest",
+		},
+	],
+	updateLiveTalkAttrs_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateLiveTalkAttrsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateNotificationSetting_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateNotificationSettingRequest",
+		},
+	],
+	updateNotificationSetting_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateNotificationSettingResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	updatePasskeyName_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdatePasskeyNameRequest",
+		},
+	],
+	updatePasskeyName_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdatePasskeyNameResponse",
+		},
+		{
+			fid: 1,
+			name: "apce",
+			struct: "AccountPasskeyCommandException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	updateSquareAuthority_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareAuthorityRequest",
+		},
+	],
+	updateSquareAuthority_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareAuthorityResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateSquareChatMember_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareChatMemberRequest",
+		},
+	],
+	updateSquareChatMember_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareChatMemberResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateSquareChat_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareChatRequest",
+		},
+	],
+	updateSquareChat_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareChatResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateSquareFeatureSet_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareFeatureSetRequest",
+		},
+	],
+	updateSquareFeatureSet_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareFeatureSetResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateSquareMemberRelation_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareMemberRelationRequest",
+		},
+	],
+	updateSquareMemberRelation_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareMemberRelationResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateSquareMember_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareMemberRequest",
+		},
+	],
+	updateSquareMember_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareMemberResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateSquareMembers_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareMembersRequest",
+		},
+	],
+	updateSquareMembers_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareMembersResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateSquare_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateSquareRequest",
+		},
+	],
+	updateSquare_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateSquareResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	updateUserFriendOverridenName_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateUserFriendOverridenNameRequest",
+		},
+	],
+	updateUserFriendOverridenName_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateUserFriendOverridenNameResponse",
+		},
+		{
+			fid: 1,
+			name: "re",
+			struct: "RejectedException",
+		},
+		{
+			fid: 2,
+			name: "sfe",
+			struct: "ServerFailureException",
+		},
+		{
+			fid: 3,
+			name: "te",
+			struct: "TalkException",
+		},
+	],
+	updateUserSettings_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateUserSettingsRequest",
+		},
+	],
+	updateUserSettings_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateUserSettingsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	update_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "UpdateRequest",
+		},
+	],
+	update_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "UpdateResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "TalkException",
+		},
+	],
+	validateLifetimeKeyBackup_args: [
+		{
+			fid: 2,
+			name: "request",
+			struct: "ValidateLifetimeKeyBackupRequest",
+		},
+	],
+	validateLifetimeKeyBackup_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ValidateLifetimeKeyBackupResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "E2EEKeyBackupException",
+		},
+	],
+	validateTexts_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "ValidateTextsRequest",
+		},
+	],
+	validateTexts_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "ValidateTextsResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SquareException",
+		},
+	],
+	verifyAccountUsingPwd_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "VerifyAccountUsingPwdRequest",
+		},
+	],
+	verifyAccountUsingPwd_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "VerifyAccountUsingPwdResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountReloginException",
+		},
+	],
+	verifyCertificate_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "VerifyCertificateRequest",
+		},
+	],
+	verifyCertificate_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "VerifyCertificateResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "SecondaryQrCodeException",
+		},
+	],
+	verifyEmail_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "VerifyEmailRequest",
+		},
+	],
+	verifyEmail_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "VerifyEmailResponse",
+		},
+		{
+			fid: 1,
+			name: "e",
+			struct: "AccountReloginException",
+		},
+	],
+	verifyPassword_args: [
+		{
+			fid: 1,
+			name: "request",
+			struct: "VerifyPasswordRequest",
+		},
+	],
+	verifyPassword_result: [
+		{
+			fid: 0,
+			name: "success",
+			struct: "VerifyPasswordResponse",
+		},
+		{
+			fid: 1,
+			name: "sbpve",
+			struct: "SecureBackupPasswordVerificationException",
+		},
+		{
+			fid: 2,
+			name: "tae",
+			struct: "TokenAuthException",
+		},
+	],
+	verifyQrcodeWithE2EE_args: [
+		{
+			fid: 2,
+			name: "verifier",
+			type: 11,
+		},
+		{
+			fid: 3,
+			name: "pinCode",
+			type: 11,
+		},
+		{
+			fid: 4,
+			name: "errorCode",
+			struct: "ErrorCode",
+		},
+		{
+			fid: 5,
+			name: "publicKey",
+			struct: "E2EEPublicKey",
+		},
+		{
+			fid: 6,
+			name: "encryptedKeyChain",
+			type: 11,
+			binary: true,
+		},
+		{
+			fid: 7,
+			name: "hashKeyChain",
+			type: 11,
+			binary: true,
+		},
+	],
 };
 export function parseEnum(name: string, value: number | string): string | null {
 	return (Thrift as LooseType)[name][value] ?? null;
