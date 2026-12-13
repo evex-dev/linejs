@@ -18,6 +18,7 @@ directly in a small Dalvik VM (vm.py):
 Usage:
   python3 scripts/apk/jvm/sync_jvm.py --fetch
   python3 scripts/apk/jvm/sync_jvm.py --apk apks/.../base.apk [--dry-run]
+                                      [--show-unresolved]
 """
 import argparse
 import os
@@ -42,6 +43,8 @@ def main():
     ap.add_argument("--work-dir", help="intermediate JSON directory")
     ap.add_argument("--dry-run", action="store_true",
                     help="extract + report, do not modify packages/types/")
+    ap.add_argument("--show-unresolved", action="store_true",
+                    help="print discarded name-unresolved types")
     args = ap.parse_args()
 
     if args.fetch:
@@ -74,6 +77,8 @@ def main():
     apply_cmd = [sys.executable, str(HERE / "apply_thrift.py")]
     if args.dry_run:
         apply_cmd.append("--dry-run")
+    if args.show_unresolved:
+        apply_cmd.append("--show-unresolved")
     run("prune + discard unresolved + apply to thrift.ts", apply_cmd, env)
 
     if args.dry_run:
