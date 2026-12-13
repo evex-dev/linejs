@@ -20,6 +20,7 @@ TTYPE = {0: "STOP", 2: "bool", 3: "byte", 4: "double", 6: "i16", 8: "i32",
 
 
 def find_candidates(vm):
+    """Struct candidates and the TProtocol class, found structurally."""
     structs = {}
     for cd in vm.classes.values():
         data = vm.class_data(cd["name"])
@@ -144,12 +145,14 @@ def parse_type(events, i=0):
 
 def skip_end(events, i):
     # consume one unlabeled ()V end event if present
+    """Consume one trailing protocol end event if present."""
     if i < len(events) and events[i][0].startswith("protocol"):
         return i + 1
     return i
 
 
 def main():
+    """One-struct extraction/validation driver (descriptor as argv[1])."""
     vm = VM(APK)
     structs, protocol = find_candidates(vm)
     vm.struct_candidates = set(structs)
@@ -225,6 +228,7 @@ def main():
     print("\nscheme classes:", [(n, [m[1] for m in h]) for n, h in scheme_classes])
 
     def make_mock(field_queue=None):
+        """Mock TProtocol object with a scripted readFieldBegin queue."""
         mock = Obj(protocol)
         mock.mock = True
         mock.host = {"field_queue": list(field_queue or [])}

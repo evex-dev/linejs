@@ -16,6 +16,7 @@ from pathlib import Path
 # ---------------------------------------------------------------- opcodes
 OPNAMES = {}
 def _ops(start, names):
+    """Build opcode->name table for a contiguous opcode range."""
     for i, n in enumerate(names.split()):
         OPNAMES[start + i] = n
 _ops(0x00, "nop move move/from16 move/16 move-wide move-wide/from16 move-wide/16 "
@@ -83,6 +84,7 @@ for _op in list(range(0x6e, 0x73)) + list(range(0x74, 0x79)) + [0xfa, 0xfb]:
 
 
 def uleb(buf, off):
+    """Read unsigned LEB128 at off; return (value, next offset)."""
     result = 0
     shift = 0
     while True:
@@ -96,6 +98,7 @@ def uleb(buf, off):
 
 class Dex:
     def __init__(self, name, data):
+        """Parse DEX header and table offsets from raw bytes."""
         self.name = name
         self.data = data
         if data[:4] != b"dex\n":
@@ -111,6 +114,7 @@ class Dex:
         self._proto_cache = {}
 
     def string(self, idx):
+        """String by string_ids index."""
         if idx >= self.string_ids_size:
             return f"<bad-string-{idx}>"
         s = self._str_cache.get(idx)
@@ -125,6 +129,7 @@ class Dex:
         return s
 
     def type_name(self, idx):
+        """Type descriptor by type_ids index."""
         if idx >= self.type_ids_size:
             return f"<bad-type-{idx}>"
         sidx = struct.unpack_from("<I", self.data, self.type_ids_off + idx * 4)[0]
@@ -149,6 +154,7 @@ class Dex:
         return r
 
     def field_ref(self, idx):
+        """Field reference -> (class desc, name, type desc)."""
         if idx >= self.field_ids_size:
             return "<bad-field>", "<bad>", "<bad>"
         off = self.field_ids_off + idx * 8
@@ -156,6 +162,7 @@ class Dex:
         return self.type_name(class_idx), self.type_name(type_idx), self.string(name_idx)
 
     def method_ref(self, idx):
+        """Method reference -> (class desc, name, proto)."""
         if idx >= self.method_ids_size:
             return "<bad-method>", "<bad>", [], "V"
         off = self.method_ids_off + idx * 8
@@ -164,6 +171,7 @@ class Dex:
         return self.type_name(class_idx), self.string(name_idx), params, ret
 
     def type_list(self, off):
+        """Type list at offset -> list of type descriptors."""
         if not off:
             return []
         size = struct.unpack_from("<I", self.data, off)[0]
@@ -171,6 +179,7 @@ class Dex:
                 for i in range(size)]
 
     def class_defs(self):
+        """All class_defs entries as dicts."""
         for i in range(self.class_defs_size):
             off = self.class_defs_off + i * 32
             (class_idx, access, super_idx, interfaces_off, source_idx,
@@ -218,6 +227,7 @@ class Dex:
         return out
 
     def code_info(self, code_off):
+        """Code item header (registers, ins, outs, tries, insns size)."""
         if not code_off:
             return None
         regs, ins, outs, tries = struct.unpack_from("<HHHH", self.data, code_off)
@@ -278,6 +288,7 @@ class Dex:
         return self._annotation_set(class_off), field_anns, method_anns
 
     def _annotation_set(self, off):
+        """Annotation set at offset -> list of annotation dicts."""
         if not off:
             return []
         size = struct.unpack_from("<I", self.data, off)[0]
@@ -291,21 +302,25 @@ class Dex:
 
 
 def sig(params, ret):
+    """Method signature string from (params, return type)."""
     return "(" + "".join(params) + ")" + ret
 
 
 def package_of(desc):
     # Lcom/foo/Bar; -> com/foo ; LBar; -> (root)
+    """Package part of a class descriptor."""
     inner = desc[1:-1] if desc.startswith("L") and desc.endswith(";") else desc
     return inner.rsplit("/", 1)[0] if "/" in inner else "(root)"
 
 
 def short_of(desc):
+    """Simple class name of a descriptor."""
     inner = desc[1:-1] if desc.startswith("L") and desc.endswith(";") else desc
     return inner.rsplit("/", 1)[-1]
 
 
 def main(apk_path):
+    """Census entry point: scan an APK and print/write the report."""
     zf = zipfile.ZipFile(apk_path)
     entries = zf.infolist()
     print(f"APK entries: {len(entries)}")
@@ -387,11 +402,13 @@ def main(apk_path):
 
 
 def re_match_dex(name):
+    """True for classes*.dex entry names."""
     import re
     return re.fullmatch(r"classes\d*\.dex", name) is not None
 
 
 def method_key(m):
+    """Stable key for a method tuple."""
     return m[1], sig(m[2], m[3])
 
 
@@ -409,6 +426,7 @@ def scan_method(dex, code_off, op_hist, invoke_hist, invoke_class_hist):
 
 
 def analyze_structs(cands, classes, report):
+    """Report struct-candidate composition and metadata survival."""
     print("\n=== struct candidates ===")
     pkgs = Counter(package_of(n) for n in cands)
     print("top packages:", pkgs.most_common(10))
@@ -521,6 +539,7 @@ def analyze_structs(cands, classes, report):
 
 
 def analyze_enums(cands, classes, report):
+    """Report enum-candidate composition."""
     print("\n=== enum candidates ===")
     pkgs = Counter(package_of(n) for n in cands)
     print("top packages:", pkgs.most_common(10))
@@ -547,6 +566,7 @@ def analyze_enums(cands, classes, report):
 
 
 def analyze_schemes_and_rw(struct_cands, classes, report):
+    """Report scheme/read/write method shapes and opcode profile."""
     print("\n=== read/write + scheme ===")
     # protocol param type: most common single-object-param (Lx;)V method on structs
     param_types = Counter()
@@ -630,6 +650,7 @@ def analyze_schemes_and_rw(struct_cands, classes, report):
 
 
 def analyze_clients(classes, report):
+    """Report TServiceClient subclasses and RPC caller sites."""
     print("\n=== service clients ===")
     # TServiceClient: class under org/apache/thrift with exactly two
     # (Ljava/lang/String;Lx;)V methods
@@ -675,6 +696,7 @@ def analyze_clients(classes, report):
 
 
 def analyze_thrift_lib(classes, report):
+    """Report the shaded Thrift library classes."""
     print("\n=== org/apache/thrift classes ===")
     lib = {n: cd for n, cd in classes.items() if n.startswith("Lorg/apache/thrift/")}
     print(f"count: {len(lib)}")

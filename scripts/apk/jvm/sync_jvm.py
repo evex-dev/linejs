@@ -31,11 +31,13 @@ ROOT = HERE.parents[2]
 
 
 def run(label, cmd, env):
+    """Run one pipeline step, echoing the command; raise on failure."""
     print(f"\n=== {label} ===\n$ {' '.join(cmd)}", flush=True)
     subprocess.run(cmd, check=True, cwd=ROOT, env=env)
 
 
 def main():
+    """Orchestrate fetch -> extract -> resolve -> apply -> regenerate."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--apk", help="base.apk path")
     ap.add_argument("--fetch", action="store_true",

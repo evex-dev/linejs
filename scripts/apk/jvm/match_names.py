@@ -17,6 +17,7 @@ WORKDIR = os.environ.get("JVM_WORKDIR", ".")
 
 
 def parse_thrift_ts():
+    """Parse linejs thrift.ts as text into (enums, structs) dicts."""
     text = (LINEJS / "packages/types/thrift.ts").read_text()
     enums = {}
     structs = {}
@@ -68,6 +69,7 @@ def parse_thrift_ts():
 
 
 def parse_services():
+    """Service class name/requestPath/RPC list from base/service/*/mod.ts."""
     services = {}
     for mod in sorted((LINEJS / "packages/linejs/base/service").glob("*/mod.ts")):
         text = mod.read_text()
@@ -88,11 +90,13 @@ PLACEHOLDER = re.compile(r"^[A-Za-z]{1,4}\d*(_[A-Za-z0-9]+)?$|EnumC\d+|_C\d+[a-z
 
 def is_placeholder(name):
     # linejs names derived from old obfuscated packages, e.g. Pb1_EnumC13015h6, AR0_g
+    """True for linejs names derived from old obfuscated builds."""
     return bool(re.search(r"EnumC\d+", name)) or bool(
         re.fullmatch(r"[A-Z][a-z]?\d+_[A-Za-z0-9]+", name))
 
 
 def main():
+    """Resolve names against thrift.ts; write names.json."""
     lj_enums, lj_structs = parse_thrift_ts()
     lj_services = parse_services()
     print(f"linejs: {len(lj_structs)} structs, {len(lj_enums)} enums, "

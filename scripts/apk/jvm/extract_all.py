@@ -18,6 +18,7 @@ from vm import VM, Obj, build_protocol_labels
 
 
 def tfields_of(vm, target):
+    """TField triples from a struct class statics after <clinit>."""
     fields = []
     for (cls, name, ftype), v in vm.statics.items():
         if cls != target or not isinstance(v, Obj):
@@ -33,6 +34,7 @@ def tfields_of(vm, target):
 
 
 def make_mock(protocol, field_queue=None):
+    """Mock TProtocol object with a scripted readFieldBegin queue."""
     mock = Obj(protocol)
     mock.mock = True
     mock.host = {"field_queue": list(field_queue or [])}
@@ -40,6 +42,7 @@ def make_mock(protocol, field_queue=None):
 
 
 def union_field_key(vm, tunion_class, name):
+    """Exact Obj field key for a TUnion base field."""
     for (decl, ftype, fname, _acc) in vm.instance_fields(tunion_class):
         if fname == name:
             return (decl, fname, ftype)
@@ -66,6 +69,7 @@ def fields_enum_constants(vm, target):
 
 
 def extract_struct(vm, protocol, target, fields, tunion_class=None):
+    """Extract one struct/union: clinit, toString, scheme read/write per field."""
     result = {"desc": target, "fields": [], "stage": "ok"}
     cd = vm.classes[target]
     result["super"] = cd["super"]
@@ -240,6 +244,7 @@ def extract_struct(vm, protocol, target, fields, tunion_class=None):
 
 
 def extract_enums(vm):
+    """Extract all Thrift enums by executing their <clinit>."""
     enums = []
     for cd in vm.classes.values():
         if not (cd["access"] & 0x4000):
@@ -268,6 +273,7 @@ def extract_enums(vm):
 
 
 def main():
+    """Extract every struct/union/enum from JVM_APK into schema.json."""
     t0 = time.time()
     vm = VM(APK)
     structs, protocol = find_candidates(vm)

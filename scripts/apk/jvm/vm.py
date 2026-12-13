@@ -14,23 +14,29 @@ from census import Dex, OPLEN, OPNAMES, REFKIND, sig, uleb
 
 class Unknown:
     def __init__(self, reason=""):
+        """Unknown value carrying the reason it could not be known."""
         self.reason = reason
 
     def __repr__(self):
+        """Debug representation."""
         return f"<unknown:{self.reason}>"
 
 
 class ClassRef:
     def __init__(self, desc):
+        """Class literal value for a descriptor."""
         self.desc = desc
 
     def __repr__(self):
+        """Debug representation."""
         return f"Class<{self.desc}>"
 
     def __eq__(self, other):
+        """Equality by descriptor."""
         return isinstance(other, ClassRef) and other.desc == self.desc
 
     def __hash__(self):
+        """Hash by descriptor."""
         return hash(("class", self.desc))
 
 
@@ -38,6 +44,7 @@ class Obj:
     _next_id = 1
 
     def __init__(self, desc, sentinel=False):
+        """Heap object: descriptor, field dict, optional host payload."""
         self.desc = desc
         self.fields = {}          # (declaring_class, name, type) -> value
         self.host = None          # python dict/list/set/str-builder/bitset/bytes
@@ -47,20 +54,24 @@ class Obj:
         Obj._next_id += 1
 
     def __repr__(self):
+        """Debug representation."""
         return f"<{self.desc}#{self.id}{' sentinel' if self.sentinel else ''}>"
 
 
 class Array:
     def __init__(self, elem_type, items):
+        """Array value: element type and item list."""
         self.elem_type = elem_type
         self.items = items
 
     def __repr__(self):
+        """Debug representation."""
         return f"<array {self.elem_type} len={len(self.items)}>"
 
 
 class VMThrow(Exception):
     def __init__(self, obj):
+        """Java exception in flight, carrying the thrown object."""
         self.obj = obj
 
 
@@ -69,25 +80,30 @@ class VMError(Exception):
 
 
 def s8(v):
+    """Sign-extend to 8 bits."""
     return v - 256 if v >= 128 else v
 
 
 def s16(v):
+    """Sign-extend to 16 bits."""
     return v - 65536 if v >= 32768 else v
 
 
 def s32(v):
+    """Sign-extend to 32 bits."""
     v &= 0xFFFFFFFF
     return v - 0x100000000 if v >= 0x80000000 else v
 
 
 def s64(v):
+    """Sign-extend to 64 bits."""
     v &= 0xFFFFFFFFFFFFFFFF
     return v - (1 << 64) if v >= (1 << 63) else v
 
 
 class VM:
     def __init__(self, apk_path):
+        """Load all DEX files from the APK and index classes."""
         zf = zipfile.ZipFile(apk_path)
         names = sorted(e.filename for e in zf.infolist()
                        if re.fullmatch(r"classes\d*\.dex", e.filename))
@@ -111,12 +127,14 @@ class VM:
 
     # ---------- class metadata ----------
     def class_data(self, desc):
+        """Parsed class_data for a descriptor (cached), or None."""
         if desc not in self._data_cache:
             cd = self.classes.get(desc)
             self._data_cache[desc] = cd["dex"].class_data(cd["class_data_off"]) if cd else None
         return self._data_cache[desc]
 
     def hierarchy(self, desc):
+        """Superclass chain of a descriptor, nearest first."""
         seen = []
         cur = desc
         while cur and cur not in seen:
@@ -126,6 +144,7 @@ class VM:
         return seen
 
     def all_interfaces(self, desc):
+        """All interfaces implemented by a descriptor, transitively."""
         out = []
         for cls in self.hierarchy(desc):
             cd = self.classes.get(cls)
@@ -137,6 +156,7 @@ class VM:
         return out
 
     def is_subtype(self, desc, target):
+        """True if sub is a subtype of sup (class or interface)."""
         if desc == target:
             return True
         return target in self.hierarchy(desc) or target in self.all_interfaces(desc)
@@ -153,6 +173,7 @@ class VM:
         return None
 
     def instance_fields(self, desc):
+        """Instance fields of a class including inherited ones."""
         out = []
         for cls in reversed(self.hierarchy(desc)):
             data = self.class_data(cls)
@@ -162,6 +183,7 @@ class VM:
 
     # ---------- class initialization ----------
     def ensure_init(self, desc):
+        """Run <clinit> lazily, once; failed inits stay failed."""
         if desc is None or not desc.startswith("L"):
             return
         state = self.init_state.get(desc)
@@ -190,11 +212,13 @@ class VM:
 
     # ---------- object creation ----------
     def new_obj(self, desc):
+        """Allocate an object without running a constructor."""
         obj = Obj(desc)
         self.host_init(obj)
         return obj
 
     def host_init(self, obj):
+        """Initialize the host payload for JDK collection/StringBuilder types."""
         d = obj.desc
         if d in ("Ljava/util/HashMap;", "Ljava/util/EnumMap;", "Ljava/util/LinkedHashMap;",
                  "Ljava/util/TreeMap;", "Ljava/util/Hashtable;",
@@ -228,6 +252,7 @@ class VM:
         return obj
 
     def sentinel(self, desc="Ljava/lang/Object;"):
+        """Generic sentinel object that adapts to casts and calls."""
         obj = Obj(desc, sentinel=True)
         self.host_init(obj)
         return obj
@@ -243,6 +268,7 @@ class VM:
         return self.execute(dex, cls, m, args)
 
     def execute(self, dex, declaring_class, method, args):
+        """Execute one method body in the register machine."""
         mclass, mname, params, ret, access, code_off = method
         if not code_off:
             return self.default_value(ret)
@@ -313,6 +339,7 @@ class VM:
             self.depth -= 1
 
     def _payload_len(self, units, pc):
+        """Length in code units of a payload instruction."""
         unit = units[pc]
         if unit == 0x0100:
             return 4 + 2 * units[pc + 1]
@@ -323,6 +350,7 @@ class VM:
         return 4 + (size * width + 1) // 2
 
     def _parse_tries(self, dex, code_off, info):
+        """Parse try/catch handler table of a code item."""
         if not info["tries"]:
             return []
         off = info["insns_off"] + info["insns_size"] * 2
@@ -355,6 +383,7 @@ class VM:
 
     @staticmethod
     def _sleb(buf, off):
+        """Read signed LEB128 from a byte buffer."""
         result = 0
         shift = 0
         while True:
@@ -368,6 +397,7 @@ class VM:
                 return result, off
 
     def _find_handler(self, tries, pc, exc_obj):
+        """Catch handler for an exception at a pc, or None."""
         for start, count, _, handlers in tries:
             if start <= pc < start + count:
                 for type_desc, addr in handlers:
@@ -378,6 +408,7 @@ class VM:
         return None
 
     def default_value(self, ret):
+        """Default value for a field/element type."""
         if ret == "V":
             return None
         if ret in ("Z", "B", "C", "S", "I", "J"):
@@ -389,6 +420,7 @@ class VM:
     # ---------- operand decoding ----------
     @staticmethod
     def _regs35c(units, pc):
+        """Register list of a 35c invoke instruction."""
         unit0 = units[pc]
         count = (unit0 >> 12) & 0xF
         g = (unit0 >> 8) & 0xF
@@ -399,11 +431,13 @@ class VM:
 
     @staticmethod
     def _regs3rc(units, pc):
+        """Register list of a 3rc invoke-range instruction."""
         count = (units[pc] >> 8) & 0xFF
         first = units[pc + 2]
         return list(range(first, first + count))
 
     def _args_from_regs(self, regs, reg_list, params, has_receiver):
+        """Argument values from registers per the method proto (wide-aware)."""
         args = []
         idx = 0
         if has_receiver:
@@ -425,6 +459,7 @@ class VM:
     # ---------- single step ----------
     def _step(self, dex, declaring_class, method, regs, units, pc, op, pending,
               exception_obj):
+        """Execute a single instruction; return next pc or a result marker."""
         unit = units[pc]
         hi = (unit >> 8) & 0xFF
         a_nib = hi & 0xF
@@ -678,6 +713,7 @@ class VM:
     @staticmethod
     def _cond(kind, x, y):
         # eq ne lt ge gt le ; object identity for eq/ne
+        """Evaluate a conditional-branch opcode on two values."""
         if kind == 0:
             return x is y or x == y
         if kind == 1:
@@ -687,6 +723,7 @@ class VM:
         return False
 
     def _get_field(self, obj, key, ftype):
+        """Read an instance field with name-based fallback matching."""
         if isinstance(obj, Obj):
             if key in obj.fields:
                 return obj.fields[key]
@@ -705,6 +742,7 @@ class VM:
         return self.default_value(ftype)
 
     def _unop(self, op, v):
+        """Unary operation opcode evaluation."""
         if not isinstance(v, (int, float)):
             return Unknown("unop")
         table = {
@@ -721,6 +759,7 @@ class VM:
         return table[op]()
 
     def _binop(self, op, x, y):
+        """Binary operation opcode evaluation (23x/12x forms)."""
         if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
             return Unknown("binop")
         kind = (op - 0x90) % 11 if op < 0xa6 else (op - 0xa6) % 5
@@ -767,6 +806,7 @@ class VM:
     def _litop(self, op, x, lit):
         # op normalized to 0xd0..0xd7 range: add rsub mul div rem and or xor
         # lit8 shl/shr/ushr arrive as 0xd8.. mapped by caller to d0..; handle separately
+        """Literal binary operation opcode evaluation (22b/22s forms)."""
         if not isinstance(x, int):
             return Unknown("litop")
         kind = op - 0xd0
@@ -806,6 +846,7 @@ class VM:
 
     # ---------- invoke ----------
     def _invoke(self, dex, declaring_class, regs, units, pc, op):
+        """Invoke instruction dispatch (virtual/super/direct/static/interface)."""
         ref = units[pc + 1]
         dclass, dname, dparams, dret = dex.method_ref(ref)
         is_static = op in (0x71, 0x77)
@@ -822,6 +863,7 @@ class VM:
 
     def invoke(self, dclass, dname, dparams, dret, args, is_static, op=None,
                caller_class=None):
+        """Invoke a method on a receiver, applying interceptions and stubs."""
         receiver = None if is_static else (args[0] if args else None)
         rest = args if is_static else args[1:]
 
@@ -908,6 +950,7 @@ class VM:
         return self.execute(mdex, cls, m, call_args)
 
     def sentinel_call(self, receiver, dname, dparams, dret, rest):
+        """Method call on a generic sentinel: adapt and return a sentinel."""
         if dname in ("read", "write") and rest and isinstance(rest[0], Obj) and rest[0].mock:
             self.trace.append((f"nested-{dname}", receiver.desc))
             return None
@@ -943,6 +986,7 @@ class VM:
 
     # ---------- mock protocol ----------
     def mock_protocol(self, mock, dclass, dname, dparams, dret, rest):
+        """Method call on the mock TProtocol: trace it, return scripted values."""
         s = sig(dparams, dret)
         label = PROTOCOL_LABELS.get(s, f"protocol{dname}{s}")
         self.trace.append((label, dname, s, [self.describe(a) for a in rest], list(rest)))
@@ -990,6 +1034,7 @@ class VM:
         return self.default_value(dret)
 
     def _set_typed_fields(self, obj, values):
+        """Populate primitive fields of an object with nonzero values."""
         fields = self.instance_fields(obj.desc)
         # assign by matching type order: str, byte, short for TField
         used = [False] * len(values)
@@ -1004,6 +1049,7 @@ class VM:
                     break
 
     def describe(self, v):
+        """Short human-readable description of a VM value."""
         if isinstance(v, Obj):
             fields = {n: self.describe(val) for (c, n, t), val in v.fields.items()}
             return f"{v.desc}{fields if fields else ''}"
@@ -1015,6 +1061,7 @@ class VM:
 
     # ---------- host stubs ----------
     def host_stub(self, dclass, dname, dparams, dret, receiver, rest, is_static):
+        """JDK/Thrift boundary stubs; return (handled, value)."""
         s = sig(dparams, dret)
         # Object / Enum / Throwable basics (also for app subclasses via super call)
         if dname == "<init>" and dclass in ("Ljava/lang/Object;",):
@@ -1284,6 +1331,7 @@ class VM:
         return False, None
 
     def collection_call(self, receiver, dname, rest, dret):
+        """Collection/Map host-object method implementation."""
         host = receiver.host
         if isinstance(host, dict):
             if dname == "put":
@@ -1373,6 +1421,7 @@ class VM:
             f"collection {dname}")
 
     def stringify(self, v):
+        """Java String.valueOf semantics for StringBuilder appends."""
         if v is None:
             return "null"
         if isinstance(v, str):
@@ -1460,6 +1509,7 @@ def build_protocol_labels(vm, protocol_class):
 
 
 def classify_value_class(vm, desc):
+    """Classify a TField/TList/TMap/TSet/TStruct value class by shape."""
     fields = vm.instance_fields(desc)
     types = [f[1] for f in fields]
     if types == ["Ljava/lang/String;", "B", "S"]:

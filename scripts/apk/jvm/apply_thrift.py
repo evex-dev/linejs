@@ -31,6 +31,7 @@ TTYPE = {"bool": 2, "byte": 3, "double": 4, "i16": 6, "i32": 8,
 
 
 def desc_name(desc):
+    """Descriptor -> fallback type name (e.g. Lb55/p; -> b55_p)."""
     return re.sub(r"[^A-Za-z0-9_]", "_", desc[1:-1].replace("/", "_")
                   .replace("$", "_"))
 
@@ -68,10 +69,12 @@ def parse_entries(text):
 
 
 def parse_enum_body(body):
+    """Enum entry body -> {value: constant name}."""
     return {int(v): n for v, n in re.findall(r'"(-?\d+)": "([^"]+)"', body)}
 
 
 def parse_struct_body(body):
+    """Struct entry body -> {fid: raw field body text}."""
     fields = {}
     for fm in re.finditer(r"\{([^{}]*)\}", body):
         fb = fm.group(1)
@@ -96,6 +99,7 @@ def field_lines(fid, name, spec):
 
 
 def main():
+    """Prune, discard unresolved, merge into thrift.ts; see module docstring."""
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -134,6 +138,7 @@ def main():
                           if r.get("real_name"))
 
     def resolved_name(desc):
+        """Resolved thrift.ts name for a descriptor, or None if unresolved."""
         r = structs.get(desc)
         if r:
             if r.get("real_name") and real_counts[r["real_name"]] == 1:
@@ -189,6 +194,7 @@ def main():
         raise ValueError(t)
 
     def field_spec(f):
+        """Extracted field -> thrift.ts field spec [(key, value), ...]."""
         t = f["read_type"].strip()
         for kw in ("list", "set"):
             if t.startswith(kw + "<") and t.endswith(">"):

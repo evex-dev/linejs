@@ -23,11 +23,13 @@ TSERVICE_CLIENT = "Lorg/apache/thrift/o;"
 
 
 def pkg(desc):
+    """Package part of a class descriptor."""
     body = desc[1:-1]
     return body.rsplit("/", 1)[0] if "/" in body else ""
 
 
 def main():
+    """Pair args/result structs into RPC methods; cross-check call sites."""
     d = json.load(open(os.path.join(WORKDIR, "schema.json")))
     bydesc = {r["desc"]: r for r in d["structs"]}
     args = {}
