@@ -1,0 +1,64 @@
+# APK → linejs Thrift sync (Dalvik partial execution)
+
+Alternative to `scripts/apk/sync_from_apk.ts` that needs no apktool/jadx/Java.
+Instead of decompiling to smali and pattern-matching the generated code, it
+**executes** that code in a small Dalvik interpreter (`vm.py`, Python stdlib
+only) against mock boundaries:
+
+- `<clinit>` → TField triples, `_Fields`, enum constants
+- `toString()` with sentinel fields → real struct/field names
+- `StandardScheme.read/write` against a mock `TProtocol` → exact field type
+  trees (nested containers, `binary` vs `string`, enum/struct identity),
+  cross-checked read vs write for every field
+- unions via the `TUnion` base scheme (`setField_`/`value_` per field)
+
+Measured on LINE 26.18.2 `base.apk`: 2,877/2,877 structs, 7,051/7,051 fields,
+373 enums, ~4 minutes.
+
+## Pipeline
+
+```sh
+python3 scripts/apk/jvm/sync_jvm.py --fetch          # latest APK, then sync
+python3 scripts/apk/jvm/sync_jvm.py --apk apks/jp.naver.line.android/<version>/base.apk
+python3 scripts/apk/jvm/sync_jvm.py --apk <base.apk> --dry-run
+```
+
+1. **fetch** (optional) — reuses `scripts/fetch_line_apk.py`.
+2. **extract** (`extract_all.py`) — partial execution of every
+   struct/union/enum → `schema.json` in the work dir (`apks/jvm/<version>/`).
+3. **RPC catalog** (`extract_rpc.py`) — `<rpc>_args`/`<rpc>_result` pairing,
+   cross-checked against every `TServiceClient` send/recv call site.
+4. **name resolution** (`match_names.py`) — against the existing
+   `packages/types/thrift.ts`: enum constant sets, struct `(fid, name)` sets,
+   field-reference propagation, and args/result-anchored tracing.
+   Service names come from RPC overlap with `base/service/*/mod.ts`.
+5. **apply** (`apply_thrift.py`) — same non-destructive scope as
+   `scripts/apk/`:
+   - types not reachable from RPC args/result roots (nothing references
+     them from a thrift field) are pruned;
+   - types whose name stays unresolved are discarded (fields referencing
+     a discarded enum fall back to `i32`, a discarded struct to bare
+     ttype 12);
+   - existing entries merge additively (new fields/enum values added,
+     same-fid definitions rewritten from bytecode, existing-only
+     fields/values kept, enum renames not applied);
+   - new resolved types are appended.
+6. **regenerate** `line_types.ts` + `struct.ts` with the same generators
+   `scripts/apk/` uses. Format/type-check/test afterwards with the usual
+   pnpm commands.
+
+Intermediate JSON (`schema.json`, `rpc.json`, `names.json`,
+`apply_report.json`) lands in the work dir under `apks/` (gitignored).
+
+## Files
+
+| file              | role                                                          |
+| ----------------- | ------------------------------------------------------------- |
+| `sync_jvm.py`     | orchestrator: fetch → extract → resolve → apply → regenerate  |
+| `census.py`       | DEX parser (tables, class data, instructions)                 |
+| `vm.py`           | Dalvik interpreter + host stubs + mock `TProtocol`            |
+| `extract_one.py`  | candidate detection, sentinel population, trace → type parser |
+| `extract_all.py`  | all struct/union/enum extraction                              |
+| `extract_rpc.py`  | RPC method catalog from args/result + call sites              |
+| `match_names.py`  | name resolution against existing `thrift.ts`                  |
+| `apply_thrift.py` | prune + discard unresolved + merge into `thrift.ts`           |
