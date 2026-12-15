@@ -86,7 +86,7 @@
 		"vite-plus": "^1.9.0"
 	},
 	"optionalDependencies": {
-		"@types/node": "^24.19.4"
+		"@types/node": "^24.19.5"
 	},
 	"engines": {
 		"node": "^22.18.0 || ^24.11.0 || >=26.0.0"

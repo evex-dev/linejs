@@ -43,7 +43,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"devDependencies": {
-		"@types/node": "^24.19.4",
+		"@types/node": "^24.19.5",
 		"typescript": "^5.9.3",
 		"vite-plus": "^1.9.0"
 	},
