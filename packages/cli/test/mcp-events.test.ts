@@ -284,7 +284,7 @@ test("delivered events are signed, filtered, and shaped by arguments", async () 
 	assert.equal(transport.deliveries.length, 1);
 	const delivery = transport.deliveries[0]!;
 	assert.equal(delivery.headers["x-mcp-subscription-id"], subscribed.id);
-	assert.equal(delivery.headers["webhook-id"], delivery.body.eventId);
+	assert.match(delivery.headers["webhook-id"]!, /^msg_[0-9a-f]{32}$/);
 	assert.equal(
 		delivery.headers["webhook-signature"],
 		signWebhook(
@@ -311,6 +311,45 @@ test("delivered events are signed, filtered, and shaped by arguments", async () 
 
 	await call(hub, "events/unsubscribe", subscribeParams({ arguments: { chatId: "c*" } }));
 	assert.equal(source.stops, 1);
+});
+
+test("each subscription gets its own webhook-id for one event, kept across retries", async () => {
+	const { hub, transport, source } = createHub();
+	await call(hub, "events/subscribe", subscribeParams());
+	await call(
+		hub,
+		"events/subscribe",
+		subscribeParams({ delivery: { mode: "webhook", url: `${CALLBACK}/b`, secret: SECRET } }),
+	);
+	let failFirst = true;
+	transport.handler = (request) => {
+		if (request.body.includes('"type":"verification"')) {
+			const parsed = JSON.parse(request.body) as { challenge: string };
+			return { status: 200, body: JSON.stringify({ challenge: parsed.challenge }) };
+		}
+		if (failFirst) {
+			failFirst = false;
+			return { status: 500, body: "" };
+		}
+		return { status: 200, body: "{}" };
+	};
+	source.emit(record());
+	await hub.flushDeliveries();
+
+	const byUrl = new Map<string, string[]>();
+	for (const request of transport.requests) {
+		if (request.body.includes('"type":"verification"')) continue;
+		byUrl.set(request.url, [...(byUrl.get(request.url) ?? []), request.headers["webhook-id"]!]);
+	}
+	const first = byUrl.get(CALLBACK)!;
+	const second = byUrl.get(`${CALLBACK}/b`)!;
+	const eventIds = new Set(transport.deliveries.map((delivery) => delivery.body.eventId));
+	// One LINE message, one eventId, two subscriptions: two webhook messages.
+	assert.equal(eventIds.size, 1);
+	assert.equal(first.length, 2);
+	assert.equal(first[1], first[0]);
+	assert.notEqual(second[0], first[0]);
+	assert.equal(eventIds.has(first[0]), false);
 });
 
 test("includeText=false keeps user text out of the payload", async () => {

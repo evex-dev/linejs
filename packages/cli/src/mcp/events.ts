@@ -209,9 +209,20 @@ export interface EventSubscribeResult {
 	deliveryStatus?: Record<string, unknown>;
 }
 
+/**
+ * MCP Events wants webhook-id unique per delivered message and not derived from
+ * eventId, which every subscription a LINE message matches shares.
+ */
+function webhookMessageId(subscriptionId: string, eventId: string): string {
+	const digest = createHash("sha256").update(`${subscriptionId}\u0000${eventId}`).digest("hex");
+	return `msg_${digest.slice(0, 32)}`;
+}
+
 interface DeliveryJob {
 	occurrence: McpEventOccurrence;
 	body: string;
+	/** The webhook-id this delivery is sent under, on every retry. */
+	messageId: string;
 }
 
 interface McpEventOccurrence {
@@ -690,7 +701,11 @@ export class McpEventHub {
 				);
 			}
 		}
-		subscription.queue.push({ occurrence, body });
+		subscription.queue.push({
+			occurrence,
+			body,
+			messageId: webhookMessageId(subscription.id, occurrence.eventId),
+		});
 		this.scheduleDrain(subscription);
 	}
 
@@ -733,11 +748,11 @@ export class McpEventHub {
 					body: job.body,
 					headers: {
 						"content-type": "application/json",
-						"webhook-id": job.occurrence.eventId,
+						"webhook-id": job.messageId,
 						"webhook-timestamp": String(timestamp),
 						"webhook-signature": webhookSignatureHeader(
 							secrets,
-							job.occurrence.eventId,
+							job.messageId,
 							timestamp,
 							job.body,
 						),
