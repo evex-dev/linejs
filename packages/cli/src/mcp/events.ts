@@ -210,12 +210,12 @@ export interface EventSubscribeResult {
 }
 
 /**
- * MCP Events wants webhook-id unique per delivered message and not derived from
- * eventId, which every subscription a LINE message matches shares.
+ * A fresh webhook-id for one delivery: MCP Events wants it high-entropy, unique
+ * per (event, subscription) and not derived from eventId, which every
+ * subscription a LINE message matches shares. The job keeps it for its retries.
  */
-function webhookMessageId(subscriptionId: string, eventId: string): string {
-	const digest = createHash("sha256").update(`${subscriptionId}\u0000${eventId}`).digest("hex");
-	return `msg_${digest.slice(0, 32)}`;
+function webhookMessageId(): string {
+	return `msg_${randomBytes(16).toString("hex")}`;
 }
 
 interface DeliveryJob {
@@ -704,7 +704,7 @@ export class McpEventHub {
 		subscription.queue.push({
 			occurrence,
 			body,
-			messageId: webhookMessageId(subscription.id, occurrence.eventId),
+			messageId: webhookMessageId(),
 		});
 		this.scheduleDrain(subscription);
 	}
