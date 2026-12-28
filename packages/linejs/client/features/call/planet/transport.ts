@@ -993,7 +993,8 @@ export class PlanetTransport implements CallTransport {
 			this.#localMediaChanId = BigInt(randomNativeGroupMediaChanId());
 		} else {
 			this.#srcChanId = BigInt(randomNativeLargeId());
-			this.#localMediaChanId = this.#srcChanId;
+			// Android allocates a separate media channel; do the same for video calls.
+			this.#localMediaChanId = this.#opts.video ? BigInt(randomNativeLargeId()) : this.#srcChanId;
 		}
 		this.#nextSeq = randomInitialFrameSeq();
 		this.#setupSent = false;
