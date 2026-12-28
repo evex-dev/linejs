@@ -83,6 +83,9 @@ import {
 	packNativeAnswer,
 	packNativeGroupParticipateOffer,
 	packNativeSetupOffer,
+	decodeMcDataRsp,
+	decodeMcStreamControl,
+	packMcStreamControl,
 	packPlanetCcMsg,
 	packPlanetFeatureRegister,
 	packPlanetMcMsg,
@@ -99,6 +102,7 @@ import {
 	wrapCcMsg,
 	wrapMcMsg,
 } from "./schema.ts";
+import { type EncodedVideoFrame, packetizeVideoFrame, VideoFrameAssembler } from "./video.ts";
 import {
 	buildRtp,
 	deriveSrtpContext,
@@ -135,6 +139,13 @@ export interface PlanetTransportOpts {
 	setupOffer?: Uint8Array;
 	credential?: Uint8Array;
 	serviceKey?: string;
+	/**
+	 * Offer VP8 video on an outgoing 1:1 call. Experimental: not yet verified
+	 * against an official LINE client from this library.
+	 */
+	video?: boolean;
+	/** The peer turned its camera on or off. */
+	onVideoState?: (enabled: boolean) => void;
 	capabilities?: number[];
 	features?: Uint8Array[];
 	timeoutMs?: number;
@@ -263,6 +274,8 @@ interface MediaKeyCandidate {
 	recv: string;
 	sendContext: SrtpCryptoContext;
 	recvContext: SrtpCryptoContext;
+	videoSendContext?: SrtpCryptoContext;
+	videoRecvContext?: SrtpCryptoContext;
 }
 
 const MEDIA_KEY_SELECTIONS: Record<MediaKdfMode, MediaKeySelection> = {
@@ -724,7 +737,7 @@ function fieldText(fields: DecodedField[], tag: number): string | undefined {
 	return /^[\x20-\x7e]{0,80}$/.test(s) ? s : undefined;
 }
 
-function defaultLocalMediaOffer(): PlanetLocalMediaOffer {
+function defaultLocalMediaOffer(video = false): PlanetLocalMediaOffer {
 	const media = generateEphemeralKeypair();
 	const material: PlanetSetupOfferMaterial = {
 		mediaPubKey: media.publicKey,
@@ -738,7 +751,7 @@ function defaultLocalMediaOffer(): PlanetLocalMediaOffer {
 			privateKey: copyBytes(media.privateKey),
 		},
 		material: cloneMediaOfferMaterial(material),
-		offer: packNativeSetupOffer(material),
+		offer: packNativeSetupOffer(material, { video }),
 	};
 }
 
@@ -847,6 +860,21 @@ export class PlanetTransport implements CallTransport {
 		timestamp: number;
 		index: number;
 	};
+	#videoRtp?: {
+		payloadType: number;
+		ssrc: number;
+		recvSsrc: number;
+		seq: number;
+		pictureId: number;
+	};
+	#videoSend?: SrtpCryptoContext;
+	#videoRecv?: SrtpCryptoContext;
+	#videoQueue: Uint8Array[] = [];
+	#videoWaiters: Array<(packet: Uint8Array | null) => void> = [];
+	#videoAssembler = new VideoFrameAssembler();
+	#videoEnabled = false;
+	#videoStarted = false;
+	#videoSending: Promise<void> = Promise.resolve();
 	#rtpQueue: Uint8Array[] = [];
 	#rtpWaiters: Array<(packet: Uint8Array | null) => void> = [];
 	#keepaliveTimer?: ReturnType<typeof setTimeout>;
@@ -911,6 +939,7 @@ export class PlanetTransport implements CallTransport {
 		this.#clearKeepalive();
 		this.#rtpQueue = [];
 		this.#queued = [];
+		this.#clearVideo();
 		for (const waiter of this.#pending.splice(0)) {
 			waiter(callEndedError(reason));
 		}
@@ -991,6 +1020,7 @@ export class PlanetTransport implements CallTransport {
 		this.#mediaKeyCandidates = [];
 		this.#rtp = undefined;
 		this.#groupDataRtp = undefined;
+		this.#clearVideo();
 		this.#rtpQueue = [];
 		this.#queued = [];
 		this.#clearKeepalive();
@@ -1059,6 +1089,20 @@ export class PlanetTransport implements CallTransport {
 				sourcePort: source?.port,
 			});
 			if (this.#endReason && isRtpLike(wire)) return;
+			// RTCP shares the RTP first byte; its packet types are 200-207.
+			const isRtcp = wire.length >= 8 && wire[1] >= 200 && wire[1] <= 207;
+			if (
+				this.#videoRtp &&
+				isRtpLike(wire) &&
+				!isRtcp &&
+				(wire[1] & 0x7f) === this.#videoRtp.payloadType
+			) {
+				const waiter = this.#videoWaiters.shift();
+				if (waiter) waiter(wire);
+				// Overflow drops video only; the assembler resumes at a key frame.
+				else if (this.#videoQueue.length < 256) this.#videoQueue.push(wire);
+				return;
+			}
 			if (this.#srtpRecv && isRtpLike(wire)) {
 				this.#debug({
 					type: "rtp_recv",
@@ -1333,6 +1377,8 @@ export class PlanetTransport implements CallTransport {
 				const rtp = await srtpDecrypt(candidate.recvContext, wire);
 				this.#srtpSend = candidate.sendContext;
 				this.#srtpRecv = candidate.recvContext;
+				this.#videoSend = candidate.videoSendContext;
+				this.#videoRecv = candidate.videoRecvContext;
 				this.#debug({
 					type: "media_key_selected",
 					mode: candidate.mode,
@@ -1597,7 +1643,9 @@ export class PlanetTransport implements CallTransport {
 		if (this.#incoming) throw new Error("callee cannot send SETUP");
 		this.#targetMid = opts.to;
 		const cid = this.#callUuid!;
-		const localMediaOffer = this.#opts.setupOffer ? undefined : defaultLocalMediaOffer();
+		const localMediaOffer = this.#opts.setupOffer
+			? undefined
+			: defaultLocalMediaOffer(this.#opts.video);
 		if (localMediaOffer) this.#localMediaOffer = localMediaOffer;
 		const setup: CcSetupReq = {
 			initiator: this.#opts.localMid,
@@ -1617,7 +1665,7 @@ export class PlanetTransport implements CallTransport {
 				this.#opts.credential ??
 				defaultSetupCredential(this.#route, this.#opts.localMid, opts.to, cid),
 			fakeCall: false,
-			svcKey: this.#opts.serviceKey ?? AUDIO_SERVICE_KEY,
+			svcKey: this.#opts.serviceKey ?? (this.#opts.video ? "freecall.video" : AUDIO_SERVICE_KEY),
 			netType: 1,
 			stid: this.#route.stid,
 			features: this.#opts.features ?? defaultSetupFeatures(),
@@ -2245,15 +2293,59 @@ export class PlanetTransport implements CallTransport {
 				},
 			);
 		}
+		if (this.#opts.video) {
+			// Each candidate gets a VIDEO twin, so a key switch moves audio and video together.
+			const variants = new Map<string, Uint8Array>();
+			if (peerOffer.mediaPubKey && peerOffer.mediaKeyId !== undefined && peerOffer.mediaNonce) {
+				const derived = derivePlanetMediaKeyingVariants({
+					local: {
+						privateKey: local.keypair.privateKey,
+						publicKey: local.material.mediaPubKey,
+						mediaKeyId: local.material.mediaKeyId,
+						mediaNonce: local.material.mediaNonce,
+					},
+					peer: {
+						publicKey: peerOffer.mediaPubKey,
+						mediaKeyId: peerOffer.mediaKeyId,
+						mediaNonce: peerOffer.mediaNonce,
+					},
+				});
+				for (const [name, keying] of Object.entries(derived.variants)) variants.set(name, keying);
+			}
+			variants.set("local-secret", local.material.mediaSecret);
+			if (peerOffer.mediaSecret) variants.set("peer-secret", peerOffer.mediaSecret);
+			const videoContext = async (label: string) => {
+				const stream = label.startsWith("AUDIO/");
+				const keying = variants.get(stream ? label.slice("AUDIO/".length) : label);
+				if (!keying) return undefined;
+				return await deriveSrtpContext(
+					stream ? derivePlanetMediaStreamKeying(keying, "VIDEO") : keying,
+				);
+			};
+			for (const candidate of this.#mediaKeyCandidates) {
+				candidate.videoSendContext = await videoContext(candidate.send);
+				candidate.videoRecvContext = await videoContext(candidate.recv);
+			}
+		}
 		if (this.#mediaKeyCandidates.length === 0) return false;
 		const requestedMode = this.#incoming
 			? "audio-reverse-stage"
-			: (this.#opts.mediaKeyMode ?? (this.#groupJoined ? "audio-secret-sender" : "current"));
-		const initialMode = requestedMode === "auto" ? "current" : requestedMode;
+			: (this.#opts.mediaKeyMode ??
+				(this.#groupJoined ? "audio-secret-sender" : this.#opts.video ? "auto" : "current"));
+		// With video, the first packets may be ours, before anything arrives to
+		// select a key: start on the labelled mode official clients use.
+		const initialMode =
+			requestedMode !== "auto"
+				? requestedMode
+				: this.#opts.video
+					? "audio-reverse-stage"
+					: "current";
 		const initial = this.#mediaKeyCandidates.find((c) => c.mode === initialMode);
 		if (!initial) return false;
 		this.#srtpSend = initial.sendContext;
 		this.#srtpRecv = initial.recvContext;
+		this.#videoSend = initial.videoSendContext;
+		this.#videoRecv = initial.videoRecvContext;
 		this.#groupDataSrtpSend = undefined;
 		this.#groupDataRtp = undefined;
 		this.#dataSrtpRecv = undefined;
@@ -2308,6 +2400,28 @@ export class PlanetTransport implements CallTransport {
 			seq: randomIntInclusive(0, 0xffff),
 			timestamp: 0,
 		};
+		// Outgoing 1:1 only. kind 2 is "normal-video": VP8 in LINE's EVS3 framing.
+		const video = peerOffer.media.find((m) => m.name === "V" && m.kinds?.includes(2));
+		if (
+			this.#opts.video &&
+			!this.#incoming &&
+			!this.#groupJoined &&
+			video?.rtpId !== undefined &&
+			video.rtpId > 0 &&
+			video.rtpId < 128 &&
+			video.rtpId !== this.#rtp.payloadType &&
+			video.rtpPort !== undefined &&
+			video.rtcpId !== undefined
+		) {
+			// In the answer, field 61 is the caller's send SSRC and field 11 the callee's.
+			this.#videoRtp = {
+				payloadType: video.rtpId,
+				ssrc: video.rtcpId,
+				recvSsrc: video.rtpPort,
+				seq: randomIntInclusive(0, 0xffff),
+				pictureId: 0,
+			};
+		}
 		if (this.#groupDataSrtpSend) {
 			this.#groupDataRtp = {
 				ssrc: this.#groupDataSsrc ?? addU32(this.#rtp.ssrc, 0x30),
@@ -2417,7 +2531,7 @@ export class PlanetTransport implements CallTransport {
 			result: 0,
 			relCode: 0,
 			dispatchId: dataReq.dispatchId,
-			data: defaultOneToOneDataSessionPayload(),
+			data: this.#answerStreamControl(dataReq) ?? defaultOneToOneDataSessionPayload(),
 		});
 		const mcBody = wrapMcMsg(MC_MSG.DATA_RSP, dataRsp);
 		const mcMsg = packPlanetMcMsg(
@@ -2872,6 +2986,176 @@ export class PlanetTransport implements CallTransport {
 				e ? rj(e) : res(),
 			),
 		);
+	}
+
+	/** True once an outgoing video call negotiated VP8 with the peer. */
+	get videoAvailable(): boolean {
+		return !!(this.#videoRtp && this.#videoSend && this.#videoRecv && !this.#endReason);
+	}
+
+	#clearVideo(): void {
+		this.#videoRtp = undefined;
+		this.#videoSend = undefined;
+		this.#videoRecv = undefined;
+		this.#videoEnabled = false;
+		this.#videoStarted = false;
+		this.#videoSending = Promise.resolve();
+		this.#videoQueue = [];
+		this.#videoAssembler.clear();
+		for (const waiter of this.#videoWaiters.splice(0)) waiter(null);
+	}
+
+	/** Acknowledge the peer's camera control; undefined if this is not one. */
+	#answerStreamControl(dataReq: ReturnType<typeof decodeMcDataReq>): Uint8Array | undefined {
+		const video = this.#videoRtp;
+		if (!video || dataReq.dispatchId !== 2 || !dataReq.data) return;
+		const control = decodeMcStreamControl(dataReq.data);
+		if (control?.mediaKind !== 2) return;
+		if (control.ssrcs.includes(video.recvSsrc)) {
+			const enabled = control.action === 1 || control.action === 4;
+			if (!enabled) this.#videoAssembler.clear();
+			this.#opts.onVideoState?.(enabled);
+		}
+		return packMcStreamControl({ ...control, code: 0 });
+	}
+
+	/**
+	 * Announce our camera as on or off; call with true before sendVideo().
+	 * Does not wait for the peer: whether official clients always acknowledge
+	 * this for a stream that starts active is not known yet.
+	 */
+	async setVideoEnabled(enabled: boolean): Promise<void> {
+		const video = this.#videoRtp;
+		if (!video || !this.videoAvailable) throw new Error("video is unavailable for this call");
+		if (this.#videoEnabled === enabled) return;
+		const first = enabled && !this.#videoStarted;
+		const data = packMcStreamControl({
+			// start, resume or pause
+			action: enabled ? (first ? 1 : 4) : 3,
+			mediaKind: 2,
+			code: 0,
+			ssrcs: first ? [video.recvSsrc, video.ssrc] : [video.ssrc],
+		});
+		const mcBody = wrapMcMsg(
+			MC_MSG.DATA_REQ,
+			packMcDataReq({ srcType: 0, dstType: 0, dispatchId: 2, data }),
+		);
+		const mcMsg = packPlanetMcMsg(
+			{
+				cid: this.#callUuid!,
+				srcChanId: this.#localMediaChanId,
+				dstChanId: this.#remoteMediaChanId,
+			},
+			mcBody,
+		);
+		await this.#sendEnvelope({ kind: "mc", data: mcMsg }, { msgId: CASSINI_MSG_ID_MC_DATA_REQ });
+		this.#videoEnabled = enabled;
+		if (enabled) this.#videoStarted = true;
+	}
+
+	/**
+	 * Send one complete VP8 frame. Calls are serialized, so an encoder callback
+	 * need not await them. Keyframe requests from the peer are not surfaced yet:
+	 * send a key frame every few seconds.
+	 */
+	sendVideo(frame: EncodedVideoFrame): Promise<void> {
+		const sent = this.#videoSending.then(() => this.#sendVideoFrame(frame));
+		this.#videoSending = sent.catch(() => {});
+		return sent;
+	}
+
+	async #sendVideoFrame(frame: EncodedVideoFrame): Promise<void> {
+		if (this.#endReason) throw callEndedError(this.#endReason);
+		const video = this.#videoRtp;
+		if (!this.#videoEnabled || !video || !this.#videoSend || !this.#rtp) {
+			throw new Error("video is not enabled");
+		}
+		const payloads = packetizeVideoFrame(frame.data, frame.key, video.pictureId++ & 0xffff);
+		for (const [i, payload] of payloads.entries()) {
+			const rtp = buildRtp({
+				payloadType: video.payloadType,
+				ssrc: video.ssrc,
+				seq: video.seq++ & 0xffff,
+				timestamp: frame.timestamp >>> 0,
+				marker: i === payloads.length - 1,
+				payload,
+			});
+			const wire = await srtpEncrypt(this.#videoSend!, rtp);
+			if (this.#endReason) return;
+			if (this.#opts.wireSend) {
+				await this.#opts.wireSend(wire, {
+					host: this.#rtp.host,
+					port: this.#rtp.port,
+					bootstrap: false,
+					seq: video.seq,
+					plainLen: payload.length,
+					bodyLen: wire.length,
+					plaintext: payload,
+				});
+				continue;
+			}
+			if (!this.#sock) throw new Error("PlanetTransport.sendVideo: socket closed");
+			await new Promise<void>((res, rj) =>
+				this.#sock!.send(Buffer.from(wire), this.#rtp!.port, this.#rtp!.host, (e) =>
+					e ? rj(e) : res(),
+				),
+			);
+		}
+		this.#debug({ type: "video_send", bytes: frame.data.length, key: frame.key });
+	}
+
+	/** Complete VP8 frames from the peer, starting at a key frame. */
+	async *receiveVideo(): AsyncIterable<EncodedVideoFrame> {
+		while (this.videoAvailable) {
+			const wire =
+				this.#videoQueue.shift() ??
+				(await new Promise<Uint8Array | null>((resolve) => this.#videoWaiters.push(resolve)));
+			const video = this.#videoRtp;
+			if (!wire || !video) return;
+			try {
+				const packet = parseRtp(await this.#decryptVideoRtp(wire));
+				if (packet.ssrc !== video.recvSsrc) continue;
+				const frame = this.#videoAssembler.push(packet);
+				this.#debug({
+					type: "video_recv",
+					bytes: packet.payload.length,
+					marker: packet.marker,
+					// Descriptor bytes only, for diagnosing framing mismatches.
+					head: bytesToHex(packet.payload.subarray(0, 12), 12),
+					complete: !!frame,
+				});
+				if (frame) yield frame;
+			} catch (e) {
+				this.#debug({
+					type: "video_ignored",
+					reason: e instanceof Error ? e.message : "invalid_media",
+				});
+			}
+		}
+	}
+
+	/** Video can be the first media to arrive, so it may also pick the key. */
+	async #decryptVideoRtp(wire: Uint8Array): Promise<Uint8Array> {
+		try {
+			return await srtpDecrypt(this.#videoRecv!, wire);
+		} catch (e) {
+			if (this.#mediaKeyMode !== "auto") throw e;
+		}
+		for (const candidate of this.#mediaKeyCandidates) {
+			if (!candidate.videoRecvContext || candidate.videoRecvContext === this.#videoRecv) continue;
+			try {
+				const rtp = await srtpDecrypt(candidate.videoRecvContext, wire);
+				this.#srtpSend = candidate.sendContext;
+				this.#srtpRecv = candidate.recvContext;
+				this.#videoSend = candidate.videoSendContext;
+				this.#videoRecv = candidate.videoRecvContext;
+				this.#debug({ type: "media_key_selected", mode: candidate.mode, media: "VIDEO" });
+				return rtp;
+			} catch {
+				/* try next candidate */
+			}
+		}
+		throw new Error("SRTP auth tag mismatch");
 	}
 
 	async *receive(): AsyncIterable<Uint8Array> {

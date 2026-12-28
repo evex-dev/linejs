@@ -71,6 +71,7 @@ export {
 	PlanetTransport,
 	type PlanetTransportOpts,
 } from "./transport.ts";
+export { type EncodedVideoFrame, MAX_VIDEO_FRAME_BYTES } from "./video.ts";
 
 // Ground-truth Cassini protobuf-c schema (reverse-engineered from the
 // .data.rel.ro descriptor objects in libandromeda).

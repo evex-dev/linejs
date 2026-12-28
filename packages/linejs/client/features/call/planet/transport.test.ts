@@ -17,10 +17,13 @@ import {
 	tagEquals,
 	type TransportKeys,
 } from "./crypto.ts";
+import { packetizeVideoFrame, VideoFrameAssembler } from "./video.ts";
 import { makeChunkHdr } from "./framing.ts";
 import {
 	CC_MSG,
 	decodeCcConnReq,
+	packMcStreamControl,
+	decodeMcStreamControl,
 	decodeFields,
 	decodeMcDataReq,
 	decodeMcDataRsp,
@@ -533,7 +536,12 @@ test("PlanetTransport retains generated media offer material for SRTP setup", as
 	assert.deepEqual(media.offer.length, 311);
 });
 
-async function exerciseMediaCall(remoteRelease: boolean, ringing = false) {
+// Smallest payload the VP8 header check accepts: a 640x360 key frame.
+const VP8_KEY_FRAME = new Uint8Array([
+	0x30, 0, 0, 0x9d, 0x01, 0x2a, 0x80, 0x02, 0x68, 0x01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+]);
+
+async function exerciseMediaCall(remoteRelease: boolean, ringing = false, video = false) {
 	const routePeer = generateEphemeralKeypair();
 	const server = await bindUdpServer();
 	const mediaServer = await bindUdpServer();
@@ -546,7 +554,10 @@ async function exerciseMediaCall(remoteRelease: boolean, ringing = false) {
 		localMid: "u-local",
 		timeoutMs: 1000,
 		keepaliveIntervalMs: 20,
+		video,
+		onVideoState: (enabled) => videoStates.push(enabled),
 	});
+	const videoStates: boolean[] = [];
 
 	const peerMedia = generateEphemeralKeypair();
 	const peerMaterial: PlanetSetupOfferMaterial = {
@@ -575,7 +586,7 @@ async function exerciseMediaCall(remoteRelease: boolean, ringing = false) {
 	const connReqPlain = buildControlPlain({
 		bodyTag: CC_MSG.CONN_REQ,
 		bodyBytes: packCcConnReq({
-			answer: packNativeSetupOffer(peerMaterial),
+			answer: packNativeSetupOffer(peerMaterial, { video }),
 			mChanId: 0x2002n,
 			netType: 1,
 			unavailToSec: 120,
@@ -858,12 +869,133 @@ async function exerciseMediaCall(remoteRelease: boolean, ringing = false) {
 				mediaNonce: localMedia.material.mediaNonce,
 			},
 		});
-		const peerRecv = await deriveSrtpContext(peerKeys.recvKeying);
+		const variants = derivePlanetMediaKeyingVariants({
+			local: {
+				privateKey: localMedia.keypair.privateKey,
+				publicKey: localMedia.material.mediaPubKey,
+				mediaKeyId: localMedia.material.mediaKeyId,
+				mediaNonce: localMedia.material.mediaNonce,
+			},
+			peer: {
+				publicKey: peerMaterial.mediaPubKey,
+				mediaKeyId: peerMaterial.mediaKeyId,
+				mediaNonce: peerMaterial.mediaNonce,
+			},
+		}).variants;
+		// "audio-reverse-stage": caller sends with peer-local/local, receives with local-peer/peer.
+		const labelled = (name: "peer-local/local" | "local-peer/peer", kind: "AUDIO" | "VIDEO") =>
+			deriveSrtpContext(derivePlanetMediaStreamKeying(variants[name], kind));
+		const peerRecv = video
+			? await labelled("peer-local/local", "AUDIO")
+			: await deriveSrtpContext(peerKeys.recvKeying);
 		const opus = new Uint8Array([0xf8, 0xff, 0xfe]);
 		await transport.send(opus);
 		const receivedWire = await withTimeout(mediaWire, 1000, "media");
 		const rtp = await srtpDecrypt(peerRecv, receivedWire);
 		assert.deepEqual(parseRtp(rtp).payload, opus);
+		if (video) {
+			assert.isOk(serverSendKeys);
+			assert.isTrue(transport.videoAvailable);
+			const frame = { data: VP8_KEY_FRAME, key: true, timestamp: 90000 };
+			await assertRejects(() => transport.sendVideo(frame), Error, "video is not enabled");
+
+			// Camera on announces both video streams.
+			await transport.setVideoEnabled(true);
+			const request = await withTimeout(
+				(async () => {
+					while (true) {
+						const found = outbound.find((m) => m.mc?.bodyTag === MC_MSG.DATA_REQ);
+						if (found) return found;
+						await new Promise((resolve) => setTimeout(resolve, 5));
+					}
+				})(),
+				1000,
+				"video_control",
+			);
+			assert.deepEqual(decodeMcStreamControl(decodeMcDataReq(request.mc!.bodyBytes!).data!), {
+				action: 1,
+				mediaKind: 2,
+				code: 0,
+				ssrcs: [111, 211],
+			});
+
+			// Send: our SSRC is the answer's field 61. Two un-awaited frames stay in order.
+			const wires: Buffer[] = [];
+			mediaServer.on("message", (buf: Buffer) => wires.push(buf));
+			const big = new Uint8Array(2500).fill(1);
+			await Promise.all([
+				transport.sendVideo({ data: big, key: true, timestamp: 90000 }),
+				transport.sendVideo({ data: VP8_KEY_FRAME, key: true, timestamp: 93000 }),
+			]);
+			await withTimeout(
+				(async () => {
+					while (wires.length < 4) await new Promise((resolve) => setTimeout(resolve, 5));
+				})(),
+				1000,
+				"video_wire",
+			);
+			const videoRecv = await labelled("peer-local/local", "VIDEO");
+			const assembler = new VideoFrameAssembler();
+			const received: number[] = [];
+			const sequences: number[] = [];
+			for (const wire of wires) {
+				const packet = parseRtp(await srtpDecrypt(videoRecv, new Uint8Array(wire)));
+				assert.deepEqual([packet.payloadType, packet.ssrc], [97, 211]);
+				sequences.push(packet.seq);
+				const out = assembler.push(packet);
+				if (out) received.push(out.data.length);
+			}
+			assert.deepEqual(received, [2500, VP8_KEY_FRAME.length]);
+			assert.deepEqual(
+				sequences,
+				sequences.map((_, i) => (sequences[0] + i) & 0xffff),
+			);
+
+			// Receive: the peer's SSRC is field 11, and it never reaches the audio queue.
+			const peerSend = await labelled("local-peer/peer", "VIDEO");
+			const incoming = transport.receiveVideo()[Symbol.asyncIterator]();
+			const next = incoming.next();
+			const [payload] = packetizeVideoFrame(VP8_KEY_FRAME, true, 7);
+			await sendUdp(
+				mediaServer,
+				await srtpEncrypt(
+					peerSend,
+					buildRtp({ payloadType: 97, seq: 1, timestamp: 3000, ssrc: 111, payload, marker: true }),
+				),
+				clientRinfo,
+			);
+			assert.deepEqual((await withTimeout(next, 1000, "video_recv")).value?.data, VP8_KEY_FRAME);
+
+			// Peer turns its camera on.
+			const peerControl = buildMediaControlPlain({
+				bodyTag: MC_MSG.DATA_REQ,
+				bodyBytes: packMcDataReq({
+					srcType: 0,
+					dstType: 0,
+					dispatchId: 2,
+					data: packMcStreamControl({ action: 1, mediaKind: 2, code: 0, ssrcs: [111] }),
+				}),
+				msgId: 0x3190,
+				sessId,
+				locNonce: 0x123456n,
+				cid,
+				srcChanId: 0x2002n,
+				dstChanId: 0x3003n,
+			});
+			await sendUdp(server, buildServerWire(serverSendKeys, peerControl, 0x6202), clientRinfo);
+			await withTimeout(
+				(async () => {
+					while (!videoStates.length) await new Promise((resolve) => setTimeout(resolve, 5));
+				})(),
+				1000,
+				"video_state",
+			);
+			assert.deepEqual(videoStates, [true]);
+
+			const end = incoming.next();
+			await transport.close();
+			assert.isTrue((await withTimeout(end, 1000, "video_end")).done);
+		}
 		if (remoteRelease) {
 			assert.isOk(serverSendKeys);
 			const frames = transport.receive()[Symbol.asyncIterator]();
@@ -962,6 +1094,9 @@ test("PlanetTransport learns RTP source and sends decryptable SRTP media", () =>
 	exerciseMediaCall(false));
 test("PlanetTransport remote release ends media and waiters and replies to duplicates", () =>
 	exerciseMediaCall(true));
+
+test("PlanetTransport negotiates, sends and receives VP8 video", () =>
+	exerciseMediaCall(false, false, true));
 
 test("PlanetTransport remote release rejects a pending ringing answer", () =>
 	exerciseMediaCall(true, true));

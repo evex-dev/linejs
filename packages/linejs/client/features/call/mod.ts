@@ -76,6 +76,7 @@ export {
 	type TransportKeys,
 	unpackCassini,
 } from "./planet/mod.ts";
+export type { EncodedVideoFrame } from "./planet/mod.ts";
 export { opusCodecFactory } from "./opus.ts";
 export {
 	buildRtcpBye,

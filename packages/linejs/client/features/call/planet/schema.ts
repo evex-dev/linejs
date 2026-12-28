@@ -333,8 +333,11 @@ function packDataOffer(codec: Uint8Array, path: Uint8Array): Uint8Array {
  * blobs. Dynamic cryptographic material is supplied by the caller so tests can
  * be deterministic.
  */
-export function packNativeSetupOffer(material: PlanetSetupOfferMaterial): Uint8Array {
-	return packNativeOneToOneOffer(material, false);
+export function packNativeSetupOffer(
+	material: PlanetSetupOfferMaterial,
+	opts: { video?: boolean } = {},
+): Uint8Array {
+	return packNativeOneToOneOffer(material, false, opts.video ?? false);
 }
 
 /** Callee audio answer: local stream IDs, disabled video, E2EE only. */
@@ -342,7 +345,11 @@ export function packNativeAnswer(material: PlanetSetupOfferMaterial): Uint8Array
 	return packNativeOneToOneOffer(material, true);
 }
 
-function packNativeOneToOneOffer(material: PlanetSetupOfferMaterial, answer: boolean): Uint8Array {
+function packNativeOneToOneOffer(
+	material: PlanetSetupOfferMaterial,
+	answer: boolean,
+	videoEnabled = false,
+): Uint8Array {
 	if (material.mediaPubKey.length !== 33) {
 		throw new Error("packNativeSetupOffer: mediaPubKey must be 33 bytes");
 	}
@@ -366,7 +373,7 @@ function packNativeOneToOneOffer(material: PlanetSetupOfferMaterial, answer: boo
 	const video = packAudioVideoOffer(
 		"V",
 		packOfferCodec("V", {
-			enabled: 0,
+			enabled: videoEnabled ? 1 : 0,
 			bitrate: 800,
 			fps: answer ? 10 : 24,
 			profile: answer ? 1 : 2,
@@ -375,6 +382,8 @@ function packNativeOneToOneOffer(material: PlanetSetupOfferMaterial, answer: boo
 		videoPath,
 		111 + delta,
 		211 + delta,
+		// Session feature: VP8 (id 0), version 1.
+		videoEnabled ? [packOfferMode(0, 1)] : [],
 	);
 	const data = packDataOffer(packOfferCodec("D", { enabled: 1, bitrate: 2000, kind: 6 }), dataPath);
 
@@ -1168,11 +1177,11 @@ export function packStrmSpec(r: StrmSpec): Uint8Array {
 	return finalize(b);
 }
 
-export function packMcDataSessionPayload(body: Uint8Array): Uint8Array {
+export function packMcDataSessionPayload(body: Uint8Array, type: 1 | 2 = 2): Uint8Array {
 	const pad = (4 - (body.length % 4)) % 4;
 	const header = new Uint8Array([
 		0x00,
-		0x02,
+		type,
 		0x00,
 		0x00,
 		(body.length >>> 8) & 0xff,
@@ -1181,6 +1190,41 @@ export function packMcDataSessionPayload(body: Uint8Array): Uint8Array {
 		0x00,
 	]);
 	return concatSchemaBytes([header, body, new Uint8Array(pad)]);
+}
+
+/** MC stream control. Actions: 1 start, 2 stop, 3 pause, 4 resume. Media kind 2 is video. */
+export interface McStreamControl {
+	action: number;
+	mediaKind: number;
+	code: number;
+	ssrcs: number[];
+}
+
+/** Big-endian: action, SSRC count, media kind, code, SSRCs, behind a type 1 data header. */
+export function packMcStreamControl(control: McStreamControl): Uint8Array {
+	const body = new Uint8Array(12 + control.ssrcs.length * 4);
+	const view = new DataView(body.buffer);
+	view.setUint16(0, control.action);
+	view.setUint16(2, control.ssrcs.length);
+	view.setUint32(4, control.mediaKind);
+	view.setUint32(8, control.code);
+	control.ssrcs.forEach((ssrc, i) => view.setUint32(12 + i * 4, ssrc));
+	return packMcDataSessionPayload(body, 1);
+}
+
+/** Returns undefined for any other kind of session payload. */
+export function decodeMcStreamControl(data: Uint8Array): McStreamControl | undefined {
+	if (data.length < 20) return;
+	const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+	if (view.getUint16(0) !== 1) return;
+	const count = view.getUint16(10);
+	if (count > 16 || data.length < 20 + count * 4) return;
+	return {
+		action: view.getUint16(8),
+		mediaKind: view.getUint32(12),
+		code: view.getUint32(16),
+		ssrcs: Array.from({ length: count }, (_, i) => view.getUint32(20 + i * 4)),
+	};
 }
 
 // ─── mc join/change responses (1:1 BEPI handshake) ─────────────────────
@@ -1859,6 +1903,8 @@ export interface NativeSetupMediaRecord {
 	enabled?: number;
 	bitrate?: number;
 	kind?: number;
+	/** Every payload map listed (field 50 may repeat). */
+	kinds?: number[];
 	rtpId?: number;
 	rtpPort?: number;
 	rtcpId?: number;
@@ -1891,6 +1937,7 @@ export function decodeNativeSetupOffer(bytes: Uint8Array): NativeSetupOffer {
 				enabled: asNumberField(codec, 3),
 				bitrate: asNumberField(codec, 4),
 				kind: asNumberField(codec, 50),
+				kinds: codec.filter((c) => c.tag === 50).map((c) => Number(c.value)),
 				rtpId: asNumberField(path, 1),
 				rtpPort: asNumberField(path, 11),
 				rtcpId: asNumberField(path, 61),
