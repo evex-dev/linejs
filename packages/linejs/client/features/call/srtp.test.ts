@@ -130,3 +130,21 @@ test("srtpDecrypt rejects tampered tag", async () => {
 	enc[enc.length - 1] ^= 0xff;
 	await assertRejects(() => srtpDecrypt(ctx, enc), Error, "auth tag mismatch");
 });
+
+test("SRTP receive follows a sequence wrap, including reordering across it", async () => {
+	const keying = new Uint8Array(SRTP_KEYING_LEN).fill(7);
+	const send = await deriveSrtpContext(keying);
+	const recv = await deriveSrtpContext(keying);
+	const sequences = [0xfffe, 0xffff, 0, 1];
+	const wire: Uint8Array[] = [];
+	for (const seq of sequences) {
+		const payload = new Uint8Array([seq & 255]);
+		const rtp = buildRtp({ payloadType: 96, seq, timestamp: 0, ssrc: 1, payload });
+		wire.push(await srtpEncrypt(send, rtp));
+	}
+	// 0xffff arrives late, after the wrap.
+	for (const i of [0, 2, 1, 3]) {
+		const plain = parseRtp(await srtpDecrypt(recv, wire[i]));
+		assert.equal(plain.payload[0], sequences[i] & 255);
+	}
+});
