@@ -243,8 +243,8 @@ importers:
         specifier: ^3.6.14
         version: link:../types
       '@noble/ciphers':
-        specifier: ^2.2.0
-        version: 2.4.0
+        specifier: ^2.5.0
+        version: 2.5.0
       '@types/crypto-js':
         specifier: ^4.2.2
         version: 4.2.2
@@ -755,8 +755,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@noble/ciphers@2.4.0':
-    resolution: {integrity: sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==}
+  '@noble/ciphers@2.5.0':
+    resolution: {integrity: sha512-8GB6VZwFrAex77/Mu3UBHhoTKxod8lc0yXxoGyhhyp9uXDLBVE4LoIQCJyOcQInmU7s7GcT0jqa3Vm7aTu7Xww==}
     engines: {node: '>= 20.19.0'}
 
   '@oxc-project/runtime@0.161.0':
@@ -2814,7 +2814,7 @@ snapshots:
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
-  '@noble/ciphers@2.4.0': {}
+  '@noble/ciphers@2.5.0': {}
 
   '@oxc-project/runtime@0.161.0': {}
 

@@ -69,7 +69,7 @@
 	},
 	"dependencies": {
 		"@evex-dev/linejs-types": "^3.6.14",
-		"@noble/ciphers": "^2.2.0",
+		"@noble/ciphers": "^2.5.0",
 		"@types/crypto-js": "^4.2.2",
 		"@types/thrift": "^0.10.17",
 		"crypto-js": "^4.2.0",
