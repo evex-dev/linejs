@@ -179,9 +179,11 @@ export function talkMessageSummary(
 	includeRaw = false,
 ): Record<string, unknown> {
 	const raw = asRecord(message.raw);
+	// For received 1:1 messages the recipient is our own account, not the chat peer.
+	const isUserChat = raw.toType === "USER" || raw.toType === 0;
 	return {
 		id: raw.id,
-		chatMid: message.to.id,
+		chatMid: isUserChat && !message.isMyMessage ? message.from.id : message.to.id,
 		from: message.from.id,
 		to: message.to.id,
 		toType: raw.toType,
