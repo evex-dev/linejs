@@ -40,7 +40,7 @@ python3 scripts/apk/jvm/sync_jvm.py --apk <base.apk> --dry-run [--show-unresolve
      a discarded enum fall back to `i32`, a discarded struct to bare
      ttype 12);
    - existing entries merge additively (new fields/enum values added,
-     same-fid definitions rewritten from bytecode, existing-only
+     existing field definitions kept verbatim, existing-only
      fields/values kept, enum renames not applied);
    - new resolved types are appended.
 6. **regenerate** `line_types.ts` + `struct.ts` with the same generators

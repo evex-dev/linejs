@@ -18,7 +18,7 @@ WORKDIR = os.environ.get("JVM_WORKDIR", ".")
 
 def parse_thrift_ts():
     """Parse linejs thrift.ts as text into (enums, structs) dicts."""
-    text = (LINEJS / "packages/types/thrift.ts").read_text()
+    text = (LINEJS / "packages/types/thrift.ts").read_text(encoding="utf-8")
     enums = {}
     structs = {}
     # top-level entries: \tName: { ... }, or \tName: [ ... ],
@@ -72,7 +72,7 @@ def parse_services():
     """Service class name/requestPath/RPC list from base/service/*/mod.ts."""
     services = {}
     for mod in sorted((LINEJS / "packages/linejs/base/service").glob("*/mod.ts")):
-        text = mod.read_text()
+        text = mod.read_text(encoding="utf-8")
         cls = re.search(r"export class (\w+Service)\b", text)
         path = re.search(r'requestPath = "([^"]+)"', text)
         rpcs = sorted(set(re.findall(r"LINEStruct\.(\w+)_args\b", text)))
@@ -104,8 +104,10 @@ def main():
     for svc, info in lj_services.items():
         print(f"  {svc} path={info['request_path']} rpcs={len(info['rpcs'])}")
 
-    d = json.load(open(os.path.join(WORKDIR, "schema.json")))
-    rpc = json.load(open(os.path.join(WORKDIR, "rpc.json")))
+    d = json.load(open(os.path.join(WORKDIR, "schema.json"),
+              encoding="utf-8"))
+    rpc = json.load(open(os.path.join(WORKDIR, "rpc.json"),
+              encoding="utf-8"))
 
     resolved = {}  # desc -> {name, source, detail}
 
@@ -289,7 +291,8 @@ def main():
     print(f"enums resolved real-name {enum_named}, placeholder {enum_placeholder}, "
           f"unresolved {len(d['enums']) - enum_named - enum_placeholder}")
 
-    with open(os.path.join(WORKDIR, "names.json"), "w") as fh:
+    with open(os.path.join(WORKDIR, "names.json"), "w",
+              encoding="utf-8") as fh:
         json.dump({"resolved": resolved, "service_names": service_names},
                   fh, ensure_ascii=False, indent=1)
 

@@ -30,7 +30,8 @@ def pkg(desc):
 
 def main():
     """Pair args/result structs into RPC methods; cross-check call sites."""
-    d = json.load(open(os.path.join(WORKDIR, "schema.json")))
+    d = json.load(open(os.path.join(WORKDIR, "schema.json"),
+              encoding="utf-8"))
     bydesc = {r["desc"]: r for r in d["structs"]}
     args = {}
     results = {}
@@ -129,7 +130,8 @@ def main():
         "site_confirmed_methods": sum(
             1 for v in services.values() for m in v if m["site_confirmed"]),
     }
-    with open(os.path.join(WORKDIR, "rpc.json"), "w") as fh:
+    with open(os.path.join(WORKDIR, "rpc.json"), "w",
+              encoding="utf-8") as fh:
         json.dump({"summary": summary,
                    "services": {k: sorted(v, key=lambda m: m["name"])
                                 for k, v in sorted(services.items())}},

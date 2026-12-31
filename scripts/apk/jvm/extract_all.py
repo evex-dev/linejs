@@ -371,7 +371,8 @@ def main():
         "top_errors": error_counter.most_common(20),
         "elapsed_sec": round(time.time() - t0, 1),
     }
-    with open(os.path.join(WORKDIR, "schema.json"), "w") as fh:
+    with open(os.path.join(WORKDIR, "schema.json"), "w",
+              encoding="utf-8") as fh:
         json.dump({"summary": summary, "structs": results, "enums": enums},
                   fh, ensure_ascii=False, indent=1)
     print(json.dumps(summary, ensure_ascii=False, indent=1))

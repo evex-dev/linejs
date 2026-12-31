@@ -397,7 +397,8 @@ def main(apk_path):
     analyze_thrift_lib(classes, report)
 
     out = Path(apk_path).with_suffix(".census.json")
-    out.write_text(json.dumps(report, indent=1, ensure_ascii=False, default=str))
+    out.write_text(json.dumps(report, indent=1, ensure_ascii=False, default=str),
+                   encoding="utf-8")
     print(f"\nreport: {out}")
 
 

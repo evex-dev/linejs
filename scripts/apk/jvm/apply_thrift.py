@@ -107,8 +107,10 @@ def main():
                     help="print discarded name-unresolved types")
     args = ap.parse_args()
 
-    d = json.load(open(os.path.join(WORKDIR, "schema.json")))
-    names = json.load(open(os.path.join(WORKDIR, "names.json")))
+    d = json.load(open(os.path.join(WORKDIR, "schema.json"),
+              encoding="utf-8"))
+    names = json.load(open(os.path.join(WORKDIR, "names.json"),
+              encoding="utf-8"))
     resolved = names.get("resolved", {})
     structs = {r["desc"]: r for r in d["structs"]}
     enums = {e["desc"]: e for e in d["enums"]}
@@ -229,7 +231,7 @@ def main():
             return [("struct", val)]
         return [("type", val)]
 
-    text = THRIFT_TS.read_text()
+    text = THRIFT_TS.read_text(encoding="utf-8")
     entries = parse_entries(text)
     stats = Counter()
     replacements = []  # (start, end, new_text)
@@ -297,6 +299,11 @@ def main():
                     stats["kind-mismatch"] += 1
                     continue
                 existing = parse_struct_body(body)
+                # parse_struct_body is keyed by fid: rewriting an entry
+                # with a duplicate fid would silently drop a field
+                if len(existing) != len(re.findall(r"\bfid:", body)):
+                    stats["structs-skipped-duplicate-fid"] += 1
+                    continue
                 existing_names = set()
                 for fb in existing.values():
                     nm = re.search(r'name: "([^"]+)"', fb)
@@ -336,7 +343,8 @@ def main():
     stats["aliased-duplicates"] = len(aliased)
     report = {"stats": dict(stats), "discarded": discarded,
               "pruned": pruned}
-    with open(os.path.join(WORKDIR, "apply_report.json"), "w") as fh:
+    with open(os.path.join(WORKDIR, "apply_report.json"), "w",
+              encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)
     print(json.dumps(dict(stats), indent=1))
     if args.show_unresolved:
@@ -360,7 +368,7 @@ def main():
         marker = "\n};\nexport function parseEnum"
         idx = text.rindex(marker)
         text = (text[:idx] + "\n" + "\n".join(additions) + text[idx:])
-    THRIFT_TS.write_text(text)
+    THRIFT_TS.write_text(text, encoding="utf-8")
     print(f"wrote {THRIFT_TS} ({len(text)} bytes)")
 
 
