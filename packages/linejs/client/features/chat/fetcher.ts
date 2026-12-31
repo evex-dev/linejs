@@ -16,6 +16,7 @@ export const createMessageFetcher = async (client: Client, chat: Chat) => {
 	}
 
 	let lastMessageId: line.MessageBoxV2MessageId = box.lastDeliveredMessageId;
+	let failedCursor: line.MessageBoxV2MessageId | undefined;
 	return {
 		async fetch(limit: number) {
 			const messages = await client.base.talk.getPreviousMessagesV2WithRequest({
@@ -36,10 +37,22 @@ export const createMessageFetcher = async (client: Client, chat: Chat) => {
 				messageId: BigInt(lastMessage.id),
 			};
 
-			const page = await Promise.all(
+			const results = await Promise.allSettled(
 				messages.map((message) => TalkMessage.fromRawTalk(message, client)),
 			);
-			// Do not skip a page if message conversion fails and the caller retries.
+			const failure = results.find((result) => result.status === "rejected");
+			// Throw once so the caller can retry a transient failure without skipping the page.
+			if (failure && failedCursor !== lastMessageId) {
+				failedCursor = lastMessageId;
+				throw failure.reason;
+			}
+			// Failed again (e.g. a missing E2EE key): return those messages undecrypted
+			// so that older history stays reachable.
+			const page = results.map((result, i) =>
+				result.status === "fulfilled"
+					? result.value
+					: new TalkMessage({ client, raw: messages[i] }),
+			);
 			lastMessageId = nextMessageId;
 			return page;
 		},
