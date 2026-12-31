@@ -31,12 +31,17 @@ export const createMessageFetcher = async (client: Client, chat: Chat) => {
 			const lastMessage = messages.at(-1)!;
 			// Message ids are 64-bit values far beyond Number.MAX_SAFE_INTEGER;
 			// parseInt silently rounds them and corrupts the pagination cursor.
-			lastMessageId = {
+			const nextMessageId = {
 				deliveredTime: lastMessage.deliveredTime,
 				messageId: BigInt(lastMessage.id),
 			};
 
-			return await Promise.all(messages.map((message) => TalkMessage.fromRawTalk(message, client)));
+			const page = await Promise.all(
+				messages.map((message) => TalkMessage.fromRawTalk(message, client)),
+			);
+			// Do not skip a page if message conversion fails and the caller retries.
+			lastMessageId = nextMessageId;
+			return page;
 		},
 	};
 };
