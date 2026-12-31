@@ -13,6 +13,8 @@ export interface SrtpCryptoContext {
 	cipherSalt: Uint8Array;
 	authKey: Uint8Array;
 	rocs: Map<number, number>;
+	/** Receive state per SSRC: rollover counter and highest sequence (s_l). */
+	received?: Map<number, { roc: number; highest: number }>;
 }
 
 const LABEL_RTP_ENCR = 0x00;
@@ -103,7 +105,8 @@ export async function srtpDecrypt(
 
 	const ssrc = readU32(srtpPacket, 8);
 	const seq = readU16(srtpPacket, 2);
-	const roc = ctx.rocs.get(ssrc) ?? 0;
+	const state = ctx.received?.get(ssrc);
+	const roc = state ? estimateRoc(state, seq) : 0;
 
 	const { createHmac } = await import("node:crypto");
 	const h = createHmac("sha1", Buffer.from(ctx.authKey));
@@ -121,7 +124,20 @@ export async function srtpDecrypt(
 	const out = new Uint8Array(headerLen + dec.length);
 	out.set(inner.subarray(0, headerLen), 0);
 	out.set(dec, headerLen);
+	// State moves only forward, and only for authenticated packets.
+	if (!state || roc > state.roc || (roc === state.roc && seq > state.highest)) {
+		(ctx.received ??= new Map()).set(ssrc, { roc, highest: seq });
+	}
 	return out;
+}
+
+/** Packet index estimation from RFC 3711 section 3.3.1. */
+function estimateRoc(state: { roc: number; highest: number }, seq: number): number {
+	const { roc, highest } = state;
+	if (highest < 0x8000) {
+		return seq - highest > 0x8000 ? (roc - 1) >>> 0 : roc;
+	}
+	return highest - 0x8000 > seq ? (roc + 1) >>> 0 : roc;
 }
 
 async function aesCmEncrypt(
