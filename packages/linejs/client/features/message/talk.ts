@@ -361,13 +361,23 @@ export class TalkMessage {
 			throw new TypeError("message have no contents");
 		}
 		if (this.raw.contentMetadata.DOWNLOAD_URL) {
-			if (preview) {
-				const r = await this.#client.base.fetch(this.raw.contentMetadata.PREVIEW_URL);
-				return await r.blob();
-			} else {
-				const r = await this.#client.base.fetch(this.raw.contentMetadata.DOWNLOAD_URL);
-				return await r.blob();
+			const url = preview
+				? this.raw.contentMetadata.PREVIEW_URL
+				: this.raw.contentMetadata.DOWNLOAD_URL;
+			if (!url) {
+				throw new InternalError("ObsError", "Message preview URL is missing");
 			}
+			const response = await this.#client.base.fetch(url);
+			if (!response.ok) {
+				throw new InternalError(
+					"ObsError",
+					`Message data download failed: HTTP ${response.status}`,
+					{
+						status: response.status,
+					},
+				);
+			}
+			return await response.blob();
 		}
 		if (this.raw.chunks) {
 			const file = await this.#client.base.obs.downloadMediaByE2EE(this.raw);
