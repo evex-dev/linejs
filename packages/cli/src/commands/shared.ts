@@ -82,8 +82,32 @@ export async function fetchUserTalkMessages(
 	const boxes = await client.base.talk.getMessageBoxes({
 		messageBoxListRequest: {},
 	});
-	const box = boxes.messageBoxes.find((entry) => entry.id === userMid);
-	if (!box) {
+	let box = boxes.messageBoxes.find((entry) => entry.id === userMid);
+	// The default list can exclude inactive chats or be paginated. For a
+	// canonical user MID, bound the lookup to its immediate neighbours so
+	// the target is inside the range regardless of endpoint inclusivity.
+	if (!box && /^u[0-9a-f]{32}$/.test(userMid)) {
+		const value = BigInt(`0x${userMid.slice(1)}`);
+		const max = (1n << 128n) - 1n;
+		if (value > 0n && value < max) {
+			const mid = (id: bigint) => `u${id.toString(16).padStart(32, "0")}`;
+			// A failed or unsupported range lookup falls back to NOT_FOUND below.
+			const targeted = await client.base.talk
+				.getMessageBoxes({
+					messageBoxListRequest: {
+						minChatId: mid(value - 1n),
+						maxChatId: mid(value + 1n),
+						activeOnly: false,
+						messageBoxCountLimit: 3,
+						withUnreadCount: false,
+						lastMessagesPerMessageBoxCount: 0,
+					},
+				})
+				.catch(() => undefined);
+			box = targeted?.messageBoxes.find((entry) => entry.id === userMid);
+		}
+	}
+	if (!box?.lastDeliveredMessageId) {
 		throw new CliError("NOT_FOUND", `Message box ${userMid} was not found`, {
 			details: {
 				chatMid: userMid,
