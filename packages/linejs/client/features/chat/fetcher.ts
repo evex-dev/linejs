@@ -16,6 +16,7 @@ export const createMessageFetcher = async (client: Client, chat: Chat) => {
 	}
 
 	let lastMessageId: line.MessageBoxV2MessageId = box.lastDeliveredMessageId;
+	let failedCursor: line.MessageBoxV2MessageId | undefined;
 	return {
 		async fetch(limit: number) {
 			const messages = await client.base.talk.getPreviousMessagesV2WithRequest({
@@ -31,12 +32,29 @@ export const createMessageFetcher = async (client: Client, chat: Chat) => {
 			const lastMessage = messages.at(-1)!;
 			// Message ids are 64-bit values far beyond Number.MAX_SAFE_INTEGER;
 			// parseInt silently rounds them and corrupts the pagination cursor.
-			lastMessageId = {
+			const nextMessageId = {
 				deliveredTime: lastMessage.deliveredTime,
 				messageId: BigInt(lastMessage.id),
 			};
 
-			return await Promise.all(messages.map((message) => TalkMessage.fromRawTalk(message, client)));
+			const results = await Promise.allSettled(
+				messages.map((message) => TalkMessage.fromRawTalk(message, client)),
+			);
+			const failure = results.find((result) => result.status === "rejected");
+			// Throw once so the caller can retry a transient failure without skipping the page.
+			if (failure && failedCursor !== lastMessageId) {
+				failedCursor = lastMessageId;
+				throw failure.reason;
+			}
+			// Failed again (e.g. a missing E2EE key): return those messages undecrypted
+			// so that older history stays reachable.
+			const page = results.map((result, i) =>
+				result.status === "fulfilled"
+					? result.value
+					: new TalkMessage({ client, raw: messages[i] }),
+			);
+			lastMessageId = nextMessageId;
+			return page;
 		},
 	};
 };
