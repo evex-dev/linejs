@@ -121,3 +121,112 @@ test("fetchTalkMessages keeps the getChat path for group mids", async () => {
 	assert.equal(fetchedLimit, 5);
 	assert.equal(messages.length, 1);
 });
+
+const dormantMid = "u00000000000000000000000000000002";
+
+type TestBox = {
+	id: string;
+	lastDeliveredMessageId?: { messageId: bigint; deliveredTime: bigint };
+};
+
+function dormantUserClient(
+	fallbackBoxes: { messageBoxes: TestBox[]; hasNext: boolean },
+	defaultHasNext = true,
+) {
+	const requests: unknown[] = [];
+	const client = {
+		base: {
+			talk: {
+				async getMessageBoxes({ messageBoxListRequest }: { messageBoxListRequest: unknown }) {
+					requests.push(messageBoxListRequest);
+					if (requests.length === 1) {
+						return {
+							messageBoxes: [{ id: "u00000000000000000000000000000004" }],
+							hasNext: defaultHasNext,
+						};
+					}
+					return fallbackBoxes;
+				},
+				async getPreviousMessagesV2WithRequest({ request }: { request: unknown }) {
+					requests.push(request);
+					return [
+						{
+							id: "111",
+							deliveredTime: 200,
+							contentType: "NONE",
+							contentMetadata: {},
+							text: "hello",
+						},
+					];
+				},
+			},
+		},
+	} as never as Client;
+	return { client, requests };
+}
+
+test("fetchTalkMessages looks up a dormant user box outside the default page", async () => {
+	const { client, requests } = dormantUserClient({
+		messageBoxes: [
+			{ id: "u00000000000000000000000000000001" },
+			{
+				id: dormantMid,
+				lastDeliveredMessageId: { messageId: 300n, deliveredTime: 200n },
+			},
+		],
+		hasNext: false,
+	});
+	const messages = await fetchTalkMessages(client, dormantMid, 10);
+	assert.equal(messages[0].raw.id, "111");
+	assert.deepEqual(requests, [
+		{},
+		{
+			minChatId: "u00000000000000000000000000000001",
+			maxChatId: "u00000000000000000000000000000003",
+			activeOnly: false,
+			messageBoxCountLimit: 3,
+			withUnreadCount: false,
+			lastMessagesPerMessageBoxCount: 0,
+		},
+		{
+			messageBoxId: dormantMid,
+			endMessageId: { messageId: 300n, deliveredTime: 200n },
+			messagesCount: 10,
+		},
+	]);
+});
+
+test("fetchTalkMessages does not fetch history for a neighbouring box", async () => {
+	const { client, requests } = dormantUserClient({
+		messageBoxes: [{ id: "u00000000000000000000000000000001" }],
+		hasNext: false,
+	});
+	await assert.rejects(() => fetchTalkMessages(client, dormantMid, 10), { code: "NOT_FOUND" });
+	assert.equal(requests.length, 2);
+});
+
+test("fetchTalkMessages does not report absence from a truncated targeted lookup", async () => {
+	const { client, requests } = dormantUserClient({
+		messageBoxes: [],
+		hasNext: true,
+	});
+	await assert.rejects(() => fetchTalkMessages(client, dormantMid, 10), { code: "LINEJS_ERROR" });
+	assert.equal(requests.length, 2);
+});
+
+test("fetchTalkMessages also tries inactive boxes after an exhausted default page", async () => {
+	const { client, requests } = dormantUserClient(
+		{
+			messageBoxes: [
+				{
+					id: dormantMid,
+					lastDeliveredMessageId: { messageId: 300n, deliveredTime: 200n },
+				},
+			],
+			hasNext: false,
+		},
+		false,
+	);
+	await fetchTalkMessages(client, dormantMid, 10);
+	assert.equal(requests.length, 3);
+});
