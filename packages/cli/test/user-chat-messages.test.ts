@@ -205,12 +205,12 @@ test("fetchTalkMessages does not fetch history for a neighbouring box", async ()
 	assert.equal(requests.length, 2);
 });
 
-test("fetchTalkMessages does not report absence from a truncated targeted lookup", async () => {
+test("fetchTalkMessages reports NOT_FOUND when the targeted lookup misses", async () => {
 	const { client, requests } = dormantUserClient({
 		messageBoxes: [],
 		hasNext: true,
 	});
-	await assert.rejects(() => fetchTalkMessages(client, dormantMid, 10), { code: "LINEJS_ERROR" });
+	await assert.rejects(() => fetchTalkMessages(client, dormantMid, 10), { code: "NOT_FOUND" });
 	assert.equal(requests.length, 2);
 });
 

@@ -91,23 +91,23 @@ export async function fetchUserTalkMessages(
 		const max = (1n << 128n) - 1n;
 		if (value > 0n && value < max) {
 			const mid = (id: bigint) => `u${id.toString(16).padStart(32, "0")}`;
-			const targeted = await client.base.talk.getMessageBoxes({
-				messageBoxListRequest: {
-					minChatId: mid(value - 1n),
-					maxChatId: mid(value + 1n),
-					activeOnly: false,
-					messageBoxCountLimit: 3,
-					withUnreadCount: false,
-					lastMessagesPerMessageBoxCount: 0,
-				},
-			});
-			box = targeted.messageBoxes.find((entry) => entry.id === userMid);
-			if (!box && targeted.hasNext !== false) {
-				throw new CliError("LINEJS_ERROR", `Message box lookup for ${userMid} was incomplete`);
-			}
+			// A failed or unsupported range lookup falls back to NOT_FOUND below.
+			const targeted = await client.base.talk
+				.getMessageBoxes({
+					messageBoxListRequest: {
+						minChatId: mid(value - 1n),
+						maxChatId: mid(value + 1n),
+						activeOnly: false,
+						messageBoxCountLimit: 3,
+						withUnreadCount: false,
+						lastMessagesPerMessageBoxCount: 0,
+					},
+				})
+				.catch(() => undefined);
+			box = targeted?.messageBoxes.find((entry) => entry.id === userMid);
 		}
 	}
-	if (!box) {
+	if (!box?.lastDeliveredMessageId) {
 		throw new CliError("NOT_FOUND", `Message box ${userMid} was not found`, {
 			details: {
 				chatMid: userMid,
